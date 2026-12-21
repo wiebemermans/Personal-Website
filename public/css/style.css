@@ -73,6 +73,11 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* Keep the hidden attribute working on elements that set their own display. */
+[hidden] {
+  display: none !important;
+}
+
 h1,
 h2,
 h3 {
@@ -155,11 +160,11 @@ main,
 }
 
 /* Each section is separated by a thin rule, except the first. */
-main section {
+main > section {
   padding-block: 2.5rem;
 }
 
-main section + section {
+main > section + section {
   border-top: 1px solid var(--border);
 }
 
@@ -186,14 +191,14 @@ main section + section {
   uses the grid too: an A4 page is narrower than 48rem, but wide enough.
 */
 @media (min-width: 48rem), print {
-  main section:not(#about) {
+  main > section:not(#about) {
     display: grid;
     grid-template-columns: var(--label-width) minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
   }
 
-  main section:not(#about) > h2 {
+  main > section:not(#about) > h2 {
     margin: 0;
     font-size: 1.25rem;
   }
@@ -441,6 +446,94 @@ main section + section {
   font-size: 0.8125rem;
 }
 
+/*
+  Live data widget (the latest F1 prediction): a block under a thin rule, like
+  the teasers, with a compact table. The table scrolls sideways inside its
+  wrapper when a phone is too narrow, so the page itself never does.
+*/
+.live-widget {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fg);
+}
+
+.live-widget h3 {
+  margin: 0;
+}
+
+.live-race {
+  font-weight: 600;
+}
+
+.live-meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.live-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.live-table th,
+.live-table td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.live-table :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.live-table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.live-table th {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.live-table abbr {
+  text-decoration: none;
+}
+
+.live-table .num {
+  text-align: right;
+}
+
+/* The predicted podium. */
+.live-table .is-top td {
+  font-weight: 600;
+}
+
+.live-toggle {
+  justify-self: start;
+  padding: 0.25rem 0.875rem;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.live-toggle:hover {
+  border-color: var(--accent);
+}
+
 .site-footer {
   padding-block: 2rem 3rem;
   border-top: 1px solid var(--border);
@@ -493,8 +586,13 @@ main section + section {
 
   .skip-link,
   .site-header nav,
-  .more-link {
+  .more-link,
+  .live-toggle {
     display: none;
+  }
+
+  .table-scroll {
+    overflow: visible;
   }
 
   .site-header,
@@ -509,7 +607,7 @@ main section + section {
 
   #about,
   .page-intro,
-  main section,
+  main > section,
   .project-row {
     padding-block: 1.25rem;
   }
@@ -543,7 +641,8 @@ main section + section {
   .entry,
   .teaser,
   .skill-group,
-  .project-row {
+  .project-row,
+  .live-widget {
     break-inside: avoid;
   }
 }
