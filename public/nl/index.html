@@ -22,7 +22,7 @@
     <p class="site-name"><a href="./">Wiebe Mermans</a></p>
     <nav aria-label="Hoofdmenu">
       <ul>
-        <li><a href="#projects">Projecten</a></li>
+        <li><a href="projects/">Projecten</a></li>
         <li><a href="#skills">Vaardigheden</a></li>
         <li><a href="#education">Opleiding</a></li>
         <li><a href="#experience">Ervaring</a></li>
@@ -41,62 +41,19 @@
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projecten</h2>
       <div class="section-body">
-        <ul class="project-list">
-          <li>
-            <article class="project" id="project-f1" aria-labelledby="project-f1-title">
-              <div class="project-header">
-                <h3 id="project-f1-title">F1-Predictor</h3>
-                <p class="project-status">In ontwikkeling</p>
-              </div>
-              <p>Voorspelt de uitslag van elke Formule 1-race meteen na de kwalificatie, en werkt zichzelf elk raceweekend bij via GitHub Actions. Getest met een backtest (walk-forward) tegen eenvoudige regels, zoals "de startopstelling is de uitslag".</p>
-              <p class="project-result">Op 115 races die het model nooit te zien kreeg (vanaf 2022) scoort het iets beter dan de kwalificatievolgorde: positiescore 61,7 tegenover 58,6 (0 = willekeurig, 100 = perfect).</p>
-              <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
-                <li>Python</li>
-                <li>pandas</li>
-                <li>scikit-learn</li>
-                <li>XGBoost</li>
-                <li>GitHub Actions</li>
-                <li>Claude Code</li>
-              </ul>
-              <p class="project-link"><a href="https://github.com/wiebemermans/F1-Predictor">F1-Predictor op GitHub</a></p>
-            </article>
+        <ul class="teaser-list">
+          <li class="teaser">
+            <h3><a href="projects/#f1-predictor">F1-Predictor</a></h3>
+            <p class="overline">Python</p>
+            <p>Voorspelt de uitslag van elke Formule 1-race meteen na de kwalificatie.</p>
           </li>
-          <li>
-            <article class="project" id="project-wrc" aria-labelledby="project-wrc-title">
-              <div class="project-header">
-                <h3 id="project-wrc-title">WRC-Predictor</h3>
-                <p class="project-status">In ontwikkeling</p>
-              </div>
-              <p>Voorspelt de einduitslag van de topklasse bij een rally van het wereldkampioenschap rally (WRC), vóór de start en na elke klassementsproef. Een zusterproject van F1-Predictor, dat op dezelfde eerlijke manier getest wordt tegen eenvoudige referentiemodellen.</p>
-              <p class="project-result">Op 40 rally's die het model nooit te zien kreeg (vanaf 2024): positiescore 33,1 tegenover 26,8 voor de stand in het kampioenschap.</p>
-              <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
-                <li>Python</li>
-                <li>pandas</li>
-                <li>scikit-learn</li>
-                <li>GitHub Actions</li>
-                <li>Claude Code</li>
-              </ul>
-              <p class="project-link"><a href="https://github.com/wiebemermans/WRC-Predictor">WRC-Predictor op GitHub</a></p>
-            </article>
-          </li>
-          <li>
-            <article class="project" id="project-oxward" aria-labelledby="project-oxward-title">
-              <div class="project-header">
-                <h3 id="project-oxward-title">Oxward</h3>
-                <p class="project-status">Eerste prototype</p>
-              </div>
-              <p>Een lichte companion-app voor League of Legends op Windows. Tijdens champion select toont de app van elke teamgenoot de rang, champion mastery en recente games in een klein native venster. De app gebruikt alleen de officiële API's van Riot en leest nooit het geheugen van het spel.</p>
-              <p class="project-result">Gebruikt ongeveer 25&nbsp;MB werkgeheugen, terwijl companion-apps op basis van Chromium er meer dan 1&nbsp;GB kunnen gebruiken.</p>
-              <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
-                <li>Rust</li>
-                <li>tokio</li>
-                <li>egui</li>
-                <li>GitHub Actions</li>
-              </ul>
-              <p class="project-link"><a href="https://github.com/wiebemermans/Oxward">Oxward op GitHub</a></p>
-            </article>
+          <li class="teaser">
+            <h3><a href="projects/#oxward">Oxward</a></h3>
+            <p class="overline">Rust</p>
+            <p>Een lichte companion-app voor League of Legends op Windows, die ongeveer 25&nbsp;MB werkgeheugen gebruikt.</p>
           </li>
         </ul>
+        <p class="more-link"><a href="projects/">Alle projecten <span aria-hidden="true">&rarr;</span></a></p>
       </div>
     </section>
 

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projecten · Wiebe Mermans</title>
+  <meta name="description" content="Projecten van Wiebe Mermans: F1-Predictor, WRC-Predictor en Oxward.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/main.js" defer></script>
+</head>
+<body>
+  <!--
+    Dutch projects page. The English version is ../../projects/index.html: keep both in step.
+    The header and footer are copied on every page (there is no build step): keep them the same.
+    Files outside this folder are reached with ../../ (relative URLs only).
+  -->
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <header class="site-header">
+    <p class="site-name"><a href="../">Wiebe Mermans</a></p>
+    <nav aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="./" aria-current="page">Projecten</a></li>
+        <li><a href="../#skills">Vaardigheden</a></li>
+        <li><a href="../#education">Opleiding</a></li>
+        <li><a href="../#experience">Ervaring</a></li>
+        <li><a href="../#contact">Contact</a></li>
+        <li><a href="../../projects/" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <h1>Projecten</h1>
+      <p class="lead">Publieke repositories waaraan ik werk. Meer op <a href="https://github.com/wiebemermans">GitHub</a>.</p>
+    </div>
+
+    <article class="project-row" id="f1-predictor" aria-labelledby="f1-predictor-title">
+      <h2 id="f1-predictor-title">F1-Predictor</h2>
+      <div class="project-meta">
+        <p class="overline">Python</p>
+        <p class="project-status">In ontwikkeling</p>
+        <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
+          <li>pandas</li>
+          <li>scikit-learn</li>
+          <li>XGBoost</li>
+          <li>GitHub Actions</li>
+          <li>Claude Code</li>
+        </ul>
+      </div>
+      <div class="project-body">
+        <p>Voorspelt de uitslag van elke Formule 1-race meteen na de kwalificatie, en werkt zichzelf elk raceweekend bij via GitHub Actions. Getest met een backtest (walk-forward) tegen eenvoudige regels, zoals "de startopstelling is de uitslag".</p>
+        <ul class="project-highlights">
+          <li>Een Monte Carlo-simulatie geeft elke rijder een kans op winst, een podium en een top 10-plaats.</li>
+          <li>Draait vanzelf met GitHub Actions: voorspelt na de kwalificatie en scoort zichzelf zodra de uitslag bekend is.</li>
+          <li>Features zonder datalekken, gecontroleerd door meer dan 500 tests; de CI faalt onder 90% testdekking.</li>
+        </ul>
+        <p class="project-result">Op 115 races die het model nooit te zien kreeg (vanaf 2022) scoort het iets beter dan de kwalificatievolgorde: positiescore 61,7 tegenover 58,6 (0 = willekeurig, 100 = perfect).</p>
+        <p><a href="https://github.com/wiebemermans/F1-Predictor">F1-Predictor op GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="project-row" id="wrc-predictor" aria-labelledby="wrc-predictor-title">
+      <h2 id="wrc-predictor-title">WRC-Predictor</h2>
+      <div class="project-meta">
+        <p class="overline">Python</p>
+        <p class="project-status">In ontwikkeling</p>
+        <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
+          <li>pandas</li>
+          <li>scikit-learn</li>
+          <li>GitHub Actions</li>
+          <li>Claude Code</li>
+        </ul>
+      </div>
+      <div class="project-body">
+        <p>Voorspelt de einduitslag van de topklasse bij een rally van het wereldkampioenschap rally (WRC), vóór de start en na elke klassementsproef. Een zusterproject van F1-Predictor, dat op dezelfde eerlijke manier getest wordt tegen eenvoudige referentiemodellen.</p>
+        <ul class="project-highlights">
+          <li>Twee momenten: een voorspelling op basis van de inschrijvingslijst en de shakedowntijden, en een update na elke klassementsproef.</li>
+          <li>De regels om het eindmodel te kiezen lagen vast vóór de test op de holdout-rally's, zodat de score daar niet op afgestemd is.</li>
+          <li>Een GitHub Actions-job haalt elk uur nieuwe data op, voorspelt de volgende rally en scoort afgelopen rally's.</li>
+        </ul>
+        <p class="project-result">Op 40 rally's die het model nooit te zien kreeg (vanaf 2024): positiescore 33,1 tegenover 26,8 voor de stand in het kampioenschap.</p>
+        <p><a href="https://github.com/wiebemermans/WRC-Predictor">WRC-Predictor op GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="project-row" id="oxward" aria-labelledby="oxward-title">
+      <h2 id="oxward-title">Oxward</h2>
+      <div class="project-meta">
+        <p class="overline">Rust</p>
+        <p class="project-status">Eerste prototype</p>
+        <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
+          <li>tokio</li>
+          <li>egui</li>
+          <li>GitHub Actions</li>
+        </ul>
+      </div>
+      <div class="project-body">
+        <p>Een lichte companion-app voor League of Legends op Windows. Tijdens champion select toont de app van elke teamgenoot de rang, champion mastery en recente games in een klein native venster. De app gebruikt alleen de officiële API's van Riot en leest nooit het geheugen van het spel.</p>
+        <ul class="project-highlights">
+          <li>Combineert de lokale API van de League-client met de officiële web-API van Riot, met rate limiting en caching.</li>
+          <li>Een replaymodus speelt opgenomen sessies af, zodat ontwikkelen en testen ook zonder League kan.</li>
+          <li>De CI op Windows draait rustfmt, Clippy met waarschuwingen als fouten en meer dan 250 tests; unsafe code is verboden.</li>
+        </ul>
+        <p class="project-result">Gebruikt ongeveer 25&nbsp;MB werkgeheugen, terwijl companion-apps op basis van Chromium er meer dan 1&nbsp;GB kunnen gebruiken.</p>
+        <p><a href="https://github.com/wiebemermans/Oxward">Oxward op GitHub</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Wiebe Mermans</p>
+  </footer>
+</body>
+</html>
