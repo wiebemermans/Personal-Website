@@ -23,6 +23,7 @@
     <p class="site-name"><a href="./">Wiebe Mermans</a></p>
     <nav aria-label="Main">
       <ul>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -38,7 +39,67 @@
       <p class="lead">Computer science student at Hasselt University. I'm interested in machine learning and in the hardware side of computing: building PCs, opening up laptops and setting up my own servers.</p>
     </section>
 
-    <!-- Projects (F1-Predictor, WRC-Predictor, Oxward) come here later; see docs/PLAN.md. -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="section-body">
+        <ul class="project-list">
+          <li>
+            <article class="project" id="project-f1" aria-labelledby="project-f1-title">
+              <div class="project-header">
+                <h3 id="project-f1-title">F1-Predictor</h3>
+                <p class="project-status">In progress</p>
+              </div>
+              <p>Predicts the finishing order of every Formula 1 race right after qualifying, and updates itself each race weekend through GitHub Actions. Tested with a walk-forward backtest against simple rules, such as "the starting grid is the result".</p>
+              <p class="project-result">On 115 unseen races (2022 onwards) it beats the qualifying order by a small margin: position score 61.7 versus 58.6 (0 = random, 100 = perfect).</p>
+              <ul class="tag-list tag-list-compact" aria-label="Built with">
+                <li>Python</li>
+                <li>pandas</li>
+                <li>scikit-learn</li>
+                <li>XGBoost</li>
+                <li>GitHub Actions</li>
+                <li>Claude Code</li>
+              </ul>
+              <p class="project-link"><a href="https://github.com/wiebemermans/F1-Predictor">F1-Predictor on GitHub</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="project" id="project-wrc" aria-labelledby="project-wrc-title">
+              <div class="project-header">
+                <h3 id="project-wrc-title">WRC-Predictor</h3>
+                <p class="project-status">In progress</p>
+              </div>
+              <p>Predicts the final order of the top class at a World Rally Championship rally, before the rally and after every stage. A sister project of F1-Predictor, with the same honest testing against simple baselines.</p>
+              <p class="project-result">On 40 unseen rallies (2024 onwards): position score 33.1 versus 26.8 for the championship order.</p>
+              <ul class="tag-list tag-list-compact" aria-label="Built with">
+                <li>Python</li>
+                <li>pandas</li>
+                <li>scikit-learn</li>
+                <li>GitHub Actions</li>
+                <li>Claude Code</li>
+              </ul>
+              <p class="project-link"><a href="https://github.com/wiebemermans/WRC-Predictor">WRC-Predictor on GitHub</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="project" id="project-oxward" aria-labelledby="project-oxward-title">
+              <div class="project-header">
+                <h3 id="project-oxward-title">Oxward</h3>
+                <p class="project-status">Early prototype</p>
+              </div>
+              <p>A lightweight League of Legends companion app for Windows. During champion select it shows each teammate's rank, champion mastery and recent games in a small native window. It only uses Riot's official APIs and never reads game memory.</p>
+              <p class="project-result">Uses about 25&nbsp;MB of memory, where Chromium-based companion apps can use more than 1&nbsp;GB.</p>
+              <ul class="tag-list tag-list-compact" aria-label="Built with">
+                <li>Rust</li>
+                <li>tokio</li>
+                <li>egui</li>
+                <li>GitHub Actions</li>
+              </ul>
+              <p class="project-link"><a href="https://github.com/wiebemermans/Oxward">Oxward on GitHub</a></p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
 
     <section id="skills" aria-labelledby="skills-title">
       <h2 id="skills-title">Skills</h2>

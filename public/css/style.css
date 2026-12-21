@@ -275,7 +275,10 @@ main section + section {
   list-style: none;
 }
 
-/* Projects (used again once projects are added). */
+/*
+  Projects: one bordered card each, with the name and a status pill on one
+  line, a description, one result, the stack as small tags and a repo link.
+*/
 .project-list {
   display: grid;
   gap: var(--gap);
@@ -285,14 +288,50 @@ main section + section {
 }
 
 .project {
-  padding: var(--gap);
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
 }
 
 .project p {
   margin: 0;
+}
+
+.project-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem var(--gap);
+}
+
+.project-header h3 {
+  margin: 0;
+}
+
+.project .project-status {
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.project .project-result {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.tag-list-compact {
+  gap: 0.375rem;
+}
+
+.tag-list-compact li {
+  padding: 0.125rem 0.625rem;
+  font-size: 0.8125rem;
 }
 
 .site-footer {
