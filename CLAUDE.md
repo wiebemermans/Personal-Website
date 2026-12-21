@@ -28,7 +28,7 @@ There is no build and no test suite. After a change, check by hand that the page
 
 ## Structure
 
-- `public/index.html` is the English home page and `public/nl/index.html` the Dutch one; `public/projects/index.html` and `public/nl/projects/index.html` are the projects pages (the home page shows only a few teasers that link there). All pages use `public/css/style.css`, which holds all styles. `public/js/main.js` holds all scripts and `public/assets/` the static files.
+- `public/index.html` is the English home page and `public/nl/index.html` the Dutch one; `public/projects/index.html` and `public/nl/projects/index.html` are the projects pages (the home page shows only a few teasers that link there). All pages use `public/css/style.css`, which holds all styles (except `public/404.html`, see URLs below). `public/js/main.js` holds all scripts and `public/assets/` the static files.
 - There is no build step, so the header (with the nav) and the footer are copied into every page. A change to one of them must be made on all four pages. On the projects pages the nav links point back to the home sections (`../#skills`) and the current page's link has `aria-current="page"`.
 - `public/assets/icons.svg` is an icon sprite (one `<symbol>` per icon, used with `<use href="assets/icons.svg#name">`, `../assets/...` from `nl/` and `projects/`, `../../assets/...` from `nl/projects/`). Brand logos come from Simple Icons (CC0): copy the `<path>` of the 24x24 SVG into a new symbol. SVG files are XML, so a comment in them must not contain two hyphens in a row.
 - `docs/PLAN.md` has the open decisions, the to-do list and the content checklist.
@@ -39,7 +39,7 @@ There is no build and no test suite. After a change, check by hand that the page
 - **HTML:** semantic elements and landmarks, exactly one `h1`, headings in order, `alt` text on images, `lang` on `<html>`.
 - **CSS:** mobile-first; colours and spacing as custom properties in `:root`; support `prefers-color-scheme` and `prefers-reduced-motion`; keep text contrast readable.
 - **JavaScript:** plain JS without globals (an IIFE or a module). The page must stay readable without JavaScript, except for widgets that only exist to show live data.
-- **URLs:** relative URLs for the site's own files (`css/style.css`, not `/css/style.css`), so the site also works under a sub-path such as a GitHub Pages project page. The one exception is the live data under `/data/` (below).
+- **URLs:** relative URLs for the site's own files (`css/style.css`, not `/css/style.css`), so the site also works under a sub-path such as a GitHub Pages project page. There are two exceptions: the live data under `/data/` (below), and `public/404.html`, which the server shows at any missing path, so it links home with `/` and `/nl/` and keeps its styles inline.
 - **Files:** lowercase names with hyphens, UTF-8, LF line endings (`.editorconfig` and `.gitattributes` enforce this).
 
 ## Live data (planned, not built yet)

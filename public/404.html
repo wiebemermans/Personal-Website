@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Wiebe Mermans</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <!--
+    The server shows this page at whatever path was requested, so relative URLs
+    would resolve against that path and break. That is why this page:
+    - has its styles inline (a small copy of the palette and base styles in css/style.css;
+      keep the colours in step),
+    - links home with root-absolute URLs (/ and /nl/), the second exception to the
+      relative-URL rule after /data/,
+    - is bilingual, because the server cannot tell which language the visitor wanted.
+  -->
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5efe3;
+      --fg: #2b2620;
+      --muted: #6b6156;
+      --accent: #a3431f;
+      --border: #ddd3c0;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --gap: 1rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1d1a16;
+        --fg: #ece5d8;
+        --muted: #aaa093;
+        --accent: #e8946b;
+        --border: #3a352d;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 1rem/1.65 var(--font-body);
+    }
+
+    .site-header, main, .site-footer {
+      width: min(100% - 2 * var(--gap), 40rem);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      padding-block: 1.5rem var(--gap);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-name {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .site-name a { color: inherit; text-decoration: none; }
+
+    main { padding-block: 3.5rem 2.5rem; }
+
+    main > div + div {
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .overline {
+      margin: 0 0 0.5rem;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    h1, h2 {
+      margin: 0 0 var(--gap);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    h1 { font-size: clamp(2.25rem, 7vw, 3.25rem); letter-spacing: -0.01em; }
+    h2 { font-size: 1.5rem; }
+
+    p { margin: 0 0 0.75rem; }
+
+    .lead { color: var(--muted); font-size: 1.125rem; }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .site-footer {
+      padding-block: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .site-footer p { margin: 0; }
+
+    @media print {
+      :root { --bg: #fff; --fg: #000; --muted: #333; --accent: #000; --border: #999; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-name"><a href="/">Wiebe Mermans</a></p>
+  </header>
+
+  <main>
+    <div>
+      <p class="overline">404</p>
+      <h1>Page not found</h1>
+      <p class="lead">This page doesn't exist, or it has moved.</p>
+      <p><a href="/">Go to the home page</a></p>
+    </div>
+
+    <div lang="nl">
+      <h2>Pagina niet gevonden</h2>
+      <p class="lead">Deze pagina bestaat niet, of ze is verplaatst.</p>
+      <p><a href="/nl/">Naar de startpagina</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Wiebe Mermans</p>
+  </footer>
+</body>
+</html>
