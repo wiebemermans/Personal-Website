@@ -26,3 +26,6 @@ public/data/
 
 # --- Dependencies, in case tooling is ever added ---
 node_modules/
+
+# Docucments
+docs/
