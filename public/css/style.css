@@ -168,8 +168,8 @@ main section + section {
   padding-block: 3.5rem 2.5rem;
 }
 
+/* The intro under the h1 uses the full content width. */
 .lead {
-  max-width: var(--text-width);
   margin: 0;
   color: var(--muted);
   font-size: 1.125rem;
@@ -362,8 +362,16 @@ main section + section {
   gap: 0.5rem 0.75rem;
 }
 
+/* The language, with its icon in the same colour as the label text. */
 .project-meta .overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   margin: 0;
+}
+
+.overline .icon {
+  color: inherit;
 }
 
 /* Full width: its own line on phones, the whole left column on wider screens. */
