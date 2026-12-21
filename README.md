@@ -25,8 +25,9 @@ Use the server rather than double-clicking `index.html`: some browser features, 
 ```text
 Personal-Website/
 ├── public/            the website; the only folder that is ever served
-│   ├── index.html     English page
-│   ├── nl/index.html  Dutch page
+│   ├── index.html     English home page
+│   ├── projects/      English projects page
+│   ├── nl/            Dutch home page and nl/projects/
 │   ├── css/style.css
 │   ├── js/main.js
 │   └── assets/        icons, images and other static files
