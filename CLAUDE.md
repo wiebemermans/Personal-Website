@@ -1,0 +1,45 @@
+# CLAUDE.md
+
+Guidance for Claude Code when working in this repository.
+
+## What this repository is
+
+The source of a personal website and CV: a small static site in plain HTML, CSS and JavaScript. The repository is **public**. The server that hosts the site, and its configuration, live elsewhere (in a separate private repository) and are intentionally not described here.
+
+## Rules that always apply
+
+1. **This repository is public.** Never commit secrets (tokens, keys, `.env` files), private data (phone number, home address, date of birth, student or ID numbers) or internal network details (IP addresses, hostnames, server configuration). Anything committed stays in the git history, even after it is deleted. If in doubt, ask first.
+2. **No dependencies without asking.** No frameworks, bundlers, package managers, CDN scripts or web fonts. Third-party requests expose visitors' IP addresses; prefer self-hosted files. Ask before adding anything.
+3. **Only `public/` is served.** Everything visitors should reach lives in `public/`; docs, config and notes live outside it.
+4. **Plan first.** For anything beyond a small fix, describe the plan and wait for agreement before implementing it, with a compact explanation as you go.
+5. **Commits and pushing.** Commit per logical change with a clear English message. Never push unless asked.
+
+## Subagents
+
+Subagents may be used whenever they help, without asking first. The main session acts as the orchestrator and normally runs on Opus. Give subagents a smaller model: Haiku for simple lookups and mechanical work, Sonnet for anything that needs judgement (reviews, research, larger edits).
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+| Preview | `python -m http.server 8000 --directory public`, then open http://localhost:8000 |
+
+There is no build and no test suite. After a change, check by hand that the page loads without console errors, looks right at roughly 375, 768 and 1280 px wide in light and dark mode, and can be used with the keyboard only.
+
+## Structure
+
+- `public/index.html` is the English page and `public/nl/index.html` the Dutch one; both use `public/css/style.css`, which holds all styles. `public/js/main.js` holds all scripts and `public/assets/` the static files.
+- `docs/PLAN.md` has the open decisions, the to-do list and the content checklist.
+
+## Conventions
+
+- **Language:** code, comments, commit messages and docs in English. The visible site text is bilingual: English at the root (`public/index.html`, `lang="en"`), Dutch under `public/nl/` (`lang="nl"`). Keep both versions in step: a content change in one needs the same change in the other. Each page links to its counterpart (with `hreflang`); there is no automatic language redirect.
+- **HTML:** semantic elements and landmarks, exactly one `h1`, headings in order, `alt` text on images, `lang` on `<html>`.
+- **CSS:** mobile-first; colours and spacing as custom properties in `:root`; support `prefers-color-scheme` and `prefers-reduced-motion`; keep text contrast readable.
+- **JavaScript:** plain JS without globals (an IIFE or a module). The page must stay readable without JavaScript, except for widgets that only exist to show live data.
+- **URLs:** relative URLs for the site's own files (`css/style.css`, not `/css/style.css`), so the site also works under a sub-path such as a GitHub Pages project page. The one exception is the live data under `/data/` (below).
+- **Files:** lowercase names with hyphens, UTF-8, LF line endings (`.editorconfig` and `.gitattributes` enforce this).
+
+## Live data (planned, not built yet)
+
+The site will show predictions from two other projects, F1-Predictor and WRC-Predictor. Their `output/` folders contain JSON files with a `schema_version` field (currently 1); the contract is documented in each project's `docs/usage.md`. The server, not this repository, keeps a copy of those folders up to date and serves it from the same origin as the site, planned under `/data/f1/` and `/data/wrc/`. The page must check `schema_version` and show a friendly message when the data is missing or the version is not supported. For local work, copy an `output/` folder into `public/data/f1/` or `public/data/wrc/`; `public/data/` is git-ignored on purpose. Details are in `docs/PLAN.md`.

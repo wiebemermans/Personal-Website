@@ -1,0 +1,28 @@
+# --- Operating system ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editors and IDEs ---
+.vscode/
+.idea/
+*.swp
+
+# --- Secrets and local config (this repository is public!) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.local
+
+# --- Claude Code: local-only files ---
+.claude/settings.local.json
+.progress/
+
+# --- Local copies of data from other projects ---
+# In production the server provides this data; see docs/PLAN.md, "Live data".
+public/data/
+
+# --- Dependencies, in case tooling is ever added ---
+node_modules/
