@@ -182,9 +182,10 @@ main section + section {
 
 /*
   Wider screens: a CV-style grid. Each section's heading sits in a narrow left
-  column and its content to the right. Phones keep the single column.
+  column and its content to the right. Phones keep the single column. Print
+  uses the grid too: an A4 page is narrower than 48rem, but wide enough.
 */
-@media (min-width: 48rem) {
+@media (min-width: 48rem), print {
   main section:not(#about) {
     display: grid;
     grid-template-columns: var(--label-width) minmax(0, 1fr);
@@ -392,7 +393,7 @@ main section + section {
   padding-left: 1.25rem;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 48rem), print {
   .project-row {
     grid-template-columns: var(--label-width) minmax(0, 1fr);
     gap: 0.875rem 2rem;
@@ -464,4 +465,85 @@ main section + section {
 
 .skip-link:focus {
   top: var(--gap);
+}
+
+/*
+  Print (or "Save as PDF"): black on white, no navigation, compact spacing,
+  and the address printed after each external link. Backgrounds are not
+  printed by default, so the tags get a border instead.
+*/
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #fff;
+    --fg: #000;
+    --muted: #444;
+    --accent: #000;
+    --border: #bbb;
+  }
+
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+
+  .skip-link,
+  .site-header nav,
+  .more-link {
+    display: none;
+  }
+
+  .site-header,
+  main,
+  .site-footer {
+    width: auto;
+  }
+
+  .site-header {
+    padding-block: 0 0.5rem;
+  }
+
+  #about,
+  .page-intro,
+  main section,
+  .project-row {
+    padding-block: 1.25rem;
+  }
+
+  .site-footer {
+    padding-block: 1rem 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    color: var(--muted);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+
+  .tag-list li {
+    border: 1px solid var(--border);
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .entry,
+  .teaser,
+  .skill-group,
+  .project-row {
+    break-inside: avoid;
+  }
 }
