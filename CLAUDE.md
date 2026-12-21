@@ -44,7 +44,4 @@ There is no build and no test suite. After a change, check by hand that the page
 
 ## Live data
 
-The site shows predictions from two other projects, F1-Predictor and WRC-Predictor. Their `output/` folders contain JSON files with a `schema_version` field (currently 1); the contract is documented in each project's `docs/usage.md`. The server, not this repository, keeps a copy of those folders up to date and serves it from the same origin as the site, under `/data/f1/` and `/data/wrc/`. The page checks `schema_version` and shows a friendly message when the data is missing or the version is not supported. For local work, copy an `output/` folder into `public/data/f1/` or `public/data/wrc/`; `public/data/` is git-ignored on purpose. Details are in `docs/PLAN.md`.
-
-- **F1 (built):** the widget in the F1-Predictor row of both projects pages (`[data-f1-widget]`). It reads `predictions/latest.json` and `prediction_history.json`; without the history it still shows the prediction, without results. All its visible text is in the HTML (the `data-msg-*` attributes and the `<template>`), so the script needs no translations: a text change goes in both projects pages. The script is in `public/js/main.js`; `loadJson` and the other helpers there are meant to be reused by the WRC widget.
-- **WRC:** not built yet.
+The projects pages show live F1 and WRC predictions, served by the server under `/data/f1/` and `/data/wrc/`. `public/data/` is git-ignored on purpose: never commit data files. Read section 3 of `docs/PLAN.md` before working on the widgets: it has the data contract, local setup and how the F1 widget works.
