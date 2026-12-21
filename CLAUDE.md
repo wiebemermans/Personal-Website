@@ -29,6 +29,7 @@ There is no build and no test suite. After a change, check by hand that the page
 ## Structure
 
 - `public/index.html` is the English page and `public/nl/index.html` the Dutch one; both use `public/css/style.css`, which holds all styles. `public/js/main.js` holds all scripts and `public/assets/` the static files.
+- `public/assets/icons.svg` is an icon sprite (one `<symbol>` per icon, used with `<use href="assets/icons.svg#name">`, or `../assets/...` from `nl/`). Brand logos come from Simple Icons (CC0): copy the `<path>` of the 24x24 SVG into a new symbol. SVG files are XML, so a comment in them must not contain two hyphens in a row.
 - `docs/PLAN.md` has the open decisions, the to-do list and the content checklist.
 
 ## Conventions

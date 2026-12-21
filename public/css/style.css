@@ -191,21 +191,56 @@ main section + section {
   }
 }
 
-/* Skills: small rounded tags that wrap. */
+/*
+  Skills: groups (Languages, Systems & DevOps, ...) with a small label each,
+  and their items as rounded tags that wrap. The group labels use the body
+  font, so they read as a level below the serif section headings.
+*/
+/* Tags are not running text, so they may use the full column width. */
+.section-body.skill-groups {
+  display: grid;
+  gap: 1.75rem;
+  max-width: none;
+}
+
+.skill-group h3 {
+  margin: 0 0 0.625rem;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
 .tag-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 0.5rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .tag-list li {
-  padding: 0.125rem 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
   background: var(--surface);
   border-radius: 999px;
   font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* Icons from assets/icons.svg; they take the accent colour. */
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  color: var(--accent);
+  fill: currentColor;
 }
 
 /* Education and experience: plain entries with a muted meta line. */

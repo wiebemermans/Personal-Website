@@ -16,7 +16,8 @@ Decided on 2026-12-21:
 
 Still open:
 
-- [ ] Which email alias to publish.
+- [ ] **Domain name:** none yet. It is needed for a normal web address and for HTTPS on the own server.
+- [ ] **Email address:** waits for the domain, by choice, so only one address is ever published (a separate mailbox or an alias service would work without a domain). Plan: an address such as `contact@<domain>` that forwards to the normal inbox (free through most registrars or Cloudflare Email Routing). Until then, the contact section shows only GitHub.
 
 ## 2. Build the site
 
@@ -32,12 +33,12 @@ Still open:
 
 Suggested sections; add, remove or reorder freely:
 
-- [ ] **About:** who you are, in two or three sentences
+- [x] **About:** a short intro (machine learning and the hardware side of computing). A personal side (hobbies) may get its own place later
 - [ ] **Projects:** none on the site yet. Coming soon, in this order: F1-Predictor (the main project), WRC-Predictor and Oxward. Per project: what it does, the stack, the result, a link to the repository and maybe a screenshot
-- [ ] **Skills:** languages and tools you actually use
-- [ ] **Education**
-- [ ] **Experience**
-- [ ] **Contact:** GitHub profile link and the public email alias
+- [x] **Skills:** languages and tools
+- [x] **Education:** Bachelor in Computer Science, Hasselt University, 2024 – present
+- [x] **Experience:** student job at Lidl (store employee), 2024 – present. Add CS-related experience when there is some
+- [ ] **Contact:** GitHub link done; the email address follows once there is a domain (section 1)
 
 Do not publish:
 

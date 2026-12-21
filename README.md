@@ -51,3 +51,5 @@ The site is fully static, so any static host can serve it: point the web root at
 ## Licence
 
 The code (HTML, CSS and JavaScript) is released under the [MIT License](LICENSE). The written content of the site, such as the CV and project descriptions, and any images are not: all rights reserved.
+
+The brand logos in `public/assets/icons.svg` come from [Simple Icons](https://simpleicons.org) (CC0 1.0); the brands themselves remain trademarks of their owners.
