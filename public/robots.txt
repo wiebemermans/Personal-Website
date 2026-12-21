@@ -1,0 +1,4 @@
+# Everything on this site may be crawled, except the raw prediction data.
+# Add a "Sitemap:" line (it needs an absolute URL) once there is a domain.
+User-agent: *
+Disallow: /data/
