@@ -31,8 +31,6 @@ Personal-Website/
 │   ├── css/style.css
 │   ├── js/main.js
 │   └── assets/        icons, images and other static files
-├── docs/
-│   └── PLAN.md        decisions, to-do list and content checklist
 ├── CLAUDE.md          context and rules for Claude Code
 ├── LICENSE
 └── README.md
