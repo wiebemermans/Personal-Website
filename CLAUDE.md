@@ -28,9 +28,9 @@ There is no build and no test suite. After a change, check by hand that the page
 
 ## Structure
 
-- `public/index.html` is the English home page and `public/nl/index.html` the Dutch one; `public/projects/index.html` and `public/nl/projects/index.html` are the projects pages (the home page shows only a few teasers that link there). All pages use `public/css/style.css`, which holds all styles (except `public/404.html`, see URLs below). `public/js/main.js` holds all scripts and `public/assets/` the static files.
-- There is no build step, so the header (with the nav) and the footer are copied into every page. A change to one of them must be made on all four pages. On the projects pages the nav links point back to the home sections (`../#skills`) and the current page's link has `aria-current="page"`.
-- `public/assets/icons.svg` is an icon sprite (one `<symbol>` per icon, used with `<use href="assets/icons.svg#name">`, `../assets/...` from `nl/` and `projects/`, `../../assets/...` from `nl/projects/`). Brand logos come from Simple Icons (CC0): copy the `<path>` of the 24x24 SVG into a new symbol. SVG files are XML, so a comment in them must not contain two hyphens in a row.
+- `public/index.html` is the English home page and `public/nl/index.html` the Dutch one; `public/projects/index.html` and `public/nl/projects/index.html` are the projects pages (the home page shows only a few teasers that link there). A project with more to show gets its own page under it: `public/projects/f1-predictor/index.html` and `public/nl/projects/f1-predictor/index.html`. All pages use `public/css/style.css`, which holds all styles (except `public/404.html`, see URLs below). `public/js/main.js` holds all scripts and `public/assets/` the static files.
+- There is no build step, so the header (with the nav) and the footer are copied into every page. A change to one of them must be made on all six pages. On the projects pages the nav links point back to the home sections (`../#skills`) and the current page's link has `aria-current="page"`; on a project's own page the Projects link has `aria-current="true"`.
+- `public/assets/icons.svg` is an icon sprite (one `<symbol>` per icon, used with `<use href="assets/icons.svg#name">`, `../assets/...` from `nl/` and `projects/`, `../../assets/...` from `nl/projects/` and `projects/f1-predictor/`, `../../../assets/...` from `nl/projects/f1-predictor/`). Brand logos come from Simple Icons (CC0): copy the `<path>` of the 24x24 SVG into a new symbol. SVG files are XML, so a comment in them must not contain two hyphens in a row.
 - `docs/PLAN.md` has the open decisions, the to-do list and the content checklist.
 
 ## Conventions
@@ -44,4 +44,6 @@ There is no build and no test suite. After a change, check by hand that the page
 
 ## Live data
 
-The projects pages show live F1 and WRC predictions, served by the server under `/data/f1/` and `/data/wrc/`. `public/data/` is git-ignored on purpose: never commit data files. Read section 3 of `docs/PLAN.md` before working on the widgets: it has the data contract, local setup and how the F1 widget works.
+The F1-Predictor page shows live data (the latest prediction, the Elo ranking and all scored races), served by the server under `/data/f1/`. The WRC data is planned under `/data/wrc/`. `public/data/` is git-ignored on purpose: never commit data files. Read section 3 of `docs/PLAN.md` before working on the widgets: it has the data contract, local setup and how the F1 blocks work.
+
+The rest of the F1-Predictor page is written by hand from that repository's `docs/model.md` and `docs/history/`: the test results, the shares in "What the model looks at" and the entries of "How the model evolved". When the model changes, update them on both language versions; the test result is also in the F1 row of both projects pages.
