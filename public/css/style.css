@@ -552,7 +552,9 @@ main > section + section {
   text-align: left;
 }
 
+/* The first column is only as wide as its content, so no gap in front of it. */
 .live-table :is(th, td):first-child {
+  width: 1%;
   padding-left: 0;
 }
 
