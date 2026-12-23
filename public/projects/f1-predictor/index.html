@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F1-Predictor · Wiebe Mermans</title>
+  <meta name="description" content="F1-Predictor predicts the finishing order of every Formula 1 race: the latest prediction, how it works, all scored races and the history of the model.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
+  <!-- Link preview. og:url and og:image need absolute URLs: add them once there is a domain. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wiebe Mermans">
+  <meta property="og:title" content="F1-Predictor · Wiebe Mermans">
+  <meta property="og:description" content="Predicts the finishing order of every Formula 1 race: the latest prediction, how it works, all scored races and the history of the model.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="nl_BE">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/main.js" defer></script>
+</head>
+<body>
+  <!--
+    English F1-Predictor page. The Dutch version is ../../nl/projects/f1-predictor/index.html:
+    keep both in step. The header and footer are copied on every page (there is no build step):
+    keep them the same. Files outside this folder are reached with ../ (relative URLs only).
+
+    Three blocks are live: main.js fills every [data-f1] element from /data/f1/ (see CLAUDE.md,
+    "Live data"). All their text is here, in the data-msg-* attributes and the templates, so the
+    Dutch page can translate it. {name} placeholders are filled in by the script.
+
+    Written by hand, from F1-Predictor's docs/model.md and docs/history/: the test results in
+    "How it works", the shares in "What the model looks at" and the entries of "How the model
+    evolved". Update them when the model changes.
+  -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <p class="site-name"><a href="../../">Wiebe Mermans</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../" aria-current="true">Projects</a></li>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../#education">Education</a></li>
+        <li><a href="../../#experience">Experience</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+        <li><a href="../../nl/projects/f1-predictor/" hreflang="nl" lang="nl">Nederlands</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <p class="back-link"><a href="../"><span aria-hidden="true">&larr;</span> All projects</a></p>
+      <h1>F1-Predictor</h1>
+      <p class="lead">Predicts the finishing order of every Formula 1 race after qualifying, and checks itself against the result. The code is on <a href="https://github.com/wiebemermans/F1-Predictor">GitHub</a>.</p>
+      <div class="project-meta">
+        <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#python"></use></svg>Python</p>
+        <p class="project-status">In progress</p>
+        <ul class="tag-list tag-list-compact" aria-label="Built with">
+          <li>pandas</li>
+          <li>scikit-learn</li>
+          <li>XGBoost</li>
+          <li>GitHub Actions</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="latest" aria-labelledby="latest-title">
+      <h2 id="latest-title">Latest prediction</h2>
+      <div class="section-body stack" data-f1="prediction" data-locale="en-GB"
+        data-msg-loading="Loading the latest prediction…"
+        data-msg-error="The latest prediction can't be loaded right now. Please try again later."
+        data-msg-unsupported="The prediction data is in a newer format than this page can read."
+        data-msg-dates="Race on {race}, predicted after qualifying on {predicted}."
+        data-msg-retrospective="Made after the race had been run: a test, not a real prediction."
+        data-msg-score="Position score {model}, versus {quali} for the qualifying order (0 = random, 100 = perfect)."
+        data-msg-show-all="Show all {count} drivers"
+        data-msg-show-less="Show the top 10 only">
+        <p data-slot="status">With JavaScript on, the latest prediction appears here. Its top 3 is also in the <a href="https://github.com/wiebemermans/F1-Predictor#readme">README on GitHub</a>.</p>
+        <template>
+          <p class="live-race" data-slot="race"></p>
+          <p class="live-meta" data-slot="dates"></p>
+          <p class="live-meta" data-slot="note" hidden></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="latest-title">
+            <table class="live-table" id="f1-latest-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="num" data-col="predicted"><abbr title="Predicted position">Pos</abbr></th>
+                  <th scope="col" data-col="driver">Driver</th>
+                  <th scope="col" data-col="team">Team</th>
+                  <th scope="col" class="num" data-col="quali"><abbr title="Qualifying position">Quali</abbr></th>
+                  <th scope="col" class="num" data-col="win">Win</th>
+                  <th scope="col" class="num" data-col="podium">Podium</th>
+                  <th scope="col" class="num" data-col="top10">Top 10</th>
+                  <th scope="col" class="num" data-col="result">Result</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button type="button" class="live-toggle" aria-controls="f1-latest-table" aria-expanded="false" hidden></button>
+          <p class="live-meta" data-slot="odds">Win, podium and top 10 are the driver's chances of each, from 20,000 simulated races.</p>
+          <p class="live-meta" data-slot="score" hidden></p>
+        </template>
+      </div>
+    </section>
+
+    <section id="how-it-works" aria-labelledby="how-it-works-title">
+      <h2 id="how-it-works-title">How it works</h2>
+      <div class="section-body stack">
+        <ol class="steps">
+          <li><strong>Collect.</strong> After qualifying, a scheduled GitHub Actions job fetches the qualifying result and all races since 2014 from the Jolpica-F1 API.</li>
+          <li><strong>Describe each driver.</strong> Starting position, recent form of the driver and the team, and the championship standings, using only what was known before the race.</li>
+          <li><strong>Rank.</strong> An XGBoost ranking model, retrained on all earlier races, puts the drivers in order.</li>
+          <li><strong>Simulate.</strong> 20,000 simulated races give each driver a chance of a win, a podium and a top 10. The 2027 season opener is the first race predicted with these chances.</li>
+          <li><strong>Check.</strong> After the race, the prediction is scored against the result, next to a simple rule: the qualifying order.</li>
+        </ol>
+
+        <h3>How it is tested</h3>
+        <p>Every test race is predicted with only earlier races as training data. The model was chosen on 140 races from 2015 to 2021, and then tested on 115 races from 2022 onwards that weren't used for that choice. The 2027 season is the next test on completely new races.</p>
+        <p>On those 115 races it beats the qualifying order by a small margin: position score 61.7 versus 58.6 (0 = random, 100 = perfect), with 232 of the 345 podium places right versus 221. It isn't better at picking the winner: the driver on pole won 67 of those races, the model's favourite 60.</p>
+
+        <h3>What it doesn't know</h3>
+        <ul class="project-highlights">
+          <li>Weather, tyre strategy and safety cars.</li>
+          <li>Grid penalties that are given after qualifying.</li>
+          <li>Who will retire. The simulation only knows that drivers at the front of the grid drop out less often.</li>
+          <li>Pace in practice. The public archive with those lap times has needed a login since October 2026.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="inputs" aria-labelledby="inputs-title">
+      <h2 id="inputs-title">What the model looks at</h2>
+      <div class="section-body stack">
+        <p>How much each input contributes to what the model learned from the training races:</p>
+        <ul class="bar-list">
+          <li><span>Starting position</span> <span class="bar-value">55%</span><svg class="bar" width="100%" height="8" aria-hidden="true" focusable="false"><rect width="55%" height="8" rx="2"/></svg></li>
+          <li><span>Team's points in the last 5 races</span> <span class="bar-value">21%</span><svg class="bar" width="100%" height="8" aria-hidden="true" focusable="false"><rect width="21%" height="8" rx="2"/></svg></li>
+          <li><span>Driver's points in the last 5 races</span> <span class="bar-value">10%</span><svg class="bar" width="100%" height="8" aria-hidden="true" focusable="false"><rect width="10%" height="8" rx="2"/></svg></li>
+          <li><span>Championship position and points</span> <span class="bar-value">7%</span><svg class="bar" width="100%" height="8" aria-hidden="true" focusable="false"><rect width="7%" height="8" rx="2"/></svg></li>
+          <li><span>Team's finishing positions in the last 5 races</span> <span class="bar-value">3%</span><svg class="bar" width="100%" height="8" aria-hidden="true" focusable="false"><rect width="3%" height="8" rx="2"/></svg></li>
+          <li><span>Everything else</span> <span class="bar-value">4%</span><svg class="bar" width="100%" height="8" aria-hidden="true" focusable="false"><rect width="4%" height="8" rx="2"/></svg></li>
+        </ul>
+        <p>So the prediction is mainly the starting order, corrected for recent form. Earlier results at the same circuit and the qualifying gap to the teammate are available too, but the model doesn't use them.</p>
+        <p class="live-meta">Measured on 9 December 2026, for the model now in use. This shows what the model relies on, not what causes a result.</p>
+      </div>
+    </section>
+
+    <section id="elo" aria-labelledby="elo-title">
+      <h2 id="elo-title">Elo ranking</h2>
+      <div class="section-body section-wide stack" data-f1="elo" data-locale="en-GB"
+        data-msg-loading="Loading the Elo ranking…"
+        data-msg-error="The Elo ranking can't be loaded right now. Please try again later."
+        data-msg-unsupported="The Elo ranking is in a newer format than this page can read."
+        data-msg-after="After the {race}, {date}."
+        data-msg-show-all="Show all {count} drivers"
+        data-msg-show-less="Show the top 10 only">
+        <p>A strength rating like the one used in chess: in every race, each pair of classified drivers counts as a duel. The driver and the car are rated separately, so a win in a fast car says less about the driver. For both, 1500 is average; the total is the sum of the two.</p>
+        <p>The prediction model doesn't use this rating, because <a href="#model-history">it didn't make the predictions better</a>.</p>
+        <p data-slot="status">With JavaScript on, the ranking appears here.</p>
+        <template>
+          <p class="live-meta" data-slot="after"></p>
+          <div class="elo-tables">
+            <div class="stack">
+              <h3 id="f1-elo-drivers-title">Drivers</h3>
+              <div class="table-scroll" tabindex="0" role="region" aria-labelledby="f1-elo-drivers-title">
+                <table class="live-table" id="f1-elo-drivers">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="num" data-col="rank"><abbr title="Rank">#</abbr></th>
+                      <th scope="col" data-col="driver">Driver</th>
+                      <th scope="col" data-col="team">Team</th>
+                      <th scope="col" class="num" data-col="driverRating"><abbr title="Rating of the driver">Driver</abbr></th>
+                      <th scope="col" class="num" data-col="teamRating"><abbr title="Rating of the car">Car</abbr></th>
+                      <th scope="col" class="num" data-col="total">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <button type="button" class="live-toggle" aria-controls="f1-elo-drivers" aria-expanded="false" hidden></button>
+            </div>
+            <div class="stack">
+              <h3 id="f1-elo-teams-title">Teams</h3>
+              <div class="table-scroll" tabindex="0" role="region" aria-labelledby="f1-elo-teams-title">
+                <table class="live-table" id="f1-elo-teams">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="num" data-col="rank"><abbr title="Rank">#</abbr></th>
+                      <th scope="col" data-col="team">Team</th>
+                      <th scope="col" class="num" data-col="rating">Rating</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <section id="races" aria-labelledby="races-title">
+      <h2 id="races-title">Race by race</h2>
+      <div class="section-body section-wide stack" data-f1="races" data-locale="en-GB"
+        data-msg-loading="Loading the scored races…"
+        data-msg-error="The scored races can't be loaded right now. Please try again later."
+        data-msg-unsupported="The race history is in a newer format than this page can read."
+        data-msg-summary="Average over {races} races: {model} for the model, {quali} for the qualifying order."
+        data-msg-winner-right="Winner predicted correctly: {winner}."
+        data-msg-winner-wrong="Predicted winner {predicted}, but {winner} won."
+        data-msg-hits="{podium} of the 3 podium places and {top10} of the top 10 were right."
+        data-msg-made="Predicted on {date} with the model {model}."
+        data-msg-show-all="Show all {count} races"
+        data-msg-show-less="Show the latest 10 only">
+        <p>Every prediction made before a race, next to what happened. The first was for the Qatar Grand Prix of 2026. One race says little; it takes a full season to judge the model.</p>
+        <p data-slot="status">With JavaScript on, the scored races appear here. They are also in the <a href="https://github.com/wiebemermans/F1-Predictor/blob/main/output/prediction_history.json">data file on GitHub</a>.</p>
+        <template>
+          <p data-slot="summary" hidden></p>
+          <p class="live-meta score-legend">Position score from 0 (random) to 100 (perfect):
+            <span><svg class="score-mark" width="12" height="12" aria-hidden="true" focusable="false"><circle data-mark="model" cx="6" cy="6" r="4.5"/></svg> model</span>
+            <span><svg class="score-mark" width="12" height="12" aria-hidden="true" focusable="false"><circle data-mark="quali" cx="6" cy="6" r="4.5"/></svg> qualifying order</span>
+          </p>
+          <ol class="race-list" id="f1-race-list" reversed></ol>
+          <button type="button" class="live-toggle" aria-controls="f1-race-list" aria-expanded="false" hidden></button>
+        </template>
+        <template data-part="race">
+          <li>
+            <details>
+              <summary>
+                <span class="race-name" data-slot="race"></span>
+                <span class="race-date" data-slot="date"></span>
+                <span class="race-scores">Model <strong data-slot="model"></strong>, qualifying <span data-slot="quali"></span></span>
+                <svg class="score-track" width="100%" height="12" aria-hidden="true" focusable="false">
+                  <line x1="0" x2="100%" y1="6" y2="6"/>
+                  <circle data-mark="quali" cy="6" r="4.5"/>
+                  <circle data-mark="model" cy="6" r="4.5"/>
+                </svg>
+              </summary>
+              <div class="race-detail stack">
+                <p><span data-slot="winner"></span> <span data-slot="hits"></span></p>
+                <div class="table-scroll" tabindex="0" role="region">
+                  <table class="live-table">
+                    <thead>
+                      <tr>
+                        <th scope="col" class="num" data-col="predicted"><abbr title="Predicted position">Pos</abbr></th>
+                        <th scope="col" data-col="driver">Driver</th>
+                        <th scope="col" data-col="team">Team</th>
+                        <th scope="col" class="num" data-col="quali"><abbr title="Qualifying position">Quali</abbr></th>
+                        <th scope="col" class="num" data-col="win">Win</th>
+                        <th scope="col" class="num" data-col="podium">Podium</th>
+                        <th scope="col" class="num" data-col="top10">Top 10</th>
+                        <th scope="col" class="num" data-col="result">Result</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <p class="live-meta" data-slot="made"></p>
+              </div>
+            </details>
+          </li>
+        </template>
+      </div>
+    </section>
+
+    <section id="model-history" aria-labelledby="model-history-title">
+      <h2 id="model-history-title">How the model evolved</h2>
+      <div class="section-body section-wide stack">
+        <p>The main changes to the model and the ideas that were tested, newest first. The error is the average number of places between a driver's predicted and real position, on the 140 races used to choose the model. Lower is better; the qualifying order scores 3.62.</p>
+        <ol class="timeline" reversed>
+          <li>
+            <time datetime="2026-12-19">19 Dec 2026</time>
+            <h3>Retirement chance by qualifying position</h3>
+            <p class="project-status is-active">In use</p>
+            <p class="timeline-text">Drivers who qualify at the front drop out less often (from 2014 to 2021: 9% from the first three places, 21% from eleventh and lower), and the simulated races now use that. It gave no gain on the 115 test races.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-15">15 Dec 2026</time>
+            <h3>Elo ratings as an input</h3>
+            <p class="project-status">Not adopted</p>
+            <p class="timeline-text">Every type of model improved a little with it, but the final model it led to was worse than the current one: error 3.55 instead of 3.52.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-10">10 Dec 2026</time>
+            <h3>Chances from simulated races</h3>
+            <p class="project-status is-active">In use</p>
+            <p class="timeline-text">20,000 simulations per race give the chances of a win, a podium and a top 10. On the 115 test races they beat chances based on the qualifying position alone (Brier score 0.081 versus 0.086, lower is better).</p>
+          </li>
+          <li>
+            <time datetime="2026-12-10">10 Dec 2026</time>
+            <h3>Four more seasons of training data (2010 to 2013)</h3>
+            <p class="project-status">Not adopted</p>
+            <p class="timeline-text">It helped 266 of the 320 tested configurations, but the final model it led to was worse: error 3.56 instead of 3.52.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-09">9 Dec 2026</time>
+            <h3>Second model: learns only from classified drivers</h3>
+            <p class="project-status is-active">In use</p>
+            <p class="timeline-text">A fast driver whose car breaks down ends up at the back, which says nothing about speed. Training without those results lowered the error from 3.55 to 3.52, but gave no gain on the 115 test races. Tuning also moved to Linux, where the predictions run. Name: <code>xgb_ranker_d2_n50_classified_all</code>.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-09">9 Dec 2026</time>
+            <h3>Renamed teams keep their history</h3>
+            <p class="project-status is-active">In use</p>
+            <p class="timeline-text">When Racing Point became Aston Martin, its recent form started from scratch. Now it carries over. The effect on the error is too small to measure.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-08">8 Dec 2026</time>
+            <h3>Recent races count more in training</h3>
+            <p class="project-status">Not adopted</p>
+            <p class="timeline-text">Extra weight for recent races made the final model worse. Recent form is already one of the inputs.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-08">8 Dec 2026</time>
+            <h3>Time gap to pole as an input</h3>
+            <p class="project-status">Not adopted</p>
+            <p class="timeline-text">How many tenths a driver was behind pole adds nothing measurable to the qualifying position itself.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-24">24 Nov 2026</time>
+            <h3>First model: an XGBoost ranker</h3>
+            <p class="project-status">Replaced</p>
+            <p class="timeline-text">Chosen from 80 configurations of four types of model, for its podium predictions. It predicted the last two races of 2026, Qatar and Abu Dhabi. Name: <code>xgb_ranker_d2_n50_all</code>.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-24">24 Nov 2026</time>
+            <h3>Inputs tested one group at a time</h3>
+            <p class="project-status is-active">In use</p>
+            <p class="timeline-text">On top of the starting position, the driver's recent form helped most. Earlier results at the circuit and the comparison with the teammate added nothing.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-05">5 Nov 2026</time>
+            <h3>The rules to beat</h3>
+            <p class="project-status is-active">In use</p>
+            <p class="timeline-text">Before any machine learning: the qualifying order and the championship standings as predictions, and a test that only ever learns from earlier races. A model is only useful if it does better.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Wiebe Mermans</p>
+  </footer>
+</body>
+</html>

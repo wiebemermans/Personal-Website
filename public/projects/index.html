@@ -67,47 +67,7 @@
           <li>Features are built without data leakage and checked by 500+ tests; CI fails below 90% coverage.</li>
         </ul>
         <p class="project-result">On 115 unseen races (2022 onwards) it beats the qualifying order by a small margin: position score 61.7 versus 58.6 (0 = random, 100 = perfect).</p>
-        <!--
-          Live widget: main.js fills it from /data/f1/ (see CLAUDE.md, "Live data").
-          All its text is here, in the data-msg-* attributes and the template, so the
-          Dutch page can translate it. {name} placeholders are filled in by the script.
-        -->
-        <section class="live-widget" aria-labelledby="f1-live-title" data-f1-widget data-locale="en-GB"
-          data-msg-loading="Loading the latest prediction…"
-          data-msg-error="The latest prediction can't be loaded right now. Please try again later."
-          data-msg-unsupported="The prediction data is in a newer format than this page can read."
-          data-msg-dates="Race on {race}, predicted after qualifying on {predicted}."
-          data-msg-retrospective="Made after the race had been run: a test, not a real prediction."
-          data-msg-score="Position score {model}, versus {quali} for the qualifying order."
-          data-msg-summary="All scored races so far ({races}): on average {model} versus {quali}."
-          data-msg-show-all="Show all {count} drivers"
-          data-msg-show-top="Show the top 10 only">
-          <h3 id="f1-live-title">Latest prediction</h3>
-          <p data-slot="status">With JavaScript on, the latest prediction appears here. Its top 3 is also in the <a href="https://github.com/wiebemermans/F1-Predictor#readme">README on GitHub</a>.</p>
-          <template>
-            <p class="live-race" data-slot="race"></p>
-            <p class="live-meta" data-slot="dates"></p>
-            <p class="live-meta" data-slot="note" hidden></p>
-            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="f1-live-title">
-              <table class="live-table" id="f1-live-table">
-                <thead>
-                  <tr>
-                    <th scope="col" class="num"><abbr title="Predicted position">Pos</abbr></th>
-                    <th scope="col">Driver</th>
-                    <th scope="col">Team</th>
-                    <th scope="col" class="num"><abbr title="Qualifying position">Quali</abbr></th>
-                    <th scope="col" class="num" data-col="win">Win chance</th>
-                    <th scope="col" class="num" data-col="result">Result</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-            <button type="button" class="live-toggle" aria-controls="f1-live-table" aria-expanded="false" hidden></button>
-            <p class="live-meta" data-slot="score" hidden></p>
-            <p class="live-meta" data-slot="summary" hidden></p>
-          </template>
-        </section>
+        <p><a href="f1-predictor/">Live predictions and model history</a></p>
         <p><a href="https://github.com/wiebemermans/F1-Predictor">F1-Predictor on GitHub</a></p>
       </div>
     </article>

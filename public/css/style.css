@@ -153,8 +153,8 @@ main,
   color: var(--accent);
 }
 
-/* The link to the page you are on (for example Projects on the projects page). */
-.site-header nav a[aria-current="page"] {
+/* The page you are on, or (aria-current="true") the page above it. */
+.site-header nav a[aria-current] {
   color: var(--fg);
   text-decoration: underline;
 }
@@ -183,6 +183,31 @@ main > section + section {
 /* Keep running text at a readable line length, also in the wide layout. */
 .section-body {
   max-width: var(--text-width);
+}
+
+/* For wide content: the section uses the full column, its text does not. */
+.section-body.section-wide {
+  max-width: none;
+}
+
+.section-wide > p {
+  max-width: var(--text-width);
+}
+
+/* Blocks under each other with even spacing, instead of their own margins. */
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.875rem;
+}
+
+.stack > :is(p, h3) {
+  margin: 0;
+}
+
+.stack > :not(:first-child):is(h3) {
+  margin-top: 1rem;
 }
 
 /*
@@ -409,7 +434,7 @@ main > section + section {
     grid-row: 1;
   }
 
-  .project-meta {
+  .project-row > .project-meta {
     grid-column: 1;
     grid-row: 1 / span 2;
     flex-direction: column;
@@ -424,12 +449,18 @@ main > section + section {
 }
 
 .project-status {
+  margin: 0;
   padding: 0.125rem 0.625rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--muted);
   font-size: 0.8125rem;
   line-height: 1.4;
+}
+
+.project-status.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .project-result {
@@ -446,23 +477,23 @@ main > section + section {
   font-size: 0.8125rem;
 }
 
+/* The top of a project's own page: everything about the project on one line. */
+.page-intro .project-meta {
+  margin-top: 1.25rem;
+}
+
+.page-intro .project-meta .tag-list {
+  width: auto;
+}
+
+.back-link {
+  margin: 0 0 0.75rem;
+}
+
 /*
-  Live data widget (the latest F1 prediction): a block under a thin rule, like
-  the teasers, with a compact table. The table scrolls sideways inside its
-  wrapper when a phone is too narrow, so the page itself never does.
+  Live data (F1-Predictor page): compact tables that scroll sideways inside
+  their wrapper when a phone is too narrow, so the page itself never does.
 */
-.live-widget {
-  display: grid;
-  gap: 0.625rem;
-  margin-top: 0.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--fg);
-}
-
-.live-widget h3 {
-  margin: 0;
-}
-
 .live-race {
   font-weight: 600;
 }
@@ -534,6 +565,254 @@ main > section + section {
   border-color: var(--accent);
 }
 
+/* Numbered steps, and any list in running text that needs some air. */
+.steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* Horizontal bars: a label and its value, with the bar on the line below. */
+.bar-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+}
+
+.bar-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  display: block;
+  background: var(--surface);
+  border-radius: 2px;
+  fill: var(--accent);
+}
+
+/* Elo ranking: drivers and teams, side by side when there is room. */
+.elo-tables {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem 2.5rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 60rem) {
+  .elo-tables {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+/*
+  Race by race: one line per race that opens to the details. Each line has a
+  track from 0 to 100 with both scores, so the list also reads as a chart.
+*/
+.score-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.875rem;
+}
+
+.score-mark {
+  vertical-align: -1px;
+}
+
+[data-mark="model"] {
+  fill: var(--accent);
+}
+
+[data-mark="quali"] {
+  fill: var(--bg);
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.race-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.race-list > li {
+  border-bottom: 1px solid var(--border);
+}
+
+.race-list summary {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.125rem 0.5rem;
+  padding-block: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.race-list summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Our own marker: a chevron that points down when the race is open. */
+.race-list summary::before {
+  content: "";
+  grid-row: 1;
+  align-self: start;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-top: 0.5rem;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+
+.race-list details[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.race-list summary:hover .race-name {
+  color: var(--accent);
+}
+
+.race-name {
+  font-weight: 600;
+}
+
+.race-date,
+.race-scores {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.race-scores {
+  grid-column: 2 / -1;
+  font-variant-numeric: tabular-nums;
+}
+
+.race-scores strong {
+  color: var(--fg);
+}
+
+.score-track {
+  grid-column: 2 / -1;
+  align-self: center;
+  overflow: visible;
+}
+
+.score-track line {
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.race-detail {
+  padding: 0.25rem 0 1.25rem 1.5rem;
+}
+
+@media (min-width: 60rem) {
+  .race-list summary {
+    grid-template-columns: 1rem minmax(0, 1fr) 13.5rem 12rem;
+    column-gap: 1rem;
+  }
+
+  .race-list .race-name,
+  .race-list .race-date {
+    grid-column: 2;
+  }
+
+  .race-list .race-date {
+    grid-row: 2;
+  }
+
+  .race-list .race-scores {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .score-track {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+
+  .race-detail {
+    max-width: calc(var(--text-width) + 2rem);
+    padding-left: 2rem;
+  }
+}
+
+/*
+  How the model evolved: date, title and verdict on one line, text below.
+  On phones the verdict goes next to the date, so titles get the full width.
+*/
+.timeline {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+
+.timeline time {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.timeline h3 {
+  order: 1;
+  width: 100%;
+  margin: 0;
+}
+
+.timeline-text {
+  order: 2;
+  width: 100%;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 48rem), print {
+  .timeline > li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+
+  .timeline h3,
+  .timeline-text {
+    order: 0;
+    width: auto;
+  }
+
+  .timeline-text {
+    grid-column: 2 / -1;
+    max-width: var(--text-width);
+  }
+}
+
+code {
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
 .site-footer {
   padding-block: 2rem 3rem;
   border-top: 1px solid var(--border);
@@ -587,7 +866,8 @@ main > section + section {
   .skip-link,
   .site-header nav,
   .more-link,
-  .live-toggle {
+  .live-toggle,
+  .back-link {
     display: none;
   }
 
@@ -642,7 +922,8 @@ main > section + section {
   .teaser,
   .skill-group,
   .project-row,
-  .live-widget {
+  .race-list > li,
+  .timeline > li {
     break-inside: avoid;
   }
 }
