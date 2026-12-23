@@ -669,10 +669,25 @@ main > section + section {
   stroke-width: 2;
 }
 
+/* Each season has its own heading; one without visible races is left out. */
+.race-seasons {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 0.75rem;
+}
+
+.race-season:not(:has(.race-list > li:not([hidden]))) {
+  display: none;
+}
+
+.race-season h3 {
+  margin: 0 0 0.625rem;
+}
+
 .race-list {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--fg);
   list-style: none;
 }
 
@@ -720,14 +735,26 @@ main > section + section {
 }
 
 .race-date,
-.race-scores {
+.race-scores,
+.race-winner {
   color: var(--muted);
   font-size: 0.9375rem;
 }
 
+.race-date,
+.race-winner {
+  text-align: right;
+}
+
 .race-scores {
-  grid-column: 2 / -1;
+  grid-column: 2;
   font-variant-numeric: tabular-nums;
+}
+
+/* Was the winner right? The mark and the text say it, the colour helps. */
+.race-winner.is-right {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .race-scores strong {
@@ -755,19 +782,21 @@ main > section + section {
     column-gap: 1rem;
   }
 
-  .race-list .race-name,
   .race-list .race-date {
     grid-column: 2;
-  }
-
-  .race-list .race-date {
     grid-row: 2;
+    text-align: left;
   }
 
   .race-list .race-scores {
     grid-column: 3;
-    grid-row: 1 / span 2;
-    align-self: center;
+    grid-row: 1;
+  }
+
+  .race-list .race-winner {
+    grid-column: 3;
+    grid-row: 2;
+    text-align: left;
   }
 
   .score-track {

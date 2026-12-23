@@ -16,8 +16,8 @@
   <meta property="og:locale" content="nl_BE">
   <meta property="og:locale:alternate" content="en_GB">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../css/style.css?v=2">
-  <script src="../../../js/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="../../../css/style.css?v=3">
+  <script src="../../../js/main.js?v=3" defer></script>
 </head>
 <body>
   <!--
@@ -86,7 +86,7 @@
             <table class="live-table" id="f1-latest-table">
               <thead>
                 <tr>
-                  <th scope="col" class="num" data-col="predicted"><abbr title="Voorspelde positie">Pos</abbr></th>
+                  <th scope="col" class="num" data-col="predicted">Voorspeld</th>
                   <th scope="col" data-col="driver">Rijder</th>
                   <th scope="col" data-col="team">Team</th>
                   <th scope="col" class="num" data-col="quali"><abbr title="Kwalificatiepositie">Kwali</abbr></th>
@@ -209,6 +209,7 @@
         data-msg-error="De gescoorde races kunnen nu niet geladen worden. Probeer het later opnieuw."
         data-msg-unsupported="De racegeschiedenis heeft een nieuwer formaat dan deze pagina kan lezen."
         data-msg-summary="Gemiddelde over {races} races: {model} voor het model, {quali} voor de kwalificatievolgorde."
+        data-msg-season="Seizoen {season}"
         data-msg-winner-right="Winnaar juist voorspeld: {winner}."
         data-msg-winner-wrong="Voorspelde winnaar was {predicted}, maar {winner} won."
         data-msg-hits="Juist: {podium} van de 3 podiumplaatsen en {top10} van de top 10."
@@ -223,8 +224,14 @@
             <span><svg class="score-mark" width="12" height="12" aria-hidden="true" focusable="false"><circle data-mark="model" cx="6" cy="6" r="4.5"/></svg> model</span>
             <span><svg class="score-mark" width="12" height="12" aria-hidden="true" focusable="false"><circle data-mark="quali" cx="6" cy="6" r="4.5"/></svg> kwalificatievolgorde</span>
           </p>
-          <ol class="race-list" id="f1-race-list" reversed></ol>
+          <div class="race-seasons" id="f1-race-list"></div>
           <button type="button" class="live-toggle" aria-controls="f1-race-list" aria-expanded="false" hidden></button>
+        </template>
+        <template data-part="season">
+          <div class="race-season">
+            <h3 data-slot="season"></h3>
+            <ol class="race-list" reversed></ol>
+          </div>
         </template>
         <template data-part="race">
           <li>
@@ -233,6 +240,8 @@
                 <span class="race-name" data-slot="race"></span>
                 <span class="race-date" data-slot="date"></span>
                 <span class="race-scores">Model <strong data-slot="model"></strong>, kwalificatie <span data-slot="quali"></span></span>
+                <span class="race-winner is-right" data-slot="right"><span aria-hidden="true">✓</span> Winnaar juist</span>
+                <span class="race-winner" data-slot="wrong"><span aria-hidden="true">✗</span> Winnaar fout</span>
                 <svg class="score-track" width="100%" height="12" aria-hidden="true" focusable="false">
                   <line x1="0" x2="100%" y1="6" y2="6"/>
                   <circle data-mark="quali" cy="6" r="4.5"/>
@@ -245,7 +254,7 @@
                   <table class="live-table">
                     <thead>
                       <tr>
-                        <th scope="col" class="num" data-col="predicted"><abbr title="Voorspelde positie">Pos</abbr></th>
+                        <th scope="col" class="num" data-col="predicted">Voorspeld</th>
                         <th scope="col" data-col="driver">Rijder</th>
                         <th scope="col" data-col="team">Team</th>
                         <th scope="col" class="num" data-col="quali"><abbr title="Kwalificatiepositie">Kwali</abbr></th>

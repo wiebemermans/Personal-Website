@@ -194,7 +194,7 @@
     const skip = [...(hasOdds ? [] : ["win", "podium", "top10"]), ...(results ? [] : ["result"])];
     const sorted = [...drivers].sort((a, b) => a.predicted_position - b.predicted_position);
     const rows = fillTable(table, sorted, {
-      predicted: (driver) => String(driver.predicted_position),
+      predicted: (driver) => `P${driver.predicted_position}`,
       driver: driverName,
       team: (driver) => teamName(driver.constructor_id),
       quali: (driver) => (Number.isInteger(driver.quali_position) ? `P${driver.quali_position}` : "–"),
@@ -265,13 +265,16 @@
     });
   }
 
-  // One line per race with both scores; it opens to the full comparison.
+  // A copy of the element in <template data-part="name">.
+  const part = (root, name) => root.querySelector(`template[data-part="${name}"]`).content.cloneNode(true).firstElementChild;
+
+  // One line per race with both scores and whether the winner was right; it
+  // opens to the full comparison.
   function raceItem(entry, root, number) {
     const messages = root.dataset;
-    const item = root.querySelector('template[data-part="race"]').content.cloneNode(true).firstElementChild;
+    const item = part(root, "race");
     const { race, scores, drivers } = entry;
-    const name = raceName(race);
-    slot(item, "race").textContent = name;
+    slot(item, "race").textContent = race.race_name;
     slot(item, "date").append(timeElement(String(race.date), messages.locale));
     for (const [mark, key] of [["model", "prediction"], ["quali", "qualifying_position"]]) {
       const score = scores[key].position_score;
@@ -287,7 +290,9 @@
 
     const predicted = drivers.find((driver) => driver.predicted_position === 1);
     const winner = drivers.find((driver) => driver.finish_position === 1);
-    fillMessage(slot(item, "winner"), predicted === winner ? messages.msgWinnerRight : messages.msgWinnerWrong, {
+    const winnerRight = scores.prediction.winner_hit === 1;
+    slot(item, winnerRight ? "wrong" : "right").remove();
+    fillMessage(slot(item, "winner"), winnerRight ? messages.msgWinnerRight : messages.msgWinnerWrong, {
       predicted: driverName(predicted), winner: driverName(winner),
     });
     fillMessage(slot(item, "hits"), messages.msgHits, {
@@ -298,7 +303,7 @@
     fillMessage(slot(item, "made"), messages.msgMade, {
       date: timeElement(String(entry.prediction_generated_at), messages.locale), model,
     });
-    item.querySelector(".table-scroll").setAttribute("aria-label", name);
+    item.querySelector(".table-scroll").setAttribute("aria-label", raceName(race));
     fillPrediction(item.querySelector("table"), drivers, byDriver(drivers));
     return item;
   }
@@ -313,9 +318,23 @@
         races: model.races, model: number.format(model.position_score), quali: number.format(quali.position_score),
       });
     }
-    // The file is in race order; the page shows the latest race first.
-    const items = history.races.map((entry) => raceItem(entry, root, number)).reverse();
-    view.querySelector(".race-list").append(...items);
+    // The file is in race order; the page shows the latest race first, with a
+    // heading per season.
+    const items = [];
+    let season = null;
+    let list = null;
+    for (const entry of [...history.races].reverse()) {
+      if (entry.race.season !== season) {
+        season = entry.race.season;
+        const group = part(root, "season");
+        fillMessage(slot(group, "season"), messages.msgSeason, { season });
+        list = group.querySelector(".race-list");
+        view.querySelector(".race-seasons").append(group);
+      }
+      const item = raceItem(entry, root, number);
+      list.append(item);
+      items.push(item);
+    }
     limitItems(view.querySelector(".live-toggle"), items, TOP_ROWS, messages);
   }
 
