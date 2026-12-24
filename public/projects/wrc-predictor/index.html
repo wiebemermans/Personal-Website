@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WRC-Predictor · Wiebe Mermans</title>
+  <meta name="description" content="WRC-Predictor predicts the final order of every World Rally Championship rally, before the start and after every stage: the latest prediction, how it works and all scored rallies.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
+  <!-- Link preview. og:url and og:image need absolute URLs: add them once there is a domain. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wiebe Mermans">
+  <meta property="og:title" content="WRC-Predictor · Wiebe Mermans">
+  <meta property="og:description" content="WRC-Predictor predicts the final order of every World Rally Championship rally, before the start and after every stage: the latest prediction, how it works and all scored rallies.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="nl_BE">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css?v=5">
+  <script src="../../js/main.js?v=5" defer></script>
+</head>
+<body>
+  <!--
+    English WRC-Predictor page. The Dutch version is ../../nl/projects/wrc-predictor/index.html:
+    keep both in step. The header and footer are copied on every page (there is no build step):
+    keep them the same. Files outside this folder are reached with ../ (relative URLs only).
+
+    Two blocks are live: main.js fills every [data-wrc] element from /data/wrc/ (see CLAUDE.md,
+    "Live data"). All their text is here, in the data-msg-* attributes and the templates, so
+    the Dutch page can translate it. {name} placeholders are filled in by the script.
+
+    Written by hand, from WRC-Predictor's docs/model.md and docs/evaluation.md: everything in
+    "How it works". Update it when the model changes; the texts about the simple rules (there and
+    in the data-msg-rule* attributes) must change when the trained model goes live.
+  -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <p class="site-name"><a href="../../">Wiebe Mermans</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../" aria-current="true">Projects</a></li>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../#education">Education</a></li>
+        <li><a href="../../#experience">Experience</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+        <li><a href="../../nl/projects/wrc-predictor/" hreflang="nl" lang="nl">Nederlands</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <p class="back-link"><a href="../"><span aria-hidden="true">&larr;</span> All projects</a></p>
+      <h1>WRC-Predictor</h1>
+      <p class="lead">Predicts the final order of the top class at every World Rally Championship rally, before the start and again after every stage, and checks itself against the result. The code is on <a href="https://github.com/wiebemermans/WRC-Predictor">GitHub</a>.</p>
+      <div class="project-meta">
+        <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#python"></use></svg>Python</p>
+        <p class="project-status">Early prototype</p>
+        <ul class="tag-list tag-list-compact" aria-label="Built with">
+          <li>pandas</li>
+          <li>scikit-learn</li>
+          <li>GitHub Actions</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="latest" aria-labelledby="latest-title">
+      <h2 id="latest-title">Latest prediction</h2>
+      <div class="section-body section-wide stack" data-wrc="prediction" data-locale="en-GB"
+        data-msg-loading="Loading the latest prediction…"
+        data-msg-error="The latest prediction can't be loaded right now. Please try again later."
+        data-msg-unsupported="The prediction data is in a newer format than this page can read."
+        data-msg-empty="There is no prediction yet. The first one comes just before Rallye Monte-Carlo (21 to 24 January 2027)."
+        data-msg-before="Rally on {dates}. Predicted before the start, on {predicted}."
+        data-msg-during="Rally on {dates}. Predicted after {stage} of {planned}, on {predicted}."
+        data-msg-rule-championship="This doesn't come from the trained model yet, but from a simple rule ({model}): the order of the championship. At the first rally of a season, last season's points decide."
+        data-msg-rule-current-order="This doesn't come from a trained model, but from a simple rule ({model}): the rally ends in the order of this moment, with the cars that are out at the bottom."
+        data-msg-rule="This doesn't come from a trained model, but from a simple rule ({model})."
+        data-msg-model="Made by the model {model}."
+        data-msg-score="Position score of this prediction: {score} (0 = random, 100 = perfect)."
+        data-msg-leader="Leader"
+        data-msg-running="Running"
+        data-msg-out="Out"
+        data-msg-rejoined="Rejoined"
+        data-msg-show-all="Show all {count} cars"
+        data-msg-show-less="Show the top 10 only">
+        <p data-slot="status">With JavaScript on, the latest prediction appears here. It is also in the <a href="https://github.com/wiebemermans/WRC-Predictor#readme">README on GitHub</a>.</p>
+        <template>
+          <p class="live-race" data-slot="rally"></p>
+          <p class="live-meta" data-slot="dates"></p>
+          <p class="live-meta" data-slot="model"></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="latest-title">
+            <table class="live-table" id="wrc-latest-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-col="predicted">Predicted</th>
+                  <th scope="col" data-col="driver">Driver</th>
+                  <th scope="col" data-col="make">Make</th>
+                  <th scope="col" class="num" data-col="now"><abbr title="Position at this moment">Now</abbr></th>
+                  <th scope="col" class="num" data-col="gap">Gap</th>
+                  <th scope="col" data-col="status">Status</th>
+                  <th scope="col" class="num" data-col="shakedown"><abbr title="Fastest time in the test stage before the rally">Shakedown</abbr></th>
+                  <th scope="col" class="num" data-col="result">Result</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button type="button" class="live-toggle" aria-controls="wrc-latest-table" aria-expanded="false" hidden></button>
+          <p class="live-meta" data-slot="legend" hidden>Rejoined: the car missed one or more stages and is driving again, with a time penalty.</p>
+          <p class="live-meta" data-slot="score" hidden></p>
+        </template>
+      </div>
+    </section>
+
+    <section id="how-it-works" aria-labelledby="how-it-works-title">
+      <h2 id="how-it-works-title">How it works</h2>
+      <div class="section-body stack">
+        <ol class="steps">
+          <li><strong>Collect.</strong> An hourly GitHub Actions job fetches the entry list, the start list, the shakedown times (a test stage before the rally) and the stage times from the data service behind wrc.com. The history goes back to 2018.</li>
+          <li><strong>Predict before the start.</strong> From the day before the rally, the cars of the top class are put in order. The prediction is updated until the first stage starts.</li>
+          <li><strong>Predict again during the rally.</strong> After a completed stage there is a new prediction, using the stages already driven. The job doesn't catch every stage, so there can be gaps.</li>
+          <li><strong>Check.</strong> After the rally, every prediction gets a score based on the result.</li>
+        </ol>
+
+        <h3>Rules first, then the model</h3>
+        <p>For now, the live predictions come from two simple rules: the championship order before the start, and the current order during the rally. A trained model (ridge regression) did better than the championship order in the tests. It looks at championship points, recent pace, the team's results, the shakedown and how often a driver retires, and it takes over the prediction before the start after Rallye Monte-Carlo 2027. There is no trained model for during the rally yet.</p>
+
+        <h3>How it is tested</h3>
+        <p>Every test rally is predicted with only earlier rallies as training data. The model was chosen on 58 rallies from 2019 to 2023, and then tested on 40 rallies from 2024 onwards that weren't used for that choice.</p>
+        <p>On those 40 rallies it beats the championship order: position score 33.1 versus 26.8 (0 = random, 100 = perfect). It isn't better at picking the winner: over all 98 rallies, both were right in 21.4% of them.</p>
+        <p>During a rally, the current order is hard to beat. On the same 40 rallies it scores 38.6 in the first quarter of the distance, 77.9 between half and three quarters, and 91.2 in the last quarter before the final stage.</p>
+
+        <h3>What it doesn't know</h3>
+        <ul class="project-highlights">
+          <li>Punctures, crashes and the weather.</li>
+          <li>How the cars of 2027 compare. New technical rules start that season, and every rally in the history was driven with older cars.</li>
+          <li>How well it does live. All scores above come from past rallies; Rallye Monte-Carlo 2027 is the first real test.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rallies" aria-labelledby="rallies-title">
+      <h2 id="rallies-title">Rally by rally</h2>
+      <div class="section-body section-wide stack" data-wrc="rallies" data-locale="en-GB"
+        data-msg-loading="Loading the scored rallies…"
+        data-msg-error="The scored rallies can't be loaded right now. Please try again later."
+        data-msg-unsupported="The rally history is in a newer format than this page can read."
+        data-msg-empty="No rally has been scored yet. The first scores come a few days after Rallye Monte-Carlo (21 to 24 January 2027)."
+        data-msg-summary="Average position score of all scored predictions: {before} before the start, {during} during the rally."
+        data-msg-season="{season} season"
+        data-msg-winner="Winner: {winner}."
+        data-msg-before-start="Before the start"
+        data-msg-right="Right"
+        data-msg-wrong="Wrong"
+        data-msg-podium="{podium} of 3"
+        data-msg-show-all="Show all {count} rallies"
+        data-msg-show-less="Show the latest 10 only">
+        <p>Every saved prediction next to what happened. The score during the rally is the average over all predictions after a stage; right or wrong is about the winner predicted before the start.</p>
+        <p data-slot="status">With JavaScript on, the scored rallies appear here. They are also in the <a href="https://github.com/wiebemermans/WRC-Predictor/blob/main/output/prediction_history.json">data file on GitHub</a>.</p>
+        <template>
+          <p data-slot="summary" hidden></p>
+          <p class="live-meta score-legend">Position score from 0 (random) to 100 (perfect):
+            <span><svg class="score-mark" width="12" height="12" aria-hidden="true" focusable="false"><circle data-mark="before" cx="6" cy="6" r="4.5"/></svg> before the start</span>
+            <span><svg class="score-mark" width="12" height="12" aria-hidden="true" focusable="false"><circle data-mark="during" cx="6" cy="6" r="4.5"/></svg> during the rally</span>
+          </p>
+          <div class="race-seasons" id="wrc-rally-list"></div>
+          <button type="button" class="live-toggle" aria-controls="wrc-rally-list" aria-expanded="false" hidden></button>
+        </template>
+        <template data-part="season">
+          <div class="race-season">
+            <h3 data-slot="season"></h3>
+            <ol class="race-list" reversed></ol>
+          </div>
+        </template>
+        <template data-part="rally">
+          <li>
+            <details>
+              <summary>
+                <span class="race-name" data-slot="rally"></span>
+                <span class="race-date" data-slot="date"></span>
+                <span class="race-scores">Before <strong data-slot="before"></strong>, during <span data-slot="during"></span></span>
+                <span class="race-winner is-right" data-slot="right"><span aria-hidden="true">✓</span> Winner right</span>
+                <span class="race-winner" data-slot="wrong"><span aria-hidden="true">✗</span> Winner wrong</span>
+                <svg class="score-track" width="100%" height="12" aria-hidden="true" focusable="false">
+                  <line x1="0" x2="100%" y1="6" y2="6"/>
+                  <circle data-mark="before" cy="6" r="4.5"/>
+                  <circle data-mark="during" cy="6" r="4.5"/>
+                </svg>
+              </summary>
+              <div class="race-detail stack">
+                <p data-slot="winner"></p>
+                <div class="table-scroll" tabindex="0" role="region">
+                  <table class="live-table">
+                    <thead>
+                      <tr>
+                        <th scope="col" data-col="moment">Moment</th>
+                        <th scope="col" class="num" data-col="distance">Distance</th>
+                        <th scope="col" data-col="model">Rule or model</th>
+                        <th scope="col" class="num" data-col="score">Score</th>
+                        <th scope="col" data-col="winner">Winner</th>
+                        <th scope="col" class="num" data-col="podium">Podium</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </li>
+        </template>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Wiebe Mermans</p>
+  </footer>
+</body>
+</html>
