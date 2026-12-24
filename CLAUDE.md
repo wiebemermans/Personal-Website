@@ -49,4 +49,4 @@ The F1-Predictor page shows live data (the latest prediction, the Elo ranking an
 
 The rest of the F1-Predictor page is written by hand from that repository's `docs/model.md` and `docs/history/`: the test results, the shares in "What the model looks at" and the entries of "How the model evolved". When the model changes, update them on both language versions; the test result is also in the F1 row of both projects pages.
 
-On the WRC-Predictor page, all of "How it works" is written by hand from that repository's `docs/model.md` and `docs/evaluation.md`, on both language versions; the test result is also in the WRC row of both projects pages. When the trained model goes live, the texts about the simple rules must change: in "How it works" and in the `data-msg-rule*` attributes.
+On the WRC-Predictor page, all of "How it works" is written by hand from that repository's `docs/` (`model.md`, `evaluation.md`, `features.md` and `automation.md`), on both language versions; the test result is also in the WRC row of both projects pages. When the trained model goes live, the texts about the simple rules must change: in "How it works" and in the `data-msg-rule*` attributes.

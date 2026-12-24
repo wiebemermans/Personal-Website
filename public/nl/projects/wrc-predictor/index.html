@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WRC-Predictor · Wiebe Mermans</title>
-  <meta name="description" content="WRC-Predictor voorspelt de einduitslag van elke rally van het wereldkampioenschap rally (WRC), vóór de start en na elke klassementsproef: de laatste voorspelling, hoe het werkt en alle gescoorde rally's.">
+  <meta name="description" content="WRC-Predictor voorspelt de einduitslag van elke rally van het wereldkampioenschap rally (WRC), vóór de start en tijdens de rally: de laatste voorspelling, hoe het werkt en alle gescoorde rally's.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wiebe Mermans">
   <meta property="og:title" content="WRC-Predictor · Wiebe Mermans">
-  <meta property="og:description" content="WRC-Predictor voorspelt de einduitslag van elke rally van het wereldkampioenschap rally (WRC), vóór de start en na elke klassementsproef: de laatste voorspelling, hoe het werkt en alle gescoorde rally's.">
+  <meta property="og:description" content="WRC-Predictor voorspelt de einduitslag van elke rally van het wereldkampioenschap rally (WRC), vóór de start en tijdens de rally: de laatste voorspelling, hoe het werkt en alle gescoorde rally's.">
   <meta property="og:locale" content="nl_BE">
   <meta property="og:locale:alternate" content="en_GB">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
@@ -29,9 +29,10 @@
     "Live data"). All their text is here, in the data-msg-* attributes and the templates, so
     this page has its own translation. {name} placeholders are filled in by the script.
 
-    Written by hand, from WRC-Predictor's docs/model.md and docs/evaluation.md: everything in
-    "How it works". Update it when the model changes; the texts about the simple rules (there and
-    in the data-msg-rule* attributes) must change when the trained model goes live.
+    Written by hand, from WRC-Predictor's docs (model.md, evaluation.md, features.md and
+    automation.md): everything in "How it works". Update it when the model changes; the texts
+    about the simple rules (there and in the data-msg-rule* attributes) must change when the
+    trained model goes live.
   -->
   <a class="skip-link" href="#main">Naar de inhoud</a>
 
@@ -53,7 +54,7 @@
     <div class="page-intro">
       <p class="back-link"><a href="../"><span aria-hidden="true">&larr;</span> Alle projecten</a></p>
       <h1>WRC-Predictor</h1>
-      <p class="lead">Voorspelt de einduitslag van de topklasse bij elke rally van het wereldkampioenschap rally (WRC), vóór de start en opnieuw na elke klassementsproef, en controleert zichzelf daarna aan de hand van de echte uitslag. De code staat op <a href="https://github.com/wiebemermans/WRC-Predictor">GitHub</a>.</p>
+      <p class="lead">Voorspelt de einduitslag van de topklasse bij elke rally van het wereldkampioenschap rally (WRC), vóór de start en opnieuw tijdens de rally, en controleert zichzelf daarna aan de hand van de echte uitslag. De code staat op <a href="https://github.com/wiebemermans/WRC-Predictor">GitHub</a>.</p>
       <div class="project-meta">
         <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../../assets/icons.svg#python"></use></svg>Python</p>
         <p class="project-status">Eerste prototype</p>
@@ -72,9 +73,9 @@
         data-msg-error="De laatste voorspelling kan nu niet geladen worden. Probeer het later opnieuw."
         data-msg-unsupported="De voorspellingsdata heeft een nieuwer formaat dan deze pagina kan lezen."
         data-msg-empty="Er is nog geen voorspelling. De eerste komt vlak voor Rallye Monte-Carlo (21 tot en met 24 januari 2027)."
-        data-msg-before="Rally op {dates}. Voorspeld vóór de start, op {predicted}."
-        data-msg-during="Rally op {dates}. Voorspeld na {stage} van {planned}, op {predicted}."
-        data-msg-rule-championship="Dit komt nog niet van het getrainde model, maar van een eenvoudige regel ({model}): de stand in het kampioenschap. Bij de eerste rally van een seizoen tellen de punten van het vorige seizoen."
+        data-msg-before="Rally van {dates}. Voorspeld vóór de start, op {predicted}."
+        data-msg-during="Rally van {dates}. Voorspeld na {stage} van {planned}, op {predicted}."
+        data-msg-rule-championship="Dit komt nog niet van het getrainde model, maar van een eenvoudige regel ({model}): de stand in het kampioenschap, door het project zelf berekend uit eerdere uitslagen in de topklasse en dus niet de officiële stand. Bij de eerste rally van een seizoen tellen de punten van het vorige seizoen."
         data-msg-rule-current-order="Dit komt niet van een getraind model, maar van een eenvoudige regel ({model}): de rally eindigt in de volgorde van dit moment, met de uitgevallen auto's onderaan."
         data-msg-rule="Dit komt niet van een getraind model, maar van een eenvoudige regel ({model})."
         data-msg-model="Gemaakt door het model {model}."
@@ -118,19 +119,19 @@
       <h2 id="how-it-works-title">Hoe het werkt</h2>
       <div class="section-body stack">
         <ol class="steps">
-          <li><strong>Verzamelen.</strong> Een GitHub Actions-job haalt elk uur de inschrijvingslijst, de startlijst, de shakedowntijden (een testproef vóór de rally) en de tijden van de klassementsproeven op bij de dataservice achter wrc.com. De geschiedenis gaat terug tot 2018.</li>
+          <li><strong>Verzamelen.</strong> Een GitHub Actions-job, die elk uur gepland staat, haalt de inschrijvingslijst, de startlijst, de shakedowntijden (een testproef vóór de rally) en de tijden van de klassementsproeven op bij de dataservice achter wrc.com. De geschiedenis gaat terug tot 2018.</li>
           <li><strong>Voorspellen vóór de start.</strong> Vanaf de dag voor de rally worden de auto's van de topklasse in volgorde gezet. De voorspelling wordt bijgewerkt tot de eerste klassementsproef begint.</li>
-          <li><strong>Opnieuw voorspellen tijdens de rally.</strong> Na een afgewerkte klassementsproef komt er een nieuwe voorspelling, op basis van de proeven die al gereden zijn. De job ziet niet elke proef op tijd, dus er kunnen gaten in zitten.</li>
+          <li><strong>Opnieuw voorspellen tijdens de rally.</strong> Na een afgewerkte klassementsproef komt er een nieuwe voorspelling, op basis van de proeven die al gereden zijn. GitHub start de job veel minder vaak dan gepland, dus veel proeven krijgen geen eigen voorspelling.</li>
           <li><strong>Controleren.</strong> Na de rally krijgt elke voorspelling een score op basis van de uitslag.</li>
         </ol>
 
         <h3>Eerst regels, dan het model</h3>
-        <p>Voorlopig komen de live voorspellingen van twee eenvoudige regels: de stand in het kampioenschap vóór de start, en de volgorde van dat moment tijdens de rally. Een getraind model (ridge-regressie) deed het in de tests beter dan de stand in het kampioenschap. Het kijkt naar kampioenschapspunten, recent tempo, de resultaten van het team, de shakedown en hoe vaak een rijder uitvalt, en neemt na Rallye Monte-Carlo 2027 de voorspelling vóór de start over. Voor tijdens de rally is er nog geen getraind model.</p>
+        <p>Voorlopig komen de live voorspellingen van twee eenvoudige regels: de stand in het kampioenschap vóór de start (door het project zelf berekend, niet de officiële), en de volgorde van dat moment tijdens de rally. Een getraind model (ridge-regressie) deed het in de tests beter dan de stand in het kampioenschap. Het kijkt naar kampioenschapspunten, recent tempo, de resultaten van het team, de shakedown en hoe vaak een rijder uitvalt, en moet na Rallye Monte-Carlo 2027 de voorspelling vóór de start overnemen. Voor de voorspelling tijdens de rally is er nog geen getraind model.</p>
 
         <h3>Hoe het getest wordt</h3>
         <p>Elke testrally wordt voorspeld met alleen eerdere rally's als trainingsdata. Het model is gekozen op 58 rally's van 2019 tot en met 2023. Daarna is het getest op 40 rally's vanaf 2024 die niet voor die keuze gebruikt zijn.</p>
-        <p>Op die 40 rally's doet het model het beter dan de stand in het kampioenschap: positiescore 33,1 tegenover 26,8 (0 = willekeurig, 100 = perfect). De winnaar kiezen kan het niet beter: over alle 98 rally's hadden ze allebei in 21,4% van de gevallen gelijk.</p>
-        <p>Tijdens een rally is de volgorde van dat moment moeilijk te verslaan. Op dezelfde 40 rally's scoort die 38,6 in het eerste kwart van de afstand, 77,9 tussen de helft en drie kwart, en 91,2 in het laatste kwart vóór de slotproef.</p>
+        <p>Op die 40 rally's doet het model het beter dan de stand in het kampioenschap: positiescore 33,1 tegenover 26,8 (0 = willekeurig, 100 = perfect). De winnaar kiezen kan het niet beter: over alle 98 rally's wezen ze elk in 21,4% van de gevallen de juiste winnaar aan.</p>
+        <p>Tijdens een rally is de volgorde van dat moment een sterke regel, vooral naar het einde toe. Op dezelfde 40 rally's scoort die 38,6 in het eerste kwart van de afstand, 77,9 tussen de helft en drie kwart, en 91,2 in het laatste kwart vóór de slotproef.</p>
 
         <h3>Wat het niet weet</h3>
         <ul class="project-highlights">
@@ -157,7 +158,7 @@
         data-msg-podium="{podium} van 3"
         data-msg-show-all="Toon alle {count} rally's"
         data-msg-show-less="Toon alleen de laatste 10">
-        <p>Elke bewaarde voorspelling naast wat er echt gebeurde. De score tijdens de rally is het gemiddelde van alle voorspellingen na een klassementsproef; juist of fout gaat over de winnaar die vóór de start voorspeld werd.</p>
+        <p>Elke bewaarde voorspelling naast wat er echt gebeurde. De score tijdens de rally is het gemiddelde van alle voorspellingen na een klassementsproef; juist of fout gaat over de winnaar die vóór de start voorspeld werd, waarbij alleen de gestarte auto's meetellen.</p>
         <p data-slot="status">Met JavaScript aan verschijnen hier de gescoorde rally's. Ze staan ook in het <a href="https://github.com/wiebemermans/WRC-Predictor/blob/main/output/prediction_history.json">databestand op GitHub</a>.</p>
         <template>
           <p data-slot="summary" hidden></p>

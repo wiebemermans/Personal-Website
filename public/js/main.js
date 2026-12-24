@@ -380,8 +380,8 @@
   // Always one decimal, so the scores line up in a column.
   const scoreFormat = (locale) => new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const rallyName = (event) => `${event.name} ${event.season}`;
-  // A car without a driver name is shown by its number.
-  const crewName = (car) => car.driver ?? `#${car.car_number}`;
+  // A car without a driver name (null or empty) is shown by its number.
+  const crewName = (car) => car.driver || `#${car.car_number}`;
 
   // The dates of a rally as one range ("21–24 January 2027"), or only the first
   // day while the last one is unknown.
