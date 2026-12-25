@@ -521,8 +521,9 @@ main > section + section {
 }
 
 /*
-  Live data (F1-Predictor page): compact tables that scroll sideways inside
-  their wrapper when a phone is too narrow, so the page itself never does.
+  Live data (the pages of the predictor projects): compact tables that scroll
+  sideways inside their wrapper when a phone is too narrow, so the page itself
+  never does.
 */
 .live-race {
   font-weight: 600;
@@ -661,11 +662,13 @@ main > section + section {
   vertical-align: -1px;
 }
 
-[data-mark="model"] {
+[data-mark="model"],
+[data-mark="during"] {
   fill: var(--accent);
 }
 
-[data-mark="quali"] {
+[data-mark="quali"],
+[data-mark="before"] {
   fill: var(--bg);
   stroke: var(--muted);
   stroke-width: 2;

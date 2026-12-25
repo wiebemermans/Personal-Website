@@ -12,7 +12,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Live data helpers, shared by the F1 blocks (and later the WRC ones).
+  // Live data helpers, shared by the F1 and WRC blocks.
   // ---------------------------------------------------------------------------
 
   // The JSON files carry a schema_version; this page understands version 1.
@@ -20,13 +20,14 @@
   const SUPPORTED_SCHEMA = 1;
 
   // Fetch one JSON file. Resolves to { data } or to { error }, where error is
-  // "missing" (network error, HTTP error or invalid JSON) or "unsupported".
+  // "absent" (HTTP 404), "missing" (network error, other HTTP error or invalid
+  // JSON) or "unsupported".
   async function loadJson(url) {
     try {
       // no-cache: the browser revalidates, so a new prediction shows at once.
       const response = await fetch(url, { cache: "no-cache" });
       if (!response.ok) {
-        return { error: "missing" };
+        return { error: response.status === 404 ? "absent" : "missing" };
       }
       const data = await response.json();
       if (!data || typeof data !== "object") {
@@ -67,13 +68,15 @@
 
   // Fill one live block: an element with a status text, data-msg-* texts and a
   // <template>. Its file is loaded and `render` fills a copy of the template;
-  // if anything goes wrong only this block shows a message.
+  // if anything goes wrong only this block shows a message. The error "empty"
+  // means there is nothing to show yet.
   async function showLive(root, request, render) {
     const status = root.querySelector('[data-slot="status"]');
     status.textContent = root.dataset.msgLoading;
     const { data, error } = await request;
     if (error) {
-      status.textContent = error === "unsupported" ? root.dataset.msgUnsupported : root.dataset.msgError;
+      const { msgUnsupported, msgEmpty, msgError } = root.dataset;
+      status.textContent = { unsupported: msgUnsupported, empty: msgEmpty }[error] ?? msgError;
       return;
     }
     try {
@@ -132,6 +135,43 @@
     update(false);
     button.hidden = false;
     button.addEventListener("click", () => update(button.getAttribute("aria-expanded") !== "true"));
+  }
+
+  // A copy of the element in <template data-part="name">.
+  const part = (root, name) => root.querySelector(`template[data-part="${name}"]`).content.cloneNode(true).firstElementChild;
+
+  // One position score of a list line: the number in the slot and the mark on
+  // the 0–100 track, both called `name`. Without a score there is no mark.
+  function showScore(item, name, score, number) {
+    const circle = item.querySelector(`[data-mark="${name}"]`);
+    if (typeof score === "number") {
+      slot(item, name).textContent = number.format(score);
+      circle.setAttribute("cx", `${Math.min(Math.max(score, 0), 100)}%`);
+    } else {
+      slot(item, name).textContent = "–";
+      circle.remove();
+    }
+  }
+
+  // A list with a heading per season. The entries are in calendar order (oldest
+  // first); the page shows the latest first. Returns the list items.
+  function fillSeasons(view, root, entries, seasonOf, itemOf) {
+    const items = [];
+    let season = null;
+    let list = null;
+    for (const entry of [...entries].reverse()) {
+      if (seasonOf(entry) !== season) {
+        season = seasonOf(entry);
+        const group = part(root, "season");
+        fillMessage(slot(group, "season"), root.dataset.msgSeason, { season });
+        list = group.querySelector(".race-list");
+        view.querySelector(".race-seasons").append(group);
+      }
+      const item = itemOf(entry);
+      list.append(item);
+      items.push(item);
+    }
+    return items;
   }
 
   // ---------------------------------------------------------------------------
@@ -265,9 +305,6 @@
     });
   }
 
-  // A copy of the element in <template data-part="name">.
-  const part = (root, name) => root.querySelector(`template[data-part="${name}"]`).content.cloneNode(true).firstElementChild;
-
   // One line per race with both scores and whether the winner was right; it
   // opens to the full comparison.
   function raceItem(entry, root, number) {
@@ -277,15 +314,7 @@
     slot(item, "race").textContent = race.race_name;
     slot(item, "date").append(timeElement(String(race.date), messages.locale));
     for (const [mark, key] of [["model", "prediction"], ["quali", "qualifying_position"]]) {
-      const score = scores[key].position_score;
-      const circle = item.querySelector(`[data-mark="${mark}"]`);
-      if (typeof score === "number") {
-        slot(item, mark).textContent = number.format(score);
-        circle.setAttribute("cx", `${Math.min(Math.max(score, 0), 100)}%`);
-      } else {
-        slot(item, mark).textContent = "–";
-        circle.remove();
-      }
+      showScore(item, mark, scores[key].position_score, number);
     }
 
     const predicted = drivers.find((driver) => driver.predicted_position === 1);
@@ -318,23 +347,8 @@
         races: model.races, model: number.format(model.position_score), quali: number.format(quali.position_score),
       });
     }
-    // The file is in race order; the page shows the latest race first, with a
-    // heading per season.
-    const items = [];
-    let season = null;
-    let list = null;
-    for (const entry of [...history.races].reverse()) {
-      if (entry.race.season !== season) {
-        season = entry.race.season;
-        const group = part(root, "season");
-        fillMessage(slot(group, "season"), messages.msgSeason, { season });
-        list = group.querySelector(".race-list");
-        view.querySelector(".race-seasons").append(group);
-      }
-      const item = raceItem(entry, root, number);
-      list.append(item);
-      items.push(item);
-    }
+    const items = fillSeasons(view, root, history.races, (entry) => entry.race.season,
+      (entry) => raceItem(entry, root, number));
     limitItems(view.querySelector(".live-toggle"), items, TOP_ROWS, messages);
   }
 
@@ -350,5 +364,214 @@
       async (view, prediction, root) => renderPrediction(view, prediction, (await history).data, root));
     showLive(f1Blocks.elo, loadJson(`${F1_DATA}elo_ratings.json`), renderElo);
     showLive(f1Blocks.races, history, renderRaces);
+  }
+
+  // ---------------------------------------------------------------------------
+  // WRC-Predictor page: the latest prediction and all scored rallies.
+  // Contract: WRC-Predictor's docs/usage.md, "Prediction files" and
+  // "Prediction history".
+  // ---------------------------------------------------------------------------
+
+  const WRC_DATA = "/data/wrc/";
+
+  // The baselines with a text of their own; another one gets msgRule.
+  const WRC_RULES = new Map([["championship", "msgRuleChampionship"], ["current_order", "msgRuleCurrentOrder"]]);
+
+  // Always one decimal, so the scores line up in a column.
+  const scoreFormat = (locale) => new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const rallyName = (event) => `${event.name} ${event.season}`;
+  // A car without a driver name (null or empty) is shown by its number.
+  const crewName = (car) => car.driver || `#${car.car_number}`;
+
+  // The dates of a rally as one range ("21–24 January 2027"), or only the first
+  // day while the last one is unknown.
+  function rallyDates(event, locale) {
+    if (!event.finish_date) {
+      return timeElement(String(event.start_date), locale);
+    }
+    const day = (value) => new Date(`${value}T00:00:00Z`);
+    return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" })
+      .formatRange(day(event.start_date), day(event.finish_date));
+  }
+
+  // Milliseconds as "9.9", "1:02.3" or "1:02:03.4", cut off after the tenths.
+  // Counted in whole tenths, so there are no floating point artefacts.
+  function stageTime(milliseconds, decimal, withMinutes = false) {
+    const tenths = Math.floor(milliseconds / 100);
+    const total = Math.floor(tenths / 10);
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor(total / 60) % 60;
+    const two = (value) => String(value).padStart(2, "0");
+    let text = String(total % 60);
+    if (hours > 0) {
+      text = `${hours}:${two(minutes)}:${two(total % 60)}`;
+    } else if (minutes > 0 || withMinutes) {
+      text = `${minutes}:${two(total % 60)}`;
+    }
+    return `${text}${decimal}${tenths % 10}`;
+  }
+
+  function isWrcPrediction(data) {
+    const { event, model, cutoff, predictions } = data;
+    const during = data.mode === "B";
+    return Boolean(event) && typeof event.name === "string" && Number.isInteger(event.season)
+      && typeof event.start_date === "string" && (during || data.mode === "A")
+      && Number.isInteger(data.stages_completed)
+      && Boolean(model) && typeof model.name === "string" && typeof model.kind === "string"
+      && (!during || (Boolean(cutoff) && Number.isInteger(cutoff.stages_planned)
+        && (typeof cutoff.stage_code === "string" || Number.isInteger(cutoff.stage_number))))
+      && Array.isArray(predictions) && predictions.length > 0
+      && predictions.every((car) => Number.isInteger(car.predicted_position) && (!during || typeof car.running === "boolean"));
+  }
+
+  // A result of the history: classified, not classified or not started.
+  function rallyResult(result) {
+    if (result?.status === "classified") {
+      return `P${result.classified_rank}`;
+    }
+    return { not_classified: "DNF", not_started: "DNS" }[result?.status] ?? "–";
+  }
+
+  function renderWrcPrediction(view, prediction, history, root) {
+    if (!isWrcPrediction(prediction)) {
+      throw new TypeError("Unexpected prediction format");
+    }
+    const messages = root.dataset;
+    const { locale } = messages;
+    const { event, model, cutoff } = prediction;
+    const during = prediction.mode === "B";
+    slot(view, "rally").textContent = rallyName(event);
+    fillMessage(slot(view, "dates"), during ? messages.msgDuring : messages.msgBefore, {
+      dates: rallyDates(event, locale),
+      predicted: timeElement(String(prediction.generated_at), locale),
+      stage: during ? cutoff.stage_code ?? `SS${cutoff.stage_number}` : "",
+      planned: during ? cutoff.stages_planned : "",
+    });
+    const name = document.createElement("code");
+    name.textContent = model.name;
+    const message = model.kind === "baseline" ? messages[WRC_RULES.get(model.name) ?? "msgRule"] : messages.msgModel;
+    fillMessage(slot(view, "model"), message, { model: name });
+
+    // This rally in the history, if it has been scored already. Without a
+    // readable history the prediction still shows, without results.
+    const events = Array.isArray(history?.events) ? history.events : [];
+    const scored = events.find((entry) => entry.event?.event_id === event.event_id);
+    const results = new Map((scored?.results ?? []).map((result) => [result.entry_id, result]));
+
+    const number = scoreFormat(locale);
+    const { value: decimal } = number.formatToParts(1.5).find(({ type }) => type === "decimal");
+    const gapText = (gap) => {
+      if (gap === 0) {
+        return messages.msgLeader;
+      }
+      return typeof gap === "number" ? `+${stageTime(gap, decimal)}` : "–";
+    };
+    const statusText = (car) => {
+      if (!car.running) {
+        return messages.msgOut;
+      }
+      return car.rejoined ? messages.msgRejoined : messages.msgRunning;
+    };
+    const cars = [...prediction.predictions].sort((a, b) => a.predicted_position - b.predicted_position);
+    const rows = fillTable(view.querySelector("table"), cars, {
+      predicted: (car) => `P${car.predicted_position}`,
+      driver: crewName,
+      make: (car) => car.manufacturer ?? "–",
+      now: (car) => (car.running && Number.isInteger(car.current_position) ? `P${car.current_position}` : "–"),
+      gap: (car) => gapText(car.gap_to_leader_ms),
+      status: statusText,
+      shakedown: (car) => (typeof car.best_shakedown_ms === "number" ? stageTime(car.best_shakedown_ms, decimal, true) : "–"),
+      result: (car) => rallyResult(results.get(car.entry_id)),
+    }, [...(during ? [] : ["now", "gap", "status"]), ...(scored ? [] : ["result"])]);
+    rows.forEach((row, index) => row.classList.toggle("is-top", cars[index].predicted_position <= 3));
+    limitItems(view.querySelector(".live-toggle"), rows, TOP_ROWS, messages);
+    slot(view, "legend").hidden = !(during && cars.some((car) => car.running && car.rejoined));
+
+    const score = scored?.predictions?.find((row) => row.stages_completed === prediction.stages_completed)?.scores?.position_score;
+    if (typeof score === "number") {
+      showSlot(view, "score", messages.msgScore, { score: number.format(score) });
+    }
+  }
+
+  function isRally(entry) {
+    return Boolean(entry?.event) && typeof entry.event.name === "string" && Number.isInteger(entry.event.season)
+      && Array.isArray(entry.results) && Array.isArray(entry.predictions);
+  }
+
+  // One line per rally with the score before the start and during the rally; it
+  // opens to every saved prediction.
+  function rallyItem(entry, root, number) {
+    const messages = root.dataset;
+    const item = part(root, "rally");
+    const { event, results, predictions } = entry;
+    const before = predictions.find((row) => row.mode === "A");
+    slot(item, "rally").textContent = event.name;
+    slot(item, "date").append(rallyDates(event, messages.locale));
+    showScore(item, "before", before?.scores?.position_score, number);
+    showScore(item, "during", entry.mode_b_mean?.position_score, number);
+
+    // The badge is about the winner predicted before the start.
+    if (before) {
+    slot(item, before.scores.winner_hit === 1 ? "right" : "wrong").remove();
+    } else {
+      slot(item, "right").remove();
+      slot(item, "wrong").remove();
+    }
+
+    const winner = results.find((result) => result.classified_rank === 1);
+    if (winner) {
+      fillMessage(slot(item, "winner"), messages.msgWinner, { winner: crewName(winner) });
+    } else {
+      slot(item, "winner").remove();
+    }
+    item.querySelector(".table-scroll").setAttribute("aria-label", rallyName(event));
+    fillTable(item.querySelector("table"), [...predictions].sort((a, b) => a.stages_completed - b.stages_completed), {
+      moment: (row) => (row.mode === "A" ? messages.msgBeforeStart : row.stage_code ?? "–"),
+      distance: (row) => (typeof row.distance_share === "number" ? `${Math.round(row.distance_share * 100)}%` : "–"),
+      model: (row) => row.model,
+      score: (row) => (typeof row.scores.position_score === "number" ? number.format(row.scores.position_score) : "–"),
+      winner: (row) => (row.scores.winner_hit === 1 ? messages.msgRight : messages.msgWrong),
+      podium: (row) => messages.msgPodium.replace("{podium}", row.scores.podium_overlap),
+    });
+    return item;
+  }
+
+  function renderRallies(view, history, root) {
+    const messages = root.dataset;
+    if (!Array.isArray(history.events) || !history.events.every(isRally)) {
+      throw new TypeError("Unexpected history format");
+    }
+    const number = scoreFormat(messages.locale);
+    if (history.events.length > 1) {
+      const average = (score) => (typeof score === "number" ? number.format(score) : "–");
+      showSlot(view, "summary", messages.msgSummary, {
+        before: average(history.summary.mode_a.position_score),
+        during: average(history.summary.mode_b.position_score),
+      });
+    }
+    const items = fillSeasons(view, root, history.events, (entry) => entry.event.season,
+      (entry) => rallyItem(entry, root, number));
+    limitItems(view.querySelector(".live-toggle"), items, TOP_ROWS, messages);
+  }
+
+  const wrcBlocks = {
+    prediction: document.querySelector('[data-wrc="prediction"]'),
+    rallies: document.querySelector('[data-wrc="rallies"]'),
+  };
+  if (wrcBlocks.prediction) {
+    // Both blocks need the history, so it is requested once and shared.
+    const history = loadJson(`${WRC_DATA}prediction_history.json`);
+    const hasNoRallies = async () => {
+      const events = (await history).data?.events;
+      return Array.isArray(events) && events.length === 0;
+    };
+    // Before the first prediction there is no latest.json, and nothing is scored
+    // yet. A missing file at any other time is an error.
+    const latest = loadJson(`${WRC_DATA}predictions/latest.json`).then(async (result) => (
+      result.error === "absent" && await hasNoRallies() ? { error: "empty" } : result));
+    showLive(wrcBlocks.prediction, latest,
+      async (view, prediction, root) => renderWrcPrediction(view, prediction, (await history).data, root));
+    showLive(wrcBlocks.rallies, history.then(async (result) => (await hasNoRallies() ? { error: "empty" } : result)),
+      renderRallies);
   }
 })();

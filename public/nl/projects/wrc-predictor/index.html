@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WRC-Predictor · Wiebe Mermans</title>
+  <meta name="description" content="WRC-Predictor voorspelt de einduitslag van elke rally van het wereldkampioenschap rally (WRC), vóór de start en tijdens de rally: de laatste voorspelling, hoe het werkt en alle gescoorde rally's.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
+  <!-- Link preview. og:url and og:image need absolute URLs: add them once there is a domain. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wiebe Mermans">
+  <meta property="og:title" content="WRC-Predictor · Wiebe Mermans">
+  <meta property="og:description" content="WRC-Predictor voorspelt de einduitslag van elke rally van het wereldkampioenschap rally (WRC), vóór de start en tijdens de rally: de laatste voorspelling, hoe het werkt en alle gescoorde rally's.">
+  <meta property="og:locale" content="nl_BE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../css/style.css?v=5">
+  <script src="../../../js/main.js?v=5" defer></script>
+</head>
+<body>
+  <!--
+    Dutch WRC-Predictor page. The English version is ../../../projects/wrc-predictor/index.html:
+    keep both in step. The header and footer are copied on every page (there is no build step):
+    keep them the same. Files outside this folder are reached with ../ (relative URLs only).
+
+    Two blocks are live: main.js fills every [data-wrc] element from /data/wrc/ (see CLAUDE.md,
+    "Live data"). All their text is here, in the data-msg-* attributes and the templates, so
+    this page has its own translation. {name} placeholders are filled in by the script.
+
+    Written by hand, from WRC-Predictor's docs (model.md, evaluation.md, features.md and
+    automation.md): everything in "How it works". Update it when the model changes; the texts
+    about the simple rules (there and in the data-msg-rule* attributes) must change when the
+    trained model goes live.
+  -->
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <header class="site-header">
+    <p class="site-name"><a href="../../">Wiebe Mermans</a></p>
+    <nav aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="../" aria-current="true">Projecten</a></li>
+        <li><a href="../../#skills">Vaardigheden</a></li>
+        <li><a href="../../#education">Opleiding</a></li>
+        <li><a href="../../#experience">Ervaring</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+        <li><a href="../../../projects/wrc-predictor/" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <p class="back-link"><a href="../"><span aria-hidden="true">&larr;</span> Alle projecten</a></p>
+      <h1>WRC-Predictor</h1>
+      <p class="lead">Voorspelt de einduitslag van de topklasse bij elke rally van het wereldkampioenschap rally (WRC), vóór de start en opnieuw tijdens de rally, en controleert zichzelf daarna aan de hand van de echte uitslag. De code staat op <a href="https://github.com/wiebemermans/WRC-Predictor">GitHub</a>.</p>
+      <div class="project-meta">
+        <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../../assets/icons.svg#python"></use></svg>Python</p>
+        <p class="project-status">Eerste prototype</p>
+        <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
+          <li>pandas</li>
+          <li>scikit-learn</li>
+          <li>GitHub Actions</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="latest" aria-labelledby="latest-title">
+      <h2 id="latest-title">Laatste voorspelling</h2>
+      <div class="section-body section-wide stack" data-wrc="prediction" data-locale="nl-BE"
+        data-msg-loading="De laatste voorspelling wordt geladen…"
+        data-msg-error="De laatste voorspelling kan nu niet geladen worden. Probeer het later opnieuw."
+        data-msg-unsupported="De voorspellingsdata heeft een nieuwer formaat dan deze pagina kan lezen."
+        data-msg-empty="Er is nog geen voorspelling. De eerste komt vlak voor Rallye Monte-Carlo (21 tot en met 24 januari 2027)."
+        data-msg-before="Rally van {dates}. Voorspeld vóór de start, op {predicted}."
+        data-msg-during="Rally van {dates}. Voorspeld na {stage} van {planned}, op {predicted}."
+        data-msg-rule-championship="Dit komt nog niet van het getrainde model, maar van een eenvoudige regel ({model}): de stand in het kampioenschap, door het project zelf berekend uit eerdere uitslagen in de topklasse en dus niet de officiële stand. Bij de eerste rally van een seizoen tellen de punten van het vorige seizoen."
+        data-msg-rule-current-order="Dit komt niet van een getraind model, maar van een eenvoudige regel ({model}): de rally eindigt in de volgorde van dit moment, met de uitgevallen auto's onderaan."
+        data-msg-rule="Dit komt niet van een getraind model, maar van een eenvoudige regel ({model})."
+        data-msg-model="Gemaakt door het model {model}."
+        data-msg-score="Positiescore van deze voorspelling: {score} (0 = willekeurig, 100 = perfect)."
+        data-msg-leader="Leider"
+        data-msg-running="Rijdt"
+        data-msg-out="Uitgevallen"
+        data-msg-rejoined="Teruggekeerd"
+        data-msg-show-all="Toon alle {count} auto's"
+        data-msg-show-less="Toon alleen de top 10">
+        <p data-slot="status">Met JavaScript aan verschijnt hier de laatste voorspelling. Die staat ook in de <a href="https://github.com/wiebemermans/WRC-Predictor#readme">README op GitHub</a>.</p>
+        <template>
+          <p class="live-race" data-slot="rally"></p>
+          <p class="live-meta" data-slot="dates"></p>
+          <p class="live-meta" data-slot="model"></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="latest-title">
+            <table class="live-table" id="wrc-latest-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-col="predicted">Voorspeld</th>
+                  <th scope="col" data-col="driver">Rijder</th>
+                  <th scope="col" data-col="make">Merk</th>
+                  <th scope="col" class="num" data-col="now"><abbr title="Positie op dit moment">Nu</abbr></th>
+                  <th scope="col" class="num" data-col="gap">Achterstand</th>
+                  <th scope="col" data-col="status">Status</th>
+                  <th scope="col" class="num" data-col="shakedown"><abbr title="Snelste tijd in de testproef vóór de rally">Shakedown</abbr></th>
+                  <th scope="col" class="num" data-col="result">Uitslag</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button type="button" class="live-toggle" aria-controls="wrc-latest-table" aria-expanded="false" hidden></button>
+          <p class="live-meta" data-slot="legend" hidden>Teruggekeerd: de auto miste een of meer klassementsproeven en rijdt weer mee, met een tijdstraf.</p>
+          <p class="live-meta" data-slot="score" hidden></p>
+        </template>
+      </div>
+    </section>
+
+    <section id="how-it-works" aria-labelledby="how-it-works-title">
+      <h2 id="how-it-works-title">Hoe het werkt</h2>
+      <div class="section-body stack">
+        <ol class="steps">
+          <li><strong>Verzamelen.</strong> Een GitHub Actions-job, die elk uur gepland staat, haalt de inschrijvingslijst, de startlijst, de shakedowntijden (een testproef vóór de rally) en de tijden van de klassementsproeven op bij de dataservice achter wrc.com. De geschiedenis gaat terug tot 2018.</li>
+          <li><strong>Voorspellen vóór de start.</strong> Vanaf de dag voor de rally worden de auto's van de topklasse in volgorde gezet. De voorspelling wordt bijgewerkt tot de eerste klassementsproef begint.</li>
+          <li><strong>Opnieuw voorspellen tijdens de rally.</strong> Na een afgewerkte klassementsproef komt er een nieuwe voorspelling, op basis van de proeven die al gereden zijn. GitHub start de job veel minder vaak dan gepland, dus veel proeven krijgen geen eigen voorspelling.</li>
+          <li><strong>Controleren.</strong> Na de rally krijgt elke voorspelling een score op basis van de uitslag.</li>
+        </ol>
+
+        <h3>Eerst regels, dan het model</h3>
+        <p>Voorlopig komen de live voorspellingen van twee eenvoudige regels: de stand in het kampioenschap vóór de start (door het project zelf berekend, niet de officiële), en de volgorde van dat moment tijdens de rally. Een getraind model (ridge-regressie) deed het in de tests beter dan de stand in het kampioenschap. Het kijkt naar kampioenschapspunten, recent tempo, de resultaten van het team, de shakedown en hoe vaak een rijder uitvalt, en moet na Rallye Monte-Carlo 2027 de voorspelling vóór de start overnemen. Voor de voorspelling tijdens de rally is er nog geen getraind model.</p>
+
+        <h3>Hoe het getest wordt</h3>
+        <p>Elke testrally wordt voorspeld met alleen eerdere rally's als trainingsdata. Het model is gekozen op 58 rally's van 2019 tot en met 2023. Daarna is het getest op 40 rally's vanaf 2024 die niet voor die keuze gebruikt zijn.</p>
+        <p>Op die 40 rally's doet het model het beter dan de stand in het kampioenschap: positiescore 33,1 tegenover 26,8 (0 = willekeurig, 100 = perfect). De winnaar kiezen kan het niet beter: over alle 98 rally's wezen ze elk in 21,4% van de gevallen de juiste winnaar aan.</p>
+        <p>Tijdens een rally is de volgorde van dat moment een sterke regel, vooral naar het einde toe. Op dezelfde 40 rally's scoort die 38,6 in het eerste kwart van de afstand, 77,9 tussen de helft en drie kwart, en 91,2 in het laatste kwart vóór de slotproef.</p>
+
+        <h3>Wat het niet weet</h3>
+        <ul class="project-highlights">
+          <li>Lekke banden, crashes en het weer.</li>
+          <li>Hoe de auto's van 2027 zich tot elkaar verhouden. Dat seizoen gelden nieuwe technische regels, en elke rally in de geschiedenis is met oudere auto's gereden.</li>
+          <li>Hoe goed het live werkt. Alle scores hierboven komen van voorbije rally's; Rallye Monte-Carlo 2027 is de eerste echte test.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rallies" aria-labelledby="rallies-title">
+      <h2 id="rallies-title">Rally per rally</h2>
+      <div class="section-body section-wide stack" data-wrc="rallies" data-locale="nl-BE"
+        data-msg-loading="De gescoorde rally's worden geladen…"
+        data-msg-error="De gescoorde rally's kunnen nu niet geladen worden. Probeer het later opnieuw."
+        data-msg-unsupported="De rallygeschiedenis heeft een nieuwer formaat dan deze pagina kan lezen."
+        data-msg-empty="Er is nog geen rally gescoord. De eerste scores komen enkele dagen na Rallye Monte-Carlo (21 tot en met 24 januari 2027)."
+        data-msg-summary="Gemiddelde positiescore van alle gescoorde voorspellingen: {before} vóór de start, {during} tijdens de rally."
+        data-msg-season="Seizoen {season}"
+        data-msg-winner="Winnaar: {winner}."
+        data-msg-before-start="Vóór de start"
+        data-msg-right="Juist"
+        data-msg-wrong="Fout"
+        data-msg-podium="{podium} van 3"
+        data-msg-show-all="Toon alle {count} rally's"
+        data-msg-show-less="Toon alleen de laatste 10">
+        <p>Elke bewaarde voorspelling naast wat er echt gebeurde. De score tijdens de rally is het gemiddelde van alle voorspellingen na een klassementsproef; juist of fout gaat over de winnaar die vóór de start voorspeld werd, waarbij alleen de gestarte auto's meetellen.</p>
+        <p data-slot="status">Met JavaScript aan verschijnen hier de gescoorde rally's. Ze staan ook in het <a href="https://github.com/wiebemermans/WRC-Predictor/blob/main/output/prediction_history.json">databestand op GitHub</a>.</p>
+        <template>
+          <p data-slot="summary" hidden></p>
+          <p class="live-meta score-legend">Positiescore van 0 (willekeurig) tot 100 (perfect):
+            <span><svg class="score-mark" width="12" height="12" aria-hidden="true" focusable="false"><circle data-mark="before" cx="6" cy="6" r="4.5"/></svg> vóór de start</span>
+            <span><svg class="score-mark" width="12" height="12" aria-hidden="true" focusable="false"><circle data-mark="during" cx="6" cy="6" r="4.5"/></svg> tijdens de rally</span>
+          </p>
+          <div class="race-seasons" id="wrc-rally-list"></div>
+          <button type="button" class="live-toggle" aria-controls="wrc-rally-list" aria-expanded="false" hidden></button>
+        </template>
+        <template data-part="season">
+          <div class="race-season">
+            <h3 data-slot="season"></h3>
+            <ol class="race-list" reversed></ol>
+          </div>
+        </template>
+        <template data-part="rally">
+          <li>
+            <details>
+              <summary>
+                <span class="race-name" data-slot="rally"></span>
+                <span class="race-date" data-slot="date"></span>
+                <span class="race-scores">Vooraf <strong data-slot="before"></strong>, tijdens <span data-slot="during"></span></span>
+                <span class="race-winner is-right" data-slot="right"><span aria-hidden="true">✓</span> Winnaar juist</span>
+                <span class="race-winner" data-slot="wrong"><span aria-hidden="true">✗</span> Winnaar fout</span>
+                <svg class="score-track" width="100%" height="12" aria-hidden="true" focusable="false">
+                  <line x1="0" x2="100%" y1="6" y2="6"/>
+                  <circle data-mark="before" cy="6" r="4.5"/>
+                  <circle data-mark="during" cy="6" r="4.5"/>
+                </svg>
+              </summary>
+              <div class="race-detail stack">
+                <p data-slot="winner"></p>
+                <div class="table-scroll" tabindex="0" role="region">
+                  <table class="live-table">
+                    <thead>
+                      <tr>
+                        <th scope="col" data-col="moment">Moment</th>
+                        <th scope="col" class="num" data-col="distance">Afstand</th>
+                        <th scope="col" data-col="model">Regel of model</th>
+                        <th scope="col" class="num" data-col="score">Score</th>
+                        <th scope="col" data-col="winner">Winnaar</th>
+                        <th scope="col" class="num" data-col="podium">Podium</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </li>
+        </template>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Wiebe Mermans</p>
+  </footer>
+</body>
+</html>
