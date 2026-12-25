@@ -76,6 +76,17 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* A larger target for the links that stand on their own. The padding of an
+   inline element makes it easier to hit without moving any text. */
+.site-name a,
+.site-header nav a,
+.teaser h3 a,
+.more-link a,
+.link-list a,
+.back-link a {
+  padding-block: 0.25rem;
+}
+
 /* Keep the hidden attribute working on elements that set their own display. */
 [hidden] {
   display: none !important;
