@@ -29,8 +29,8 @@
     "Live data"). All their text is here, in the data-msg-* attributes and the templates, so
     the Dutch page can translate it. {name} placeholders are filled in by the script.
 
-    Written by hand, from WRC-Predictor's docs (model.md, evaluation.md, features.md and
-    automation.md): everything in "How it works". Update it when the model changes; the texts
+    Written by hand, from WRC-Predictor's docs (model.md, mode_b.md, evaluation.md, features.md
+    and automation.md): everything in "How it works". Update it when the model changes; the texts
     about the simple rules (there and in the data-msg-rule* attributes) must change when the
     trained model goes live.
   -->
@@ -126,7 +126,8 @@
         </ol>
 
         <h3>Rules first, then the model</h3>
-        <p>For now, the live predictions come from two simple rules: the championship order before the start (counted by the project itself, not the official standings), and the current order during the rally. A trained model (ridge regression) did better than the championship order in the tests. It looks at championship points, recent pace, the team's results, the shakedown and how often a driver retires, and it is due to take over the prediction before the start after Rallye Monte-Carlo 2027. There is no trained model for during the rally yet.</p>
+        <p>For now, the live predictions come from two simple rules: the championship order before the start (counted by the project itself, not the official standings), and the current order during the rally. A trained model (ridge regression) did better than the championship order in the tests. It looks at championship points, recent pace, the team's results, the shakedown and how often a driver retires, and it is due to take over the prediction before the start after Rallye Monte-Carlo 2027.</p>
+        <p>There is also a trained model for during the rally, but it isn't live. It starts from the current order and corrects it with the order predicted before the start. It only helps in the first quarter of the distance: on the 58 rallies from 2019 to 2023 it scores 42.1 there, against 40.3 for the current order. The model was chosen on those same rallies, so that small gain may be a bit optimistic.</p>
 
         <h3>How it is tested</h3>
         <p>Every test rally is predicted with only earlier rallies as training data. The model was chosen on 58 rallies from 2019 to 2023, and then tested on 40 rallies from 2024 onwards that weren't used for that choice.</p>
