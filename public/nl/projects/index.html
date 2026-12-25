@@ -60,13 +60,13 @@
         </ul>
       </div>
       <div class="project-body">
-        <p>Voorspelt de uitslag van elke Formule 1-race meteen na de kwalificatie, en werkt zichzelf elk raceweekend bij via GitHub Actions. Getest met een backtest (walk-forward) tegen eenvoudige regels, zoals "de startopstelling is de uitslag".</p>
+        <p>Voorspelt de uitslag van elke Formule 1-race meteen na de kwalificatie, en werkt zichzelf elk raceweekend bij via GitHub Actions. Getest met een backtest (walk-forward) tegen eenvoudige regels, zoals "de kwalificatievolgorde is de uitslag".</p>
         <ul class="project-highlights">
           <li>Een Monte Carlo-simulatie geeft elke rijder een kans op winst, een podium en een top 10-plaats.</li>
           <li>Draait vanzelf met GitHub Actions: voorspelt na de kwalificatie en scoort zichzelf zodra de uitslag bekend is.</li>
           <li>Features zonder datalekken, gecontroleerd door meer dan 500 tests; de CI faalt onder 90% testdekking.</li>
         </ul>
-        <p class="project-result">Op 115 races die het model nooit te zien kreeg (vanaf 2022) scoort het iets beter dan de kwalificatievolgorde: positiescore 61,7 tegenover 58,6 (0 = willekeurig, 100 = perfect).</p>
+        <p class="project-result">Op 115 races die niet gebruikt zijn om het model te kiezen (vanaf 2022), scoort het iets beter dan de kwalificatievolgorde: positiescore 61,7 tegenover 58,6 (0 = willekeurig, 100 = perfect).</p>
         <p class="project-links">
           <a class="button" href="f1-predictor/">Voorspellingen en geschiedenis <span aria-hidden="true">&rarr;</span></a>
           <a href="https://github.com/wiebemermans/F1-Predictor">F1-Predictor op GitHub</a>
@@ -86,13 +86,13 @@
         </ul>
       </div>
       <div class="project-body">
-        <p>Voorspelt de einduitslag van de topklasse bij een rally van het wereldkampioenschap rally (WRC), vóór de start en na elke klassementsproef. Een zusterproject van F1-Predictor, dat op dezelfde eerlijke manier getest wordt tegen eenvoudige referentiemodellen.</p>
+        <p>Voorspelt de einduitslag van de topklasse bij een rally van het wereldkampioenschap rally (WRC), vóór de start en opnieuw tijdens de rally. Een zusterproject van F1-Predictor, dat op dezelfde eerlijke manier getest wordt tegen eenvoudige referentiemodellen.</p>
         <ul class="project-highlights">
-          <li>Twee momenten: een voorspelling op basis van de inschrijvingslijst en de shakedowntijden, en een update na elke klassementsproef.</li>
+          <li>Twee momenten: een voorspelling vóór de start en updates tijdens de rally, voorlopig met twee eenvoudige regels.</li>
           <li>De regels om het eindmodel te kiezen lagen vast vóór de test op de holdout-rally's, zodat de score daar niet op afgestemd is.</li>
-          <li>Een GitHub Actions-job haalt elk uur nieuwe data op, voorspelt de volgende rally en scoort afgelopen rally's.</li>
+          <li>Een GitHub Actions-job, die elk uur gepland staat, haalt nieuwe data op, voorspelt de volgende rally en scoort afgelopen rally's.</li>
         </ul>
-        <p class="project-result">Op 40 rally's die het model nooit te zien kreeg (vanaf 2024): positiescore 33,1 tegenover 26,8 voor de stand in het kampioenschap.</p>
+        <p class="project-result">Een getraind model, dat nog niet live is, scoort 33,1 op 40 rally's die niet gebruikt zijn om het te kiezen (vanaf 2024), tegenover 26,8 voor de stand in het kampioenschap (0 = willekeurig, 100 = perfect).</p>
         <p class="project-links">
           <a class="button" href="wrc-predictor/">Voorspellingen en hoe het werkt <span aria-hidden="true">&rarr;</span></a>
           <a href="https://github.com/wiebemermans/WRC-Predictor">WRC-Predictor op GitHub</a>
@@ -112,7 +112,7 @@
         </ul>
       </div>
       <div class="project-body">
-        <p>Een lichte companion-app voor League of Legends op Windows. Tijdens champion select toont de app van elke teamgenoot de rang, champion mastery en recente games in een klein native venster. De app gebruikt alleen de officiële API's van Riot en leest nooit het geheugen van het spel.</p>
+        <p>Een lichte companion-app voor League of Legends op Windows. Tijdens champion select toont de app in een klein native venster de rang, champion mastery en recente games van elke teamgenoot van wie de naam zichtbaar is. De app gebruikt alleen de officiële API's van Riot en leest nooit het geheugen van het spel.</p>
         <ul class="project-highlights">
           <li>Combineert de lokale API van de League-client met de officiële web-API van Riot, met rate limiting en caching.</li>
           <li>Een replaymodus speelt opgenomen sessies af, zodat ontwikkelen en testen ook zonder League kan.</li>
