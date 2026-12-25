@@ -4,6 +4,7 @@
 Usage: check_site.py [repository root]. Prints one line per error, exit code 1 if there are any.
 """
 
+import difflib
 import posixpath
 import re
 import subprocess
@@ -22,12 +23,23 @@ VERSIONED = ("css/style.css", "js/main.js")
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 TRANSLATED = {"alt", "aria-label", "title"}
 DATA_SUFFIXES = set(".csv .db .json .jsonl .ndjson .parquet .pkl .sqlite .sqlite3 .tsv .xlsx".split())
-# Private, link-local and carrier-grade NAT (VPN) ranges.
+# Private, link-local and carrier-grade NAT (VPN) addresses, also with x or * for a part.
 PRIVATE_ADDRESS = re.compile(
-  r"(?<![\d.])(?:192\.168\.[\dx]{1,3}(?:\.[\dx]{1,3})?|(?:10(?:\.\d{1,3}){3}"
-  r"|(?:172\.(?:1[6-9]|2\d|3[01])|169\.254|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))(?:\.\d{1,3}){2})"
-  r"(?!\.?\d))"
+  r"(?<![\w.:])(?:"
+  r"192\.168\.(?:[\dx*]{1,3}(?:\.[\dx*]{1,3})?)?"
+  r"|10\.(?:\d{1,3}(?:\.(?:\d{1,3}|[x*])){2}|x\.x\.x)(?!\.?\d)"
+  r"|(?:172\.(?:1[6-9]|2\d|3[01])|169\.254|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))"
+  r"(?:(?:\.\d{1,3}){2}|(?:\.\d{1,3})?(?:\.[x*])+)(?!\.?\d)"
+  r"|(?:fd[0-9a-f]{2}|fe[89ab][0-9a-f])(?::[0-9a-f]{0,4}){2,}(?!\w)"
+  r")",
+  re.IGNORECASE,
 )
+SVG_PATH_DATA = re.compile(r'\sd="[^"]*"')  # compact path numbers can look like addresses
+
+
+def primary(language):
+  """'en' for 'en-GB'."""
+  return language.split("-")[0].lower()
 
 
 class Page(HTMLParser):
@@ -68,6 +80,7 @@ class Page(HTMLParser):
       self.handle_endtag(tag)
 
   def handle_endtag(self, tag):
+    # End tags that HTML lets you omit (</p>, </li>) are required here, on purpose.
     line = self.getpos()[0]
     if not any(element["tag"] == tag for element in self.stack):
       self.problems.append((line, f"unexpected </{tag}>"))
@@ -94,27 +107,41 @@ class Site:
     for path in sorted(self.public.rglob("*.html")):
       name = path.relative_to(self.public).as_posix()
       if not name.startswith(LIVE_DATA[1:]):
-        self.pages[name] = Page(name, path.read_text(encoding="utf-8"))
+        self.pages[name] = Page(name, self.read(name))
     self.svg_ids = {}
 
   def error(self, name, line, message):
     self.errors.append((f"public/{name}", line, message))
 
+  def read(self, name):
+    data = (self.public / name).read_bytes()
+    try:
+      return data.decode()
+    except UnicodeDecodeError as problem:
+      self.error(name, data[: problem.start].count(b"\n") + 1, "not UTF-8")
+      return data.decode(errors="replace")
+
   def resolve(self, name, url):
-    """The (file, fragment) in public/ that a URL on a page points to, or None if external."""
-    parts = urlsplit(url)
+    """The (file, fragment) in public/ that a URL on a page points to.
+
+    None if it is external, live data or invalid.
+    """
+    try:
+      parts = urlsplit(url)
+    except ValueError:
+      return None
     if parts.scheme or parts.netloc or parts.path.startswith(LIVE_DATA):
       return None
-    path = unquote(parts.path)
+    path, fragment = unquote(parts.path), unquote(parts.fragment)
     if not path:
-      return name, parts.fragment
+      return name, fragment
     base = "" if path.startswith("/") else posixpath.dirname(name)
     target = posixpath.normpath(posixpath.join(base, path.lstrip("/")))
     if (self.public / target).is_dir():
       target = posixpath.normpath(posixpath.join(target, "index.html"))
     elif path.endswith("/"):
       target += "/"
-    return target, parts.fragment
+    return target, fragment
 
   def ids(self, target):
     if target in self.pages:
@@ -125,22 +152,41 @@ class Site:
         self.svg_ids[target] = {e.get("id") for e in tree.iter()}
       except ElementTree.ParseError as problem:
         self.error(target, problem.position[0], f"not well-formed XML: {problem}")
-        self.svg_ids[target] = set()
+        self.svg_ids[target] = None  # unknown, so don't report every icon as missing
     return self.svg_ids[target]
 
   def check_links(self, page):
     for element in page.elements:
       for key in ("href", "src"):
         url = element["attrs"].get(key)
-        found = url is not None and self.resolve(page.name, url)
-        if not found:
-          continue
-        target, fragment = found
-        if target.startswith("..") or not (self.public / target).is_file():
-          self.error(page.name, element["line"], f"'{url}' does not exist")
-        elif fragment and target.endswith((".html", ".svg")) and fragment not in self.ids(target):
-          kind = "icon" if target.endswith(".svg") else "anchor"
-          self.error(page.name, element["line"], f"{kind} '#{fragment}' not found in {target}")
+        if url is not None and (message := self.link_problem(page.name, element["tag"], url)):
+          self.error(page.name, element["line"], message)
+
+  def link_problem(self, name, tag, url):
+    try:
+      parts = urlsplit(url)
+    except ValueError:
+      return f"invalid URL '{url}'"
+    if not (parts.scheme or parts.netloc) and parts.path and not parts.path.startswith(LIVE_DATA):
+      if name == SPECIAL and not parts.path.startswith("/"):
+        return f"'{url}' is relative, but this page is shown at any path"
+      if name != SPECIAL and parts.path.startswith("/"):
+        return f"'{url}' is root-absolute, use a relative URL"
+    if not (found := self.resolve(name, url)):
+      return None
+    target, fragment = found
+    if target.startswith("..") or not (self.public / target).is_file():
+      return f"'{url}' does not exist"
+    if tag == "use" and not fragment:
+      return f"'{url}' names no icon (#name)"
+    if target.endswith(".html") and fragment.lower() in ("", "top"):
+      return None  # the top of the page
+    if fragment and target.endswith((".html", ".svg")):
+      ids = self.ids(target)
+      if ids is not None and fragment not in ids:
+        kind = "icon" if target.endswith(".svg") else "anchor"
+        return f"{kind} '#{fragment}' not found in {target}"
+    return None
 
   def check_html(self, page):
     for line, message in page.problems:
@@ -152,7 +198,7 @@ class Site:
     lang = html["attrs"].get("lang") if html else None
     if not lang:
       self.error(page.name, html["line"] if html else 1, "<html> has no lang")
-    elif page.name != SPECIAL and lang != page.lang:
+    elif page.name != SPECIAL and primary(lang) != page.lang:
       self.error(page.name, html["line"], f"lang is '{lang}', expected '{page.lang}'")
     for element in page.elements:
       tag, attrs, line = element["tag"], element["attrs"], element["line"]
@@ -179,20 +225,35 @@ class Site:
       self.error(page.name, 1, f"no counterpart public/{other}")
       return
     other_lang = "en" if page.lang == "nl" else "nl"
-    links = [e for e in page.elements if e["tag"] == "a" and e["attrs"].get("hreflang") == other_lang]
+    links = [e for e in page.elements if e["tag"] == "a" and primary(e["attrs"].get("hreflang", "")) == other_lang]
     if not any(self.resolve(page.name, e["attrs"].get("href", "")) == (other, "") for e in links):
       line = links[0]["line"] if links else 1
       self.error(page.name, line, f"no link with hreflang='{other_lang}' to {other}")
-    for kind, names, count in (
-      ("id", lambda e: [e["attrs"]["id"]] if "id" in e["attrs"] else [], set),  # duplicates: check_html
-      ("attribute", lambda e: [key for key in e["attrs"] if key.startswith("data-")], list),
-    ):
-      mine, theirs = (
-        Counter(count(n for e in self.pages[p].elements for n in names(e))) for p in (page.name, other)
-      )
-      for missing in mine - theirs:
-        line = [e["line"] for e in page.elements if missing in names(e)][-1]
-        self.error(page.name, line, f"{kind} '{missing}' is missing in {other}")
+    for missing in self.ids(page.name) - self.ids(other):  # duplicates: check_html
+      line = next(e["line"] for e in page.elements if e["attrs"].get("id") == missing)
+      self.error(page.name, line, f"id '{missing}' is missing in {other}")
+    self.check_data_names(page, self.pages[other])
+
+  def check_data_names(self, page, other):
+    """Both languages use the same data-* attributes, equally often."""
+    mine, theirs = (
+      [
+        (token, element["line"])
+        for element in p.elements
+        for token in [element["tag"], *sorted(k for k in element["attrs"] if k.startswith("data-"))]
+      ]
+      for p in (page, other)
+    )
+    names, other_names = ([token for token, _ in tokens] for tokens in (mine, theirs))
+    surplus = Counter(names) - Counter(other_names)
+    # Align both sequences (with the tags, to tell repeats apart) to find which one is extra.
+    matcher = difflib.SequenceMatcher(None, names, other_names, autojunk=False)
+    unmatched = [i for op, start, end, *_ in matcher.get_opcodes() if op != "equal" for i in range(start, end)]
+    for name, count in surplus.items():
+      if name.startswith("data-"):
+        everywhere = [i for i, token in enumerate(names) if token == name]
+        for i in ([i for i in unmatched if names[i] == name] or everywhere[::-1])[:count]:
+          self.error(page.name, mine[i][1], f"attribute '{name}' is missing in {other.name}")
 
   def check_versions(self):
     found = []
@@ -239,7 +300,7 @@ class Site:
       else:
         attrs = dict(value["attrs"])
         attrs.pop("aria-current", None)
-        is_language_link = attrs.get("hreflang", page.lang) != page.lang
+        is_language_link = primary(attrs.get("hreflang", page.lang)) != page.lang
         for key in attrs:
           if key in ("href", "src") and is_language_link:
             attrs[key] = "(counterpart)"  # where it points to is checked in check_counterpart
@@ -249,7 +310,7 @@ class Site:
               in_other = target.endswith(".html") and not target.startswith("nl/")
               target = f"(en) {target}" if in_other else target.removeprefix("nl/")
             attrs[key] = f"{target}#{fragment}" if fragment else target
-          elif key in ("hreflang", "lang") and attrs[key] != page.lang:
+          elif key in ("hreflang", "lang") and primary(attrs[key]) != page.lang:
             attrs[key] = "(other)"
           elif key in TRANSLATED and translate:
             attrs[key] = "(text)"
@@ -261,9 +322,12 @@ class Site:
     """Compare each page with its language's home page, and the two home pages."""
     pages = [p for name, p in self.pages.items() if name != SPECIAL]
     homes = {}
-    for page in sorted(pages, key=lambda p: (p.name.count("/"), p.name)):
-      homes.setdefault(page.lang, page)
-    pairs = [(page, homes[page.lang], False) for page in pages if page is not homes[page.lang]]
+    for lang, name in (("en", "index.html"), ("nl", "nl/index.html")):
+      if name in self.pages:
+        homes[lang] = self.pages[name]
+      else:
+        self.error(name, 1, "home page is missing, so headers and footers can't be compared with it")
+    pairs = [(p, homes[p.lang], False) for p in pages if p.lang in homes and p is not homes[p.lang]]
     if len(homes) == 2:
       pairs.append((homes["nl"], homes["en"], True))
     for tag in ("header", "footer"):
@@ -300,7 +364,7 @@ class Site:
         continue
       lines = path.read_bytes().decode(errors="replace").splitlines()
       for number, line in enumerate(lines, 1):
-        if found := PRIVATE_ADDRESS.search(line):
+        if found := PRIVATE_ADDRESS.search(SVG_PATH_DATA.sub("", line)):
           self.errors.append((name, number, f"private address '{found[0]}'"))
 
   def check(self):

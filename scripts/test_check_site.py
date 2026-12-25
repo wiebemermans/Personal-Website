@@ -75,6 +75,31 @@ class CheckSiteTest(unittest.TestCase):
     line = self.edit(HOME, "assets/favicon.svg", "assets/nothing.svg")
     self.assertError(HOME, line, "'assets/nothing.svg' does not exist")
 
+  def test_invalid_url(self):
+    line = self.edit(HOME, 'href="projects/f1-predictor/"', 'href="http://[abc"')
+    self.assertError(HOME, line, "invalid URL 'http://[abc'")
+
+  def test_root_absolute_url(self):
+    line = self.edit(HOME, 'href="css/style.css', 'href="/css/style.css')
+    self.assertError(HOME, line, "is root-absolute")
+
+  def test_relative_url_on_the_404_page(self):
+    line = self.edit(NOT_FOUND, 'href="/assets/favicon.svg"', 'href="assets/favicon.svg"')
+    self.assertError(NOT_FOUND, line, "is relative")
+
+  def test_valid_urls_and_languages(self):
+    self.edit(HOME, "projects/#oxward", "projects/#%6Fxward")
+    self.edit(HOME, "</main>", '<p><a href="#top">a</a> <a href="#">b</a> <a href="/data/x">c</a></p></main>')
+    self.edit(HOME, '<html lang="en">', '<html lang="en-GB">')
+    self.edit(HOME_NL, '<html lang="nl">', '<html lang="nl-BE">')
+    self.assertEqual(self.check(), (0, []))
+
+  def test_not_utf8(self):
+    file = self.root / NOT_FOUND
+    line = self.line(NOT_FOUND, "or it has moved")
+    file.write_bytes(file.read_bytes().replace(b"or it has moved", b"or it has moved \xff"))
+    self.assertError(NOT_FOUND, line, "not UTF-8")
+
   def test_broken_anchor(self):
     line = self.edit(HOME, "projects/#oxward", "projects/#nothing")
     self.assertError(HOME, line, "anchor '#nothing' not found")
@@ -82,6 +107,14 @@ class CheckSiteTest(unittest.TestCase):
   def test_missing_icon(self):
     line = self.edit(HOME, "icons.svg#python", "icons.svg#nothing")
     self.assertError(HOME, line, "icon '#nothing' not found")
+
+  def test_use_without_icon_name(self):
+    line = self.edit(HOME, "icons.svg#python", "icons.svg")
+    self.assertError(HOME, line, "names no icon")
+
+  def test_broken_icon_sprite(self):
+    line = self.edit("public/assets/icons.svg", "<symbol", "<!-- a -- b --><symbol")
+    self.assertError("public/assets/icons.svg", line, "not well-formed XML")
 
   def test_missing_counterpart(self):
     page = "public/projects/extra.html"
@@ -100,6 +133,25 @@ class CheckSiteTest(unittest.TestCase):
     self.edit("public/nl/projects/wrc-predictor/index.html", "data-msg-leader=", "title=")
     line = self.line(WRC, 'data-wrc="prediction"')
     self.assertError(WRC, line, "attribute 'data-msg-leader' is missing")
+
+  def test_missing_data_name_is_reported_where_it_is(self):
+    line = self.line(WRC, 'data-wrc="prediction"')
+    # The first of the two blocks, and one of a row of equal names.
+    self.edit("public/nl/projects/wrc-predictor/index.html", "data-msg-loading=", "title=")
+    self.assertError(WRC, line, "attribute 'data-msg-loading' is missing")
+    self.edit("public/nl/projects/wrc-predictor/index.html", "title=", "data-msg-loading=")
+    line = self.line(WRC, 'data-col="make"')
+    self.edit("public/nl/projects/wrc-predictor/index.html", ' data-col="make"', "")
+    self.assertError(WRC, line, "attribute 'data-col' is missing")
+
+  def test_no_link_to_versioned_file(self):
+    for tag, name in (('<link rel="stylesheet"', "css/style.css"), ("<script ", "js/main.js")):
+      with self.subTest(name):
+        text = (self.root / WRC).read_text(encoding="utf-8")
+        start = text.index(tag)
+        self.edit(WRC, text[start : text.index("\n", start)], "<!-- gone -->")
+        self.assertError(WRC, 1, f"no link to {name}")
+        (self.root / WRC).write_text(text, encoding="utf-8")
 
   def test_other_version_number(self):
     for name in ("style.css", "main.js"):
@@ -129,6 +181,28 @@ class CheckSiteTest(unittest.TestCase):
   def test_footer_differs(self):
     line = self.edit(PROJECTS, "Wiebe Mermans</p>\n  </footer>", "W. Mermans</p>\n  </footer>")
     self.assertError(PROJECTS, line, "footer differs from index.html")
+
+  def test_missing_header_and_footer(self):
+    for tag in ("header", "footer"):
+      with self.subTest(tag):
+        self.edit(PROJECTS, f'class="site-{tag}"', 'class="other"')
+        self.assertError(PROJECTS, 1, f"no <{tag} class='site-{tag}'>")
+        self.edit(PROJECTS, 'class="other"', f'class="site-{tag}"')
+
+  def test_new_page_is_compared_with_the_home_page(self):
+    for folder, link, new_link in (("public", "nl/", "nl/about.html"), ("public/nl", "../", "../about.html")):
+      home = (self.root / folder / "index.html").read_text(encoding="utf-8")
+      page = home.replace('href="#', 'href="./#').replace(f'href="{link}" hreflang', f'href="{new_link}" hreflang')
+      self.write(f"{folder}/about.html", page)
+    self.assertEqual(self.check(), (0, []))
+    line = self.edit("public/about.html", ">Skills</a>", ">Skill</a>")
+    self.assertError("public/about.html", line, "header differs from index.html")
+
+  def test_missing_home_page(self):
+    (self.root / HOME).unlink()
+    code, errors = self.check()
+    self.assertEqual(code, 1)
+    self.assertTrue(any(e.startswith(f"{HOME}:1: home page is missing") for e in errors), errors)
 
   def test_no_h1(self):
     self.edit(NOT_FOUND, "<h1>Page not found</h1>", "<p>Page not found</p>")
@@ -162,6 +236,15 @@ class CheckSiteTest(unittest.TestCase):
     line = self.edit(NOT_FOUND, "or it has moved.</p>", "or it has moved.")
     self.assertError(NOT_FOUND, line, "<p> is not closed")
 
+  def test_tag_never_closed(self):
+    line = self.line(NOT_FOUND, "<html")
+    self.edit(NOT_FOUND, "</html>", "")
+    self.assertError(NOT_FOUND, line, "<html> is never closed")
+
+  def test_self_closed_element(self):
+    line = self.edit(NOT_FOUND, "<main>", "<main>\n    <div/>")
+    self.assertError(NOT_FOUND, line + 1, "<div/> is not a void element")
+
   def test_unexpected_end_tag(self):
     line = self.edit(NOT_FOUND, "or it has moved.</p>", "or it has moved.</span></p>")
     self.assertError(NOT_FOUND, line, "unexpected </span>")
@@ -176,15 +259,19 @@ class CheckSiteTest(unittest.TestCase):
   def test_private_address(self):
     # Built from parts, so that this file passes the check itself.
     for parts in (("192", "168", "1", "20"), ("10", "0", "0", "5"), ("172", "31", "0", "1"),
-                  ("100", "64", "0", "1"), ("192", "168", "x", "x")):
-      address = ".".join(parts)
+                  ("100", "64", "0", "1"), ("192", "168", "x", "x"), ("192", "168", ""),
+                  ("192", "168", "*"), ("192", "168", "1", "x"), ("10", "0", "0", "x"),
+                  ("172", "16", "x"), ("fd12", "3456", "", "1"), ("fe80", "", "1")):
+      address = (":" if parts[0].startswith("f") else ".").join(parts)
       with self.subTest(address):
         self.write("notes.txt", f"first\nserver: {address}.\n")
         self.assertError("notes.txt", 2, f"private address '{address}'")
 
   def test_similar_numbers_are_not_private_addresses(self):
     public = ".".join(("172", "32", "0", "1"))
-    self.write("notes.txt", f"{public} and path data 10.814.049\n")
+    path_data = ".".join(("10", "1", "2", "3"))
+    versions = "10.x, 10.4.1, 172.16.1, 10.814.049, feed::before and de:ad:be:ef"
+    self.write("notes.txt", f'{public}, {versions}\n<path d="M3 {path_data}z"/>\n')
     self.assertEqual(self.check(), (0, []))
 
   def test_fails_without_git(self):
