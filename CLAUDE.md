@@ -23,8 +23,10 @@ Subagents may be used whenever they help, without asking first. The main session
 | Task | Command |
 | --- | --- |
 | Preview | `python -m http.server 8000 --directory public`, then open http://localhost:8000 |
+| Check the site | `python3 scripts/check_site.py` |
+| Test the check | `python3 -m unittest discover scripts` |
 
-There is no build and no test suite. After a change, check by hand that the page loads without console errors, looks right at roughly 375, 768 and 1280 px wide in light and dark mode, and can be used with the keyboard only.
+There is no build. The check covers links, anchors and icons, both languages, the version numbers, the header and footer, basic HTML, and data files and private addresses in Git; GitHub Actions runs it and its tests on pushes to `main` and on pull requests. It does not open a browser, so after a change also check by hand that the page loads without console errors, looks right at roughly 375, 768 and 1280 px wide in light and dark mode, and can be used with the keyboard only.
 
 ## Structure
 
@@ -32,6 +34,7 @@ There is no build and no test suite. After a change, check by hand that the page
 - There is no build step, so the header (with the nav) and the footer are copied into every page. A change to one of them must be made on all eight pages. On the projects pages the nav links point back to the home sections (`../#skills`) and the current page's link has `aria-current="page"`; on a project's own page the Projects link has `aria-current="true"`.
 - `public/assets/icons.svg` is an icon sprite (one `<symbol>` per icon, used with `<use href="assets/icons.svg#name">`, `../assets/...` from `nl/` and `projects/`, `../../assets/...` from `nl/projects/` and a project's page under `projects/`, `../../../assets/...` from a project's page under `nl/projects/`). Brand logos come from Simple Icons (CC0): copy the `<path>` of the 24x24 SVG into a new symbol. SVG files are XML, so a comment in them must not contain two hyphens in a row.
 - The links to `style.css` and `main.js` end in a version number (such as `?v=4`), so browsers don't keep using an old copy from their cache. After changing one of these files, raise the number on all eight pages.
+- `scripts/check_site.py` is the site check and `scripts/test_check_site.py` its tests (standard library only).
 - `docs/PLAN.md` has the open decisions, the to-do list and the content checklist.
 
 ## Conventions
