@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oxward · Wiebe Mermans</title>
+  <meta name="description" content="Oxward is een lichte companion-app voor League of Legends op Windows: wat het doet, waarom het zo weinig geheugen gebruikt, hoe het in elkaar zit en wat er nog niet is.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
+  <!-- Link preview. og:url and og:image need absolute URLs: add them once there is a domain. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wiebe Mermans">
+  <meta property="og:title" content="Oxward · Wiebe Mermans">
+  <meta property="og:description" content="Oxward is een lichte companion-app voor League of Legends op Windows: wat het doet, waarom het zo weinig geheugen gebruikt, hoe het in elkaar zit en wat er nog niet is.">
+  <meta property="og:locale" content="nl_BE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../css/style.css?v=5">
+  <script src="../../../js/main.js?v=5" defer></script>
+</head>
+<body>
+  <!--
+    Dutch Oxward page. The English version is ../../../projects/oxward/index.html:
+    keep both in step. The header and footer are copied on every page (there is no build step):
+    keep them the same. Files outside this folder are reached with ../ (relative URLs only).
+
+    Written by hand, from Oxward's README and docs (ROADMAP.md, architecture.md, measurements.md,
+    resize-spike.md and recording.md). Update the memory numbers, their dates and the status when
+    they change there.
+  -->
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <header class="site-header">
+    <p class="site-name"><a href="../../">Wiebe Mermans</a></p>
+    <nav aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="../" aria-current="true">Projecten</a></li>
+        <li><a href="../../#skills">Vaardigheden</a></li>
+        <li><a href="../../#education">Opleiding</a></li>
+        <li><a href="../../#experience">Ervaring</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+        <li><a href="../../../projects/oxward/" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <p class="back-link"><a href="../"><span aria-hidden="true">&larr;</span> Alle projecten</a></p>
+      <h1>Oxward</h1>
+      <p class="lead">Een kleine companion-app voor League of Legends op Windows, voor spelers die willen weten met wie ze spelen zonder een hele browser naast het spel te draaien. De code staat op <a href="https://github.com/wiebemermans/Oxward">GitHub</a>.</p>
+      <div class="project-meta">
+        <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../../assets/icons.svg#rust"></use></svg>Rust</p>
+        <p class="project-status">Eerste prototype</p>
+        <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
+          <li>tokio</li>
+          <li>egui</li>
+          <li>GitHub Actions</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="what-it-does" aria-labelledby="what-it-does-title">
+      <h2 id="what-it-does-title">Wat het doet</h2>
+      <div class="section-body stack">
+        <p>Oxward is een klein venster naast de League-client:</p>
+        <ul class="project-highlights">
+          <li>Het vindt de client en maakt opnieuw verbinding als die herstart.</li>
+          <li>Het toont de fase van het spel: lobby, wachtrij, champion select of in de game.</li>
+          <li>Het toont champion select live: posities, picks, hovers en bans, met de iconen van de champions.</li>
+          <li>Bij elke teamgenoot die het spel met naam toont, komen de rang, de mastery op de gekozen champion, winst en verlies in recente games en de kills, deaths en assists op die champion.</li>
+          <li>Het wacht in het systeemvak en verschijnt als champion select begint, zonder de focus over te nemen.</li>
+        </ul>
+        <p>Voor de regels over teamgenoten heb je een eigen API-sleutel van Riot nodig. Er is nog geen download of installatieprogramma: je bouwt de app zelf uit de broncode.</p>
+      </div>
+    </section>
+
+    <section id="memory" aria-labelledby="memory-title">
+      <h2 id="memory-title">Geheugen</h2>
+      <div class="section-body stack">
+        <p>Companion-apps zoals Porofessor draaien een volledige Chromium-browser en laden daarin hun website, met advertenties en al. Oxward heeft geen browser. Het tekent zelf een native venster (egui, met OpenGL), heeft geen animaties en tekent alleen opnieuw als er iets verandert, plus één keer per seconde voor de klok van champion select.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="memory-title">
+          <table class="live-table">
+            <thead>
+              <tr>
+                <th scope="col">Situatie, 17 december 2026</th>
+                <th scope="col" class="num">Geheugen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Wachten op de client</td><td class="num">24,6 MB</td></tr>
+              <tr><td>Verborgen in het systeemvak</td><td class="num">24,7 MB</td></tr>
+              <tr><td>Demo van champion select</td><td class="num">28,5 MB</td></tr>
+              <tr><td>Demo met 5 iconen van champions</td><td class="num">30,8 MB</td></tr>
+              <tr><td>Tijdens twee echte games</td><td class="num">ongeveer 36 MB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="live-meta">Releasebuild op één testlaptop met Windows 11. "Geheugen" is de kolom Geheugen in Taakbeheer (de private working set). De volledige working set, die ook Windows-bestanden meetelt die met andere programma's gedeeld worden, was in de eerste drie situaties ongeveer 77 MB. Het budget is minder dan 40 MB als de app niets doet.</p>
+        <p>Ter vergelijking: op een test-pc gebruikte Porofessor ongeveer 1,1 GB terwijl League niet eens open stond. Dat is één losse meting, zonder genoteerde datum of meetmethode. Lees het dus als een grootteorde en niet als een exacte vergelijking.</p>
+        <p>De keuze van de renderer woog het zwaarst. Een leeg venster gebruikte (17 december 2026, een laptop met Intel Iris Xe- en RTX 2050-grafische chips) 25,6 MB met OpenGL en 260 tot 290 MB met wgpu, de andere renderer van hetzelfde framework.</p>
+        <p><strong>Bekende beperking:</strong> als je het venster groter of kleiner sleept, schiet het geheugen omhoog. In één test op een scherm met 200% schaling (18 december 2026) piekte een sleepbeweging van ongeveer 20 seconden op ongeveer 400 MB privégeheugen. De grafische driver geeft dat zo'n 20 seconden na het loslaten weer vrij. Het venster verplaatsen kost niets.</p>
+      </div>
+    </section>
+
+    <section id="how-it-is-built" aria-labelledby="how-it-is-built-title">
+      <h2 id="how-it-is-built-title">Hoe het in elkaar zit</h2>
+      <div class="section-body stack">
+        <p>Vier Rust-crates, elk met één taak:</p>
+        <ul class="project-highlights">
+          <li><code>oxward-lcu</code> praat met de League-client op deze pc.</li>
+          <li><code>oxward-riot</code> roept de officiële web-API van Riot aan, met rate limiting en caching.</li>
+          <li><code>oxward-ui</code> tekent het venster en het icoon in het systeemvak. Het doet zelf geen netwerkverzoeken.</li>
+          <li><code>oxward</code> is het programma zelf en verbindt de andere drie.</li>
+        </ul>
+        <p>De gegevens stromen in één richting: gebeurtenissen van de client en antwoorden van Riot werken één <code>State</code> bij, en het venster tekent alleen een momentopname daarvan. Die momentopname is ook de enige plek die beslist wat er over een speler getoond mag worden.</p>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">Spelregels en privacy</h2>
+      <div class="section-body stack">
+        <ul class="project-highlights">
+          <li>Alleen de lokale API's van de client en het spel, en de officiële API van Riot. Oxward leest nooit het geheugen van het spel en injecteert er niets in.</li>
+          <li>Verborgen spelers blijven verborgen. Oxward zoekt alleen spelers op die het spel met naam toont, en probeert nooit te achterhalen wie de anderen zijn.</li>
+          <li>Niets dat voor jou beslist: geen timers voor de cooldowns van tegenstanders en geen MMR-calculators.</li>
+          <li>De verbinding met de client vertrouwt alleen het eigen certificaat van Riot.</li>
+          <li>Foutmeldingen over de API van Riot noemen het soort verzoek, nooit het adres, want daarin staan speler-ID's.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="testing" aria-labelledby="testing-title">
+      <h2 id="testing-title">Hoe het getest wordt</h2>
+      <div class="section-body stack">
+        <p>League draait alleen met echte spelers en echte games, dus neemt Oxward op wat de client tijdens een game zegt. De recorder vervangt elke identiteit (namen, tags en ID's) voordat er iets wordt opgeslagen. Een replaymodus speelt zo'n opname af, met verzonnen rangen, zodat ontwikkelen en testen ook zonder League kan.</p>
+        <p>De tests gebruiken ook nagemaakte servers en met de hand geschreven API-antwoorden. GitHub Actions controleert op Windows de opmaak, de linter en de tests.</p>
+      </div>
+    </section>
+
+    <section id="status" aria-labelledby="status-title">
+      <h2 id="status-title">Stand van zaken</h2>
+      <div class="section-body stack">
+        <p>Een eerste prototype. Het venster en champion select zoals hierboven werken. Dat het een volle dag gewoon spelen doorstaat, zonder crash of verouderd beeld, moet nog bevestigd worden.</p>
+        <h3>Op een ontwikkelbranch</h3>
+        <p>Nog niet samengevoegd met de hoofdversie:</p>
+        <ul class="project-highlights">
+          <li>De spelerslijst van een lopende game uitlezen. Die is alleen te zien in een tekstweergave voor ontwikkelaars; het venster heeft er nog geen panel voor.</li>
+          <li>Een winstpercentage per teamgenoot op de gekozen champion.</li>
+          <li>Een oplossing voor bans die in een draft niet zichtbaar waren.</li>
+        </ul>
+        <h3>Nog niet gebouwd</h3>
+        <ul class="project-highlights">
+          <li>Het live panel tijdens een game.</li>
+          <li>Builds: runes en item sets importeren, en statistieken over builds.</li>
+          <li>Een overlay (optioneel, als apart venster).</li>
+          <li>Een publieke release. Daarvoor is een productiesleutel van Riot nodig en een kleine server die die bewaart.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="legal" aria-labelledby="legal-title">
+      <h2 id="legal-title">Juridisch</h2>
+      <div class="section-body stack">
+        <p>Oxward is niet door Riot Games onderschreven. De officiële vermelding, in het Engels:</p>
+        <p class="live-meta" lang="en">Oxward isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Wiebe Mermans</p>
+  </footer>
+</body>
+</html>

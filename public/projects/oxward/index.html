@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oxward · Wiebe Mermans</title>
+  <meta name="description" content="Oxward is a lightweight League of Legends companion app for Windows: what it does, why it needs so little memory, how it is built and what is not there yet.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
+  <!-- Link preview. og:url and og:image need absolute URLs: add them once there is a domain. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wiebe Mermans">
+  <meta property="og:title" content="Oxward · Wiebe Mermans">
+  <meta property="og:description" content="Oxward is a lightweight League of Legends companion app for Windows: what it does, why it needs so little memory, how it is built and what is not there yet.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="nl_BE">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css?v=5">
+  <script src="../../js/main.js?v=5" defer></script>
+</head>
+<body>
+  <!--
+    English Oxward page. The Dutch version is ../../nl/projects/oxward/index.html:
+    keep both in step. The header and footer are copied on every page (there is no build step):
+    keep them the same. Files outside this folder are reached with ../ (relative URLs only).
+
+    Written by hand, from Oxward's README and docs (ROADMAP.md, architecture.md, measurements.md,
+    resize-spike.md and recording.md). Update the memory numbers, their dates and the status when
+    they change there.
+  -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <p class="site-name"><a href="../../">Wiebe Mermans</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../" aria-current="true">Projects</a></li>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../#education">Education</a></li>
+        <li><a href="../../#experience">Experience</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+        <li><a href="../../nl/projects/oxward/" hreflang="nl" lang="nl">Nederlands</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <p class="back-link"><a href="../"><span aria-hidden="true">&larr;</span> All projects</a></p>
+      <h1>Oxward</h1>
+      <p class="lead">A small companion app for League of Legends on Windows, for players who want to know who they are playing with without running a whole browser next to the game. The code is on <a href="https://github.com/wiebemermans/Oxward">GitHub</a>.</p>
+      <div class="project-meta">
+        <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#rust"></use></svg>Rust</p>
+        <p class="project-status">Early prototype</p>
+        <ul class="tag-list tag-list-compact" aria-label="Built with">
+          <li>tokio</li>
+          <li>egui</li>
+          <li>GitHub Actions</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="what-it-does" aria-labelledby="what-it-does-title">
+      <h2 id="what-it-does-title">What it does</h2>
+      <div class="section-body stack">
+        <p>Oxward is a small window that sits next to the League client:</p>
+        <ul class="project-highlights">
+          <li>It finds the client and reconnects when the client restarts.</li>
+          <li>It shows the game phase: lobby, queue, champ select or in game.</li>
+          <li>It shows champ select live: positions, picks, hovers and bans, with champion icons.</li>
+          <li>For every teammate the game shows by name, it adds rank, mastery on the picked champion, wins and losses in recent games, and kills, deaths and assists on that champion.</li>
+          <li>It waits in the system tray and pops up when champ select starts, without taking focus.</li>
+        </ul>
+        <p>The lines about teammates need your own Riot API key. There is no download or installer yet: you build it from the source code.</p>
+      </div>
+    </section>
+
+    <section id="memory" aria-labelledby="memory-title">
+      <h2 id="memory-title">Memory</h2>
+      <div class="section-body stack">
+        <p>Companion apps such as Porofessor run a full Chromium browser and load their websites into it, ads included. Oxward has no browser. It draws a native window itself (egui, with OpenGL), has no animations and only redraws when something changes, plus once a second for the champ select clock.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="memory-title">
+          <table class="live-table">
+            <thead>
+              <tr>
+                <th scope="col">Situation, 17 December 2026</th>
+                <th scope="col" class="num">Memory</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Waiting for the client</td><td class="num">24.6 MB</td></tr>
+              <tr><td>Hidden in the tray</td><td class="num">24.7 MB</td></tr>
+              <tr><td>Demo champ select</td><td class="num">28.5 MB</td></tr>
+              <tr><td>Demo champ select, 5 champion icons</td><td class="num">30.8 MB</td></tr>
+              <tr><td>During two real games</td><td class="num">about 36 MB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="live-meta">Release build on one test laptop with Windows 11. "Memory" is the Memory column in Task Manager (the private working set). The full working set, which also counts Windows files shared with other programs, was about 77 MB in the first three situations. The budget is under 40 MB while idle.</p>
+        <p>For comparison: on a test PC, Porofessor used about 1.1 GB with League not even open. That is a single loose measurement, without a recorded date or method, so read it as an order of magnitude and not as an exact comparison.</p>
+        <p>The choice of renderer mattered most. An empty window (17 December 2026, a laptop with Intel Iris Xe and RTX 2050 graphics) used 25.6 MB with OpenGL and 260 to 290 MB with wgpu, the other renderer of the same framework.</p>
+        <p><strong>Known limitation:</strong> dragging the edge of the window to resize it makes memory jump. In a single test on a screen at 200% scaling (18 December 2026), one drag of about 20 seconds peaked at about 400 MB of private memory. The graphics driver frees it about 20 seconds after you let go. Moving the window costs nothing.</p>
+      </div>
+    </section>
+
+    <section id="how-it-is-built" aria-labelledby="how-it-is-built-title">
+      <h2 id="how-it-is-built-title">How it is built</h2>
+      <div class="section-body stack">
+        <p>Four Rust crates, each with one job:</p>
+        <ul class="project-highlights">
+          <li><code>oxward-lcu</code> talks to the League client on this PC.</li>
+          <li><code>oxward-riot</code> calls Riot's official web API, with rate limits and caches.</li>
+          <li><code>oxward-ui</code> draws the window and the tray icon. It makes no network calls.</li>
+          <li><code>oxward</code> is the program itself and connects the other three.</li>
+        </ul>
+        <p>Data flows one way: events from the client and answers from Riot update one <code>State</code>, and the window only draws a snapshot of it. That one snapshot is also the only place that decides what may be shown about a player.</p>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">Rules and privacy</h2>
+      <div class="section-body stack">
+        <ul class="project-highlights">
+          <li>Only the local APIs of the client and the game, and Riot's official API. Oxward never reads game memory or injects into the game.</li>
+          <li>Hidden players stay hidden. Oxward only looks up players the game shows by name, and never tries to find out who the others are.</li>
+          <li>Nothing that decides for you: no enemy cooldown timers and no MMR calculators.</li>
+          <li>The connection to the client only trusts Riot's own certificate.</li>
+          <li>Error messages about Riot's API name the kind of request, never the address, which would contain player IDs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="testing" aria-labelledby="testing-title">
+      <h2 id="testing-title">How it is tested</h2>
+      <div class="section-body stack">
+        <p>League only runs with real players and real games, so Oxward records what the client says during a game. The recorder replaces every identity (names, tags and IDs) before anything is saved. A replay mode plays such a recording back, with made-up ranks, so it can be developed and tested without League installed.</p>
+        <p>The tests also use fake servers and hand-made API replies. GitHub Actions checks the formatting, the linter and the tests on Windows.</p>
+      </div>
+    </section>
+
+    <section id="status" aria-labelledby="status-title">
+      <h2 id="status-title">Status</h2>
+      <div class="section-body stack">
+        <p>Early prototype. The window and champ select described above work. A full day of normal play without a crash or a stale view still has to be confirmed.</p>
+        <h3>On a development branch</h3>
+        <p>Not merged into the main version yet:</p>
+        <ul class="project-highlights">
+          <li>Reading the player list of a running game. It only shows in a text view for development; the window has no panel for it.</li>
+          <li>A win rate per teammate on the picked champion.</li>
+          <li>A fix for bans that didn't show in a draft.</li>
+        </ul>
+        <h3>Not built yet</h3>
+        <ul class="project-highlights">
+          <li>The live panel during a game.</li>
+          <li>Builds: importing runes and item sets, and build statistics.</li>
+          <li>An overlay (optional, as a separate window).</li>
+          <li>A public release, which needs a production key from Riot and a small server that holds it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="legal" aria-labelledby="legal-title">
+      <h2 id="legal-title">Legal</h2>
+      <div class="section-body stack">
+        <p class="live-meta">Oxward isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Wiebe Mermans</p>
+  </footer>
+</body>
+</html>
