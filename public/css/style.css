@@ -14,6 +14,7 @@
   --muted: #6b6156;
   --accent: #a3431f;
   --border: #ddd3c0;
+  --control-border: #8f8470; /* at least 3:1 on --bg, for the edge of a button */
 
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -32,6 +33,7 @@
     --muted: #aaa093;
     --accent: #e8946b;
     --border: #3a352d;
+    --control-border: #6f685c;
   }
 }
 
@@ -600,7 +602,7 @@ main > section + section {
   justify-self: start;
   padding: 0.25rem 0.875rem;
   background: none;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   border-radius: 999px;
   color: var(--accent);
   font: inherit;
