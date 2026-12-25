@@ -88,7 +88,7 @@ class CheckSiteTest(unittest.TestCase):
     self.assertError(NOT_FOUND, line, "is relative")
 
   def test_valid_urls_and_languages(self):
-    self.edit(HOME, "projects/#oxward", "projects/#%6Fxward")
+    self.edit(HOME, 'href="#main"', 'href="#%6Dain"')
     self.edit(HOME, "</main>", '<p><a href="#top">a</a> <a href="#">b</a> <a href="/data/x">c</a></p></main>')
     self.edit(HOME, '<html lang="en">', '<html lang="en-GB">')
     self.edit(HOME_NL, '<html lang="nl">', '<html lang="nl-BE">')
@@ -101,7 +101,7 @@ class CheckSiteTest(unittest.TestCase):
     self.assertError(NOT_FOUND, line, "not UTF-8")
 
   def test_broken_anchor(self):
-    line = self.edit(HOME, "projects/#oxward", "projects/#nothing")
+    line = self.edit(HOME, 'href="#main"', 'href="#nothing"')
     self.assertError(HOME, line, "anchor '#nothing' not found")
 
   def test_missing_icon(self):
