@@ -783,7 +783,28 @@ main > section + section {
   padding: 0.25rem 0 1.25rem 1.5rem;
 }
 
-@media (min-width: 60rem) {
+/*
+  The layout of a line follows the width of its list, not of the window: rem in
+  a container query grows with the visitor's text size, so large text gets the
+  layout with room for it.
+*/
+.race-season {
+  container-type: inline-size;
+}
+
+@container (max-width: 17rem) {
+  .race-list summary {
+    grid-template-columns: 1rem minmax(0, 1fr);
+  }
+
+  .race-list .race-date,
+  .race-list .race-winner {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+@container (min-width: 45rem) {
   .race-list summary {
     grid-template-columns: 1rem minmax(0, 1fr) 13.5rem 12rem;
     column-gap: 1rem;
