@@ -93,13 +93,13 @@
               <tr><td>Hidden in the tray</td><td class="num">24.7 MB</td></tr>
               <tr><td>Demo champ select</td><td class="num">28.5 MB</td></tr>
               <tr><td>Demo with 5 champion icons</td><td class="num">30.8 MB</td></tr>
-              <tr><td>During two real games</td><td class="num">± 36 MB</td></tr>
+              <tr><td>During two real games</td><td class="num">~36 MB</td></tr>
             </tbody>
           </table>
         </div>
         <p class="live-meta">Release build on one test laptop with Windows 11. "Memory" is the Memory column in Task Manager (the private working set). The full working set, which also counts Windows files shared with other programs, was about 77 MB in the first three situations. The budget is under 40 MB while idle.</p>
-        <p>For comparison: on a test PC, Porofessor used about 1.1 GB with League not even open. That is a single loose measurement, without a recorded date or method, so read it as an order of magnitude and not as an exact comparison.</p>
-        <p>The choice of renderer mattered most. An empty window (17 December 2026, a laptop with Intel Iris Xe and RTX 2050 graphics) used 25.6 MB with OpenGL and 260 to 290 MB with wgpu, the other renderer of the same framework.</p>
+        <p>For comparison: on a test PC, Porofessor used about 1.1 GB with League not even open. Oxward's docs record no date or method for that measurement, so read it as an order of magnitude and not as an exact comparison.</p>
+        <p>The choice of renderer mattered most. An idle window (17 December 2026, a laptop with Intel Iris Xe and RTX 2050 graphics) used 25.6 MB with OpenGL and 260 to 290 MB with wgpu, the other renderer of the same framework. By default, wgpu picked the RTX 2050; forced onto the Intel chip, it still used 105 MB.</p>
         <p><strong>Known limitation:</strong> dragging the edge of the window to resize it makes memory jump. In a single test on a screen at 200% scaling (18 December 2026), one drag of about 20 seconds peaked at about 400 MB of private memory. The graphics driver frees it about 20 seconds after you let go. Moving the window costs nothing.</p>
       </div>
     </section>
@@ -124,7 +124,7 @@
         <ul class="project-highlights">
           <li>Only the local APIs of the client and the game, and Riot's official API. Oxward never reads game memory or injects into the game.</li>
           <li>Hidden players stay hidden. Oxward only looks up players the game shows by name, and never tries to find out who the others are.</li>
-          <li>Nothing that decides for you: no enemy cooldown timers and no MMR calculators.</li>
+          <li>No hidden information, such as the cooldowns of enemies, nothing that decides for you and no MMR calculators.</li>
           <li>The connection to the client only trusts Riot's own certificate.</li>
           <li>Error messages about Riot's API name the kind of request, never the address, which would contain player IDs.</li>
         </ul>
@@ -134,7 +134,7 @@
     <section id="testing" aria-labelledby="testing-title">
       <h2 id="testing-title">How it is tested</h2>
       <div class="section-body stack">
-        <p>League only runs with real players and real games, so Oxward records what the client says during a game. The recorder replaces every identity (names, tags and IDs) before anything is saved. A replay mode plays such a recording back, with made-up ranks, so it can be developed and tested without League installed.</p>
+        <p>To develop without a running game, a separate developer tool records what the client says. It replaces every identity (names, tags and IDs) before anything is saved. A replay mode plays such a recording back, with made-up ranks, so it can be developed and tested without League installed.</p>
         <p>The tests also use fake servers and hand-made API replies. GitHub Actions checks the formatting, the linter and the tests on Windows.</p>
       </div>
     </section>
@@ -142,7 +142,7 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Status</h2>
       <div class="section-body stack">
-        <p>Early prototype. The window and champ select described above work. A full day of normal play without a crash or a stale view still has to be confirmed.</p>
+        <p>Early prototype. The window and champ select described above work, except that the bans of a draft don't show yet. A full day of normal play without a crash or a stale view still has to be confirmed.</p>
         <h3>On a development branch</h3>
         <p>Not merged into the main version yet:</p>
         <ul class="project-highlights">

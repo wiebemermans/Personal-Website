@@ -72,7 +72,7 @@
           <li>Bij elke teamgenoot die het spel met naam toont, komen de rang, de mastery op de gekozen champion, winst en verlies in recente games en de kills, deaths en assists op die champion.</li>
           <li>Het wacht in het systeemvak en verschijnt als champion select begint, zonder de focus over te nemen.</li>
         </ul>
-        <p>Voor de regels over teamgenoten heb je een eigen API-sleutel van Riot nodig. Er is nog geen download of installatieprogramma: je bouwt de app zelf uit de broncode.</p>
+        <p>Voor de gegevens over teamgenoten heb je een eigen API-sleutel van Riot nodig. Er is nog geen download of installatieprogramma: je bouwt de app zelf uit de broncode.</p>
       </div>
     </section>
 
@@ -98,8 +98,8 @@
           </table>
         </div>
         <p class="live-meta">Releasebuild op één testlaptop met Windows 11. "Geheugen" is de kolom Geheugen in Taakbeheer (de private working set). De volledige working set, die ook Windows-bestanden meetelt die met andere programma's gedeeld worden, was in de eerste drie situaties ongeveer 77 MB. Het budget is minder dan 40 MB als de app niets doet.</p>
-        <p>Ter vergelijking: op een test-pc gebruikte Porofessor ongeveer 1,1 GB terwijl League niet eens open stond. Dat is één losse meting, zonder genoteerde datum of meetmethode. Lees het dus als een grootteorde en niet als een exacte vergelijking.</p>
-        <p>De keuze van de renderer woog het zwaarst. Een leeg venster gebruikte (17 december 2026, een laptop met Intel Iris Xe- en RTX 2050-grafische chips) 25,6 MB met OpenGL en 260 tot 290 MB met wgpu, de andere renderer van hetzelfde framework.</p>
+        <p>Ter vergelijking: op een test-pc gebruikte Porofessor ongeveer 1,1 GB terwijl League niet eens open stond. De docs van Oxward noteren geen datum of methode bij die meting. Lees het dus als een grootteorde en niet als een exacte vergelijking.</p>
+        <p>De keuze van de renderer woog het zwaarst. Een venster in rust gebruikte (17 december 2026, een laptop met Intel Iris Xe- en RTX 2050-grafische chips) 25,6 MB met OpenGL en 260 tot 290 MB met wgpu, de andere renderer van hetzelfde framework. Standaard koos wgpu de RTX 2050; gedwongen op de Intel-chip gebruikte het nog altijd 105 MB.</p>
         <p><strong>Bekende beperking:</strong> als je het venster groter of kleiner sleept, schiet het geheugen omhoog. In één test op een scherm met 200% schaling (18 december 2026) piekte een sleepbeweging van ongeveer 20 seconden op ongeveer 400 MB privégeheugen. De grafische driver geeft dat zo'n 20 seconden na het loslaten weer vrij. Het venster verplaatsen kost niets.</p>
       </div>
     </section>
@@ -124,7 +124,7 @@
         <ul class="project-highlights">
           <li>Alleen de lokale API's van de client en het spel, en de officiële API van Riot. Oxward leest nooit het geheugen van het spel en injecteert er niets in.</li>
           <li>Verborgen spelers blijven verborgen. Oxward zoekt alleen spelers op die het spel met naam toont, en probeert nooit te achterhalen wie de anderen zijn.</li>
-          <li>Niets dat voor jou beslist: geen timers voor de cooldowns van tegenstanders en geen MMR-calculators.</li>
+          <li>Geen verborgen informatie, zoals de cooldowns van tegenstanders, niets dat voor jou beslist en geen MMR-calculators.</li>
           <li>De verbinding met de client vertrouwt alleen het eigen certificaat van Riot.</li>
           <li>Foutmeldingen over de API van Riot noemen het soort verzoek, nooit het adres, want daarin staan speler-ID's.</li>
         </ul>
@@ -134,7 +134,7 @@
     <section id="testing" aria-labelledby="testing-title">
       <h2 id="testing-title">Hoe het getest wordt</h2>
       <div class="section-body stack">
-        <p>League draait alleen met echte spelers en echte games, dus neemt Oxward op wat de client tijdens een game zegt. De recorder vervangt elke identiteit (namen, tags en ID's) voordat er iets wordt opgeslagen. Een replaymodus speelt zo'n opname af, met verzonnen rangen, zodat ontwikkelen en testen ook zonder League kan.</p>
+        <p>Om zonder lopende game te kunnen ontwikkelen, neemt een apart ontwikkeltooltje op wat de client zegt. Dat vervangt elke identiteit (namen, tags en ID's) voordat er iets wordt opgeslagen. Een replaymodus speelt zo'n opname af, met verzonnen rangen, zodat ontwikkelen en testen ook zonder League kan.</p>
         <p>De tests gebruiken ook nagemaakte servers en met de hand geschreven API-antwoorden. GitHub Actions controleert op Windows de opmaak, de linter en de tests.</p>
       </div>
     </section>
@@ -142,7 +142,7 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Stand van zaken</h2>
       <div class="section-body stack">
-        <p>Een eerste prototype. Het venster en champion select zoals hierboven werken. Dat het een volle dag gewoon spelen doorstaat, zonder crash of verouderd beeld, moet nog bevestigd worden.</p>
+        <p>Een eerste prototype. Het venster en champion select zoals hierboven werken, alleen zijn de bans van een draft nog niet zichtbaar. Dat het een volle dag gewoon spelen doorstaat, zonder crash of verouderd beeld, moet nog bevestigd worden.</p>
         <h3>Op een ontwikkelbranch</h3>
         <p>Nog niet samengevoegd met de hoofdversie:</p>
         <ul class="project-highlights">
