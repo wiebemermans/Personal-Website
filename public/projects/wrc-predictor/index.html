@@ -130,7 +130,7 @@
         <p>There is also a trained model for during the rally, but it isn't live. It starts from the current order and corrects it with the order predicted before the start. It only helps in the first quarter of the distance: on the 58 rallies from 2019 to 2023 it scores 42.1 there, against 40.3 for the current order. The model was chosen on those same rallies, so that small gain may be a bit optimistic.</p>
 
         <h3>How it is tested</h3>
-        <p>Every test rally is predicted with only earlier rallies as training data. The model was chosen on 58 rallies from 2019 to 2023, and then tested on 40 rallies from 2024 onwards that weren't used for that choice.</p>
+        <p>Every test rally is predicted with only earlier rallies as training data. The model for before the start was chosen on 58 rallies from 2019 to 2023, and then tested on 40 rallies from 2024 onwards that weren't used for that choice.</p>
         <p>On those 40 rallies it beats the championship order: position score 33.1 versus 26.8 (0 = random, 100 = perfect). It isn't better at picking the winner: over all 98 rallies, each of the two named the winner in 21.4% of cases.</p>
         <p>During a rally, the current order is a strong rule, especially late on. On the same 40 rallies it scores 38.6 in the first quarter of the distance, 77.9 between half and three quarters, and 91.2 in the last quarter before the final stage.</p>
 
