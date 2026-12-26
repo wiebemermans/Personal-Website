@@ -16,8 +16,8 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="nl_BE">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/style.css?v=5">
-  <script src="../js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="../css/style.css?v=6">
+  <script src="../js/main.js?v=6" defer></script>
 </head>
 <body>
   <!--
@@ -60,13 +60,13 @@
         </ul>
       </div>
       <div class="project-body">
-        <p>Predicts the finishing order of every Formula 1 race right after qualifying, and updates itself each race weekend through GitHub Actions. Tested with a walk-forward backtest against simple rules, such as "the starting grid is the result".</p>
+        <p>Predicts the finishing order of every Formula 1 race right after qualifying, and updates itself each race weekend through GitHub Actions. Tested with a walk-forward backtest against simple rules, such as "the qualifying order is the result".</p>
         <ul class="project-highlights">
           <li>Monte Carlo simulation gives every driver a chance of winning, a podium and a top-10 finish.</li>
           <li>Runs by itself with GitHub Actions: it predicts after qualifying and scores itself once the result is in.</li>
           <li>Features are built without data leakage and checked by 500+ tests; CI fails below 90% coverage.</li>
         </ul>
-        <p class="project-result">On 115 unseen races (2022 onwards) it beats the qualifying order by a small margin: position score 61.7 versus 58.6 (0 = random, 100 = perfect).</p>
+        <p class="project-result">On 115 races that weren't used to choose the model (2022 onwards), it beats the qualifying order by a small margin: position score 61.7 versus 58.6 (0 = random, 100 = perfect).</p>
         <p class="project-links">
           <a class="button" href="f1-predictor/">Live predictions and model history <span aria-hidden="true">&rarr;</span></a>
           <a href="https://github.com/wiebemermans/F1-Predictor">F1-Predictor on GitHub</a>
@@ -86,13 +86,13 @@
         </ul>
       </div>
       <div class="project-body">
-        <p>Predicts the final order of the top class at a World Rally Championship rally, before the rally and after every stage. A sister project of F1-Predictor, with the same honest testing against simple baselines.</p>
+        <p>Predicts the final order of the top class at a World Rally Championship rally, before the start and again during the rally. A sister project of F1-Predictor, with the same honest testing against simple baselines.</p>
         <ul class="project-highlights">
-          <li>Two moments: a prediction from the entry list and shakedown times, and an update after every stage.</li>
+          <li>Two moments: a prediction before the start and updates during the rally, for now from two simple rules.</li>
           <li>The rules for picking the final model were fixed before the test on the holdout rallies, so the score isn't tuned to them.</li>
-          <li>An hourly GitHub Actions job fetches new data, predicts the next rally and scores finished ones.</li>
+          <li>A GitHub Actions job, planned for every hour, fetches new data, predicts the next rally and scores finished ones.</li>
         </ul>
-        <p class="project-result">On 40 unseen rallies (2024 onwards): position score 33.1 versus 26.8 for the championship order.</p>
+        <p class="project-result">A trained model, not live yet, scores 33.1 on 40 rallies that weren't used to choose it (2024 onwards), versus 26.8 for the championship order (0 = random, 100 = perfect).</p>
         <p class="project-links">
           <a class="button" href="wrc-predictor/">Predictions and how it works <span aria-hidden="true">&rarr;</span></a>
           <a href="https://github.com/wiebemermans/WRC-Predictor">WRC-Predictor on GitHub</a>
@@ -101,7 +101,7 @@
     </article>
 
     <article class="project-row" id="oxward" aria-labelledby="oxward-title">
-      <h2 id="oxward-title">Oxward</h2>
+      <h2 id="oxward-title"><a href="oxward/">Oxward</a></h2>
       <div class="project-meta">
         <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#rust"></use></svg>Rust</p>
         <p class="project-status">Early prototype</p>
@@ -112,14 +112,17 @@
         </ul>
       </div>
       <div class="project-body">
-        <p>A lightweight League of Legends companion app for Windows. During champion select it shows each teammate's rank, champion mastery and recent games in a small native window. It only uses Riot's official APIs and never reads game memory.</p>
+        <p>A lightweight League of Legends companion app for Windows. During champion select it shows the rank, champion mastery and recent games of every teammate whose name is visible, in a small native window. It only uses Riot's official APIs and never reads game memory.</p>
         <ul class="project-highlights">
           <li>Combines the League client's local API with Riot's official web API, with rate limiting and caching.</li>
           <li>A replay mode plays back recorded sessions, so it can be developed and tested without League installed.</li>
           <li>CI on Windows runs rustfmt, Clippy with warnings as errors, and 250+ tests; unsafe code is forbidden.</li>
         </ul>
         <p class="project-result">Uses about 25&nbsp;MB of memory, where Chromium-based companion apps (such as Porofessor, Blitz and Mobalytics) can use more than 1&nbsp;GB.</p>
-        <p><a href="https://github.com/wiebemermans/Oxward">Oxward on GitHub</a></p>
+        <p class="project-links">
+          <a class="button" href="oxward/">What it does and how it is built <span aria-hidden="true">&rarr;</span></a>
+          <a href="https://github.com/wiebemermans/Oxward">Oxward on GitHub</a>
+        </p>
       </div>
     </article>
   </main>

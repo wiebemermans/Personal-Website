@@ -29,3 +29,6 @@ node_modules/
 
 # Docucments
 docs/
+
+# --- Python caches from scripts/ ---
+__pycache__/

@@ -512,7 +512,8 @@
 
     // The badge is about the winner predicted before the start.
     if (before) {
-    slot(item, before.scores.winner_hit === 1 ? "right" : "wrong").remove();
+      // Both badges are in the template: take out the one that isn't true.
+      slot(item, before.scores.winner_hit === 1 ? "wrong" : "right").remove();
     } else {
       slot(item, "right").remove();
       slot(item, "wrong").remove();
