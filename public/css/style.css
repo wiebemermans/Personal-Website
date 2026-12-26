@@ -82,6 +82,7 @@ a:hover {
    inline element makes it easier to hit without moving any text. */
 .site-name a,
 .site-header nav a,
+#projects > h2 a,
 .teaser h3 a,
 .more-link a,
 .link-list a,
@@ -402,12 +403,15 @@ main > section + section {
   margin: 0;
 }
 
-/* A project with its own page: the title and a button both lead there. */
-.project-row h2 a {
+/* A title that leads to a page: a project with its own page, and the Projects
+   title on the homepage. */
+.project-row h2 a,
+#projects > h2 a {
   color: inherit;
 }
 
-.project-row h2 a:hover {
+.project-row h2 a:hover,
+#projects > h2 a:hover {
   color: var(--accent);
 }
 
