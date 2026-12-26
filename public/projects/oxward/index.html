@@ -97,7 +97,7 @@
             </tbody>
           </table>
         </div>
-        <p class="live-meta">Release build on one test laptop with Windows 11. "Memory" is the Memory column in Task Manager (the private working set). The full working set, which also counts Windows files shared with other programs, was about 77 MB in the first three situations. The budget is under 40 MB while idle.</p>
+        <p class="live-meta">Release build on one test laptop with Windows 11 and 24 GB of DDR4 memory. "Memory" is the Memory column in Task Manager (the private working set). The full working set, which also counts Windows files shared with other programs, was about 77 MB in the first three situations. The budget is under 40 MB while idle.</p>
         <p>For comparison: on a test PC, Porofessor used about 1.1 GB with League not even open. Oxward's docs record no date or method for that measurement, so read it as an order of magnitude and not as an exact comparison.</p>
         <p>The choice of renderer mattered most. An idle window (17 December 2026, a laptop with Intel Iris Xe and RTX 2050 graphics) used 25.6 MB with OpenGL and 260 to 290 MB with wgpu, the other renderer of the same framework. By default, wgpu picked the RTX 2050; forced onto the Intel chip, it still used 105 MB.</p>
         <p><strong>Known limitation:</strong> dragging the edge of the window to resize it makes memory jump. In a single test on a screen at 200% scaling (18 December 2026), one drag of about 20 seconds peaked at about 400 MB of private memory. The graphics driver frees it about 20 seconds after you let go. Moving the window costs nothing.</p>
