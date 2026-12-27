@@ -318,7 +318,7 @@ main > section + section {
   font-size: 0.9375rem;
 }
 
-.entry .meta + p {
+.entry .meta ~ * {
   margin-top: 0.5rem;
 }
 
@@ -471,6 +471,7 @@ main > section + section {
   gap: 0.375rem;
   margin: 0;
   padding-left: 1.25rem;
+  list-style-type: disc; /* also inside another list, as in the education entry */
 }
 
 @media (min-width: 48rem), print {
