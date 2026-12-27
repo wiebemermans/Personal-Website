@@ -345,9 +345,9 @@ main > section + section {
   list-style: none;
 }
 
-@media (min-width: 30rem) {
+@media (min-width: 48rem) {
   .teaser-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
