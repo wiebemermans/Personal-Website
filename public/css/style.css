@@ -318,7 +318,7 @@ main > section + section {
   font-size: 0.9375rem;
 }
 
-.entry .meta + p {
+.entry .meta ~ * {
   margin-top: 0.5rem;
 }
 
@@ -345,9 +345,9 @@ main > section + section {
   list-style: none;
 }
 
-@media (min-width: 30rem) {
+@media (min-width: 48rem) {
   .teaser-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -471,6 +471,7 @@ main > section + section {
   gap: 0.375rem;
   margin: 0;
   padding-left: 1.25rem;
+  list-style-type: disc; /* also inside another list, as in the education entry */
 }
 
 @media (min-width: 48rem), print {
@@ -973,7 +974,8 @@ code {
   .more-link,
   .live-toggle,
   .back-link,
-  .button {
+  .button,
+  .site-footer {
     display: none;
   }
 
@@ -982,8 +984,7 @@ code {
   }
 
   .site-header,
-  main,
-  .site-footer {
+  main {
     width: auto;
   }
 
@@ -996,10 +997,6 @@ code {
   main > section,
   .project-row {
     padding-block: 1.25rem;
-  }
-
-  .site-footer {
-    padding-block: 1rem 0;
   }
 
   a {
@@ -1024,12 +1021,19 @@ code {
     break-after: avoid;
   }
 
+  /* These titles are next to their text, not above it. "avoid" would then count
+     for the whole section and leave most of the page before it empty. */
+  main > section:not(#about) > h2 {
+    break-after: auto;
+  }
+
   .entry,
   .teaser,
   .skill-group,
   .project-row,
   .race-list > li,
-  .timeline > li {
+  .timeline > li,
+  #status {
     break-inside: avoid;
   }
 }

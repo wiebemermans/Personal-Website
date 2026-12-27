@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Wiebe Mermans</title>
-  <meta name="description" content="Projects by Wiebe Mermans: F1-Predictor, WRC-Predictor and Oxward.">
+  <meta name="description" content="Projects by Wiebe Mermans: F1-Predictor, WRC-Predictor, Oxward and a homelab.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
@@ -12,12 +12,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wiebe Mermans">
   <meta property="og:title" content="Projects · Wiebe Mermans">
-  <meta property="og:description" content="Projects by Wiebe Mermans: F1-Predictor, WRC-Predictor and Oxward.">
+  <meta property="og:description" content="Projects by Wiebe Mermans: F1-Predictor, WRC-Predictor, Oxward and a homelab.">
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="nl_BE">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/style.css?v=6">
-  <script src="../js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="../css/style.css?v=7">
+  <script src="../js/main.js?v=7" defer></script>
 </head>
 <body>
   <!--
@@ -44,7 +44,7 @@
   <main id="main">
     <div class="page-intro">
       <h1>Projects</h1>
-      <p class="lead">Public repositories I work on. More on <a href="https://github.com/wiebemermans">GitHub</a>.</p>
+      <p class="lead">Projects I work on. The software is public on <a href="https://github.com/wiebemermans">GitHub</a>; the configuration of my homelab stays private.</p>
     </div>
 
     <article class="project-row" id="f1-predictor" aria-labelledby="f1-predictor-title">
@@ -122,6 +122,33 @@
         <p class="project-links">
           <a class="button" href="oxward/">What it does and how it is built <span aria-hidden="true">&rarr;</span></a>
           <a href="https://github.com/wiebemermans/Oxward">Oxward on GitHub</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="project-row" id="homelab" aria-labelledby="homelab-title">
+      <h2 id="homelab-title"><a href="homelab/">Homelab</a></h2>
+      <div class="project-meta">
+        <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#server"></use></svg>Self-hosting</p>
+        <p class="project-status">In progress</p>
+        <ul class="tag-list tag-list-compact" aria-label="Built with">
+          <li>Proxmox VE</li>
+          <li>Ubuntu Server</li>
+          <li>Docker</li>
+          <li>Caddy</li>
+          <li>Tailscale</li>
+        </ul>
+      </div>
+      <div class="project-body">
+        <p>A mini-PC at home that runs this website and serves the data of the F1 and WRC predictions. I set it up myself, from the hypervisor to the web server.</p>
+        <ul class="project-highlights">
+          <li>Proxmox VE runs a virtual machine with Ubuntu Server and Docker; Caddy is the web server.</li>
+          <li>Every 10 minutes, a systemd timer fetches the latest output of F1-Predictor and WRC-Predictor, which their pages read as JSON.</li>
+          <li>From outside, it can only be reached through Tailscale; no ports are open on the router.</li>
+        </ul>
+        <p class="project-result">Has served this website since 22 December 2026. Tested backups and a public version of the site are not there yet.</p>
+        <p class="project-links">
+          <a class="button" href="homelab/">Why I started and what I learned <span aria-hidden="true">&rarr;</span></a>
         </p>
       </div>
     </article>

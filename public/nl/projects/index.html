@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projecten · Wiebe Mermans</title>
-  <meta name="description" content="Projecten van Wiebe Mermans: F1-Predictor, WRC-Predictor en Oxward.">
+  <meta name="description" content="Projecten van Wiebe Mermans: F1-Predictor, WRC-Predictor, Oxward en een homelab.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
@@ -12,12 +12,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wiebe Mermans">
   <meta property="og:title" content="Projecten · Wiebe Mermans">
-  <meta property="og:description" content="Projecten van Wiebe Mermans: F1-Predictor, WRC-Predictor en Oxward.">
+  <meta property="og:description" content="Projecten van Wiebe Mermans: F1-Predictor, WRC-Predictor, Oxward en een homelab.">
   <meta property="og:locale" content="nl_BE">
   <meta property="og:locale:alternate" content="en_GB">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../css/style.css?v=6">
-  <script src="../../js/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <script src="../../js/main.js?v=7" defer></script>
 </head>
 <body>
   <!--
@@ -44,7 +44,7 @@
   <main id="main">
     <div class="page-intro">
       <h1>Projecten</h1>
-      <p class="lead">Publieke repositories waaraan ik werk. Meer op <a href="https://github.com/wiebemermans">GitHub</a>.</p>
+      <p class="lead">Projecten waaraan ik werk. De software staat publiek op <a href="https://github.com/wiebemermans">GitHub</a>; de configuratie van mijn homelab blijft privé.</p>
     </div>
 
     <article class="project-row" id="f1-predictor" aria-labelledby="f1-predictor-title">
@@ -122,6 +122,33 @@
         <p class="project-links">
           <a class="button" href="oxward/">Wat het doet en hoe het in elkaar zit <span aria-hidden="true">&rarr;</span></a>
           <a href="https://github.com/wiebemermans/Oxward">Oxward op GitHub</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="project-row" id="homelab" aria-labelledby="homelab-title">
+      <h2 id="homelab-title"><a href="homelab/">Homelab</a></h2>
+      <div class="project-meta">
+        <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#server"></use></svg>Self-hosting</p>
+        <p class="project-status">In ontwikkeling</p>
+        <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
+          <li>Proxmox VE</li>
+          <li>Ubuntu Server</li>
+          <li>Docker</li>
+          <li>Caddy</li>
+          <li>Tailscale</li>
+        </ul>
+      </div>
+      <div class="project-body">
+        <p>Een mini-pc thuis die deze website draait en de data van de F1- en WRC-voorspellingen serveert. Ik heb hem zelf opgezet, van de hypervisor tot de webserver.</p>
+        <ul class="project-highlights">
+          <li>Proxmox VE draait een virtuele machine met Ubuntu Server en Docker; Caddy is de webserver.</li>
+          <li>Een systemd-timer haalt elke 10 minuten de nieuwste uitvoer van F1-Predictor en WRC-Predictor op, die hun pagina's als JSON inlezen.</li>
+          <li>Van buitenaf is hij alleen bereikbaar via Tailscale; op de router staan geen poorten open.</li>
+        </ul>
+        <p class="project-result">Serveert deze website sinds 22 december 2026. Geteste back-ups en een publieke versie van de site zijn er nog niet.</p>
+        <p class="project-links">
+          <a class="button" href="homelab/">Waarom ik begon en wat ik leerde <span aria-hidden="true">&rarr;</span></a>
         </p>
       </div>
     </article>

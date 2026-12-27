@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homelab · Wiebe Mermans</title>
+  <meta name="description" content="The homelab of Wiebe Mermans: a mini-PC at home that runs this website and serves the data of the F1 and WRC predictions. How the live data gets here, what I learned and what is not there yet.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
+  <!-- Link preview. og:url and og:image need absolute URLs: add them once there is a domain. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wiebe Mermans">
+  <meta property="og:title" content="Homelab · Wiebe Mermans">
+  <meta property="og:description" content="A mini-PC at home that runs this website and serves the data of the F1 and WRC predictions. How the live data gets here, what I learned and what is not there yet.">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="nl_BE">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <script src="../../js/main.js?v=7" defer></script>
+</head>
+<body>
+  <!--
+    English homelab page. The Dutch version is ../../nl/projects/homelab/index.html:
+    keep both in step. The header and footer are copied on every page (there is no build step):
+    keep them the same. Files outside this folder are reached with ../ (relative URLs only).
+
+    This page may describe the setup in general terms only. Read the exception to rule 1 in
+    CLAUDE.md before adding anything. Update the status when the backups or the public version
+    of the site are there.
+  -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <p class="site-name"><a href="../../">Wiebe Mermans</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../" aria-current="true">Projects</a></li>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../#education">Education</a></li>
+        <li><a href="../../#experience">Experience</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+        <li><a href="../../nl/projects/homelab/" hreflang="nl" lang="nl">Nederlands</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <p class="back-link"><a href="../"><span aria-hidden="true">&larr;</span> All projects</a></p>
+      <h1>Homelab</h1>
+      <p class="lead">A small server at home that I set up and manage myself. It runs this website and serves the data of the F1 and WRC predictions. Its configuration is in a private repository, so there is no code to link to here.</p>
+      <div class="project-meta">
+        <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#server"></use></svg>Self-hosting</p>
+        <p class="project-status">In progress</p>
+        <ul class="tag-list tag-list-compact" aria-label="Built with">
+          <li>Proxmox VE</li>
+          <li>Ubuntu Server</li>
+          <li>Docker</li>
+          <li>Caddy</li>
+          <li>Tailscale</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="why" aria-labelledby="why-title">
+      <h2 id="why-title">Why I started</h2>
+      <div class="section-body stack">
+        <p>Out of curiosity, and because I enjoy working with hardware. I also wanted to learn by doing: to use what I had seen in courses such as Computer Architecture and Operating Systems on a machine of my own.</p>
+        <p>There was a practical side too. I wanted to host my own site on my own hardware, and to have one place for my projects: now the output of the two predictors, later more small projects.</p>
+      </div>
+    </section>
+
+    <section id="live-data" aria-labelledby="live-data-title">
+      <h2 id="live-data-title">Live data</h2>
+      <div class="section-body stack">
+        <p>The server doesn't make any predictions itself. It passes on what the two predictors have made:</p>
+        <ol class="steps">
+          <li><strong>Predict.</strong> F1-Predictor and WRC-Predictor run on GitHub Actions.</li>
+          <li><strong>Fetch.</strong> Every 10 minutes, a systemd timer on the server fetches their latest output.</li>
+          <li><strong>Serve.</strong> The web server, Caddy, serves that output as JSON files, from the same address as the site.</li>
+          <li><strong>Show.</strong> The pages of <a href="../f1-predictor/">F1-Predictor</a> and <a href="../wrc-predictor/">WRC-Predictor</a> read those files in the browser.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="access" aria-labelledby="access-title">
+      <h2 id="access-title">Access</h2>
+      <div class="section-body stack">
+        <p>From outside my home, the server can only be reached through Tailscale, a private network between my own devices. No ports are open on the router. So there is no public version of the site on this server yet.</p>
+      </div>
+    </section>
+
+    <section id="learned" aria-labelledby="learned-title">
+      <h2 id="learned-title">What I learned</h2>
+      <div class="section-body stack">
+        <ul class="project-highlights">
+          <li>Virtualisation: installing a hypervisor, setting up a virtual machine and taking a snapshot, so I can experiment and go back.</li>
+          <li>Managing a Linux server without a screen, over SSH, and running a recurring task with a systemd timer.</li>
+          <li>Describing a service in Docker Compose and setting up a web server myself.</li>
+          <li>Reaching a server from outside without opening ports on the router.</li>
+        </ul>
+        <h3>Harder than I expected</h3>
+        <ul class="project-highlights">
+          <li>The number of layers. Caddy runs in Docker, Docker in a virtual machine and the virtual machine on Proxmox. When something doesn't work, you first have to find out in which layer.</li>
+          <li>The network. I had to understand how my home network works before I could connect a server to it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="status" aria-labelledby="status-title">
+      <h2 id="status-title">Status</h2>
+      <div class="section-body stack">
+        <p>The website, the live data and the access through Tailscale work.</p>
+        <h3>Not built yet</h3>
+        <ul class="project-highlights">
+          <li>Backups that have been tested by restoring one.</li>
+          <li>A public version of this site, in a virtual machine of its own that is kept apart from the rest.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Wiebe Mermans</p>
+  </footer>
+</body>
+</html>

@@ -275,7 +275,8 @@ class CheckSiteTest(unittest.TestCase):
     self.assertEqual(self.check(), (0, []))
 
   def test_fails_without_git(self):
-    shutil.rmtree(self.root / ".git")
+    # Renamed, not deleted: Git's object files are read-only, which stops rmtree on Windows.
+    (self.root / ".git").rename(self.root / "no-git")
     self.assertError(".", 1, "cannot list tracked files with git")
 
 
