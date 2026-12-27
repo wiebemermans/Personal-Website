@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Homelab · Wiebe Mermans</title>
-  <meta name="description" content="The homelab of Wiebe Mermans: a mini-PC at home that runs this website and serves the data of the F1 and WRC predictions. What runs on it, what I learned and what is not there yet.">
+  <meta name="description" content="The homelab of Wiebe Mermans: a mini-PC at home that runs this website and serves the data of the F1 and WRC predictions. How the live data gets here, what I learned and what is not there yet.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wiebe Mermans">
   <meta property="og:title" content="Homelab · Wiebe Mermans">
-  <meta property="og:description" content="A mini-PC at home that runs this website and serves the data of the F1 and WRC predictions. What runs on it, what I learned and what is not there yet.">
+  <meta property="og:description" content="A mini-PC at home that runs this website and serves the data of the F1 and WRC predictions. How the live data gets here, what I learned and what is not there yet.">
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="nl_BE">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -71,19 +71,6 @@
       </div>
     </section>
 
-    <section id="what-runs" aria-labelledby="what-runs-title">
-      <h2 id="what-runs-title">What runs on it</h2>
-      <div class="section-body stack">
-        <p>From the hardware up to this page:</p>
-        <ol class="steps">
-          <li><strong>The mini-PC.</strong> An MSI Cubi NUC with an Intel Core 3 100U, 16&nbsp;GB of RAM and a 1&nbsp;TB SSD.</li>
-          <li><strong>Proxmox VE.</strong> The hypervisor: it runs directly on the mini-PC and manages virtual machines.</li>
-          <li><strong>A virtual machine.</strong> One for now, with Ubuntu Server and Docker.</li>
-          <li><strong>Caddy.</strong> The web server, which runs through Docker Compose. It has served this website since 22 December 2026.</li>
-        </ol>
-      </div>
-    </section>
-
     <section id="live-data" aria-labelledby="live-data-title">
       <h2 id="live-data-title">Live data</h2>
       <div class="section-body stack">
@@ -91,7 +78,7 @@
         <ol class="steps">
           <li><strong>Predict.</strong> F1-Predictor and WRC-Predictor run on GitHub Actions.</li>
           <li><strong>Fetch.</strong> Every 10 minutes, a systemd timer on the server fetches their latest output.</li>
-          <li><strong>Serve.</strong> Caddy serves that output as JSON files, from the same address as the site.</li>
+          <li><strong>Serve.</strong> The web server, Caddy, serves that output as JSON files, from the same address as the site.</li>
           <li><strong>Show.</strong> The pages of <a href="../f1-predictor/">F1-Predictor</a> and <a href="../wrc-predictor/">WRC-Predictor</a> read those files in the browser.</li>
         </ol>
       </div>

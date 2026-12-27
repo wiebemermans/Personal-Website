@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Homelab · Wiebe Mermans</title>
-  <meta name="description" content="De homelab van Wiebe Mermans: een mini-pc thuis die deze website draait en de data van de F1- en WRC-voorspellingen serveert. Wat erop draait, wat ik ervan leerde en wat er nog niet is.">
+  <meta name="description" content="De homelab van Wiebe Mermans: een mini-pc thuis die deze website draait en de data van de F1- en WRC-voorspellingen serveert. Hoe de live data op de site komt, wat ik ervan leerde en wat er nog niet is.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wiebe Mermans">
   <meta property="og:title" content="Homelab · Wiebe Mermans">
-  <meta property="og:description" content="Een mini-pc thuis die deze website draait en de data van de F1- en WRC-voorspellingen serveert. Wat erop draait, wat ik ervan leerde en wat er nog niet is.">
+  <meta property="og:description" content="Een mini-pc thuis die deze website draait en de data van de F1- en WRC-voorspellingen serveert. Hoe de live data op de site komt, wat ik ervan leerde en wat er nog niet is.">
   <meta property="og:locale" content="nl_BE">
   <meta property="og:locale:alternate" content="en_GB">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
@@ -71,19 +71,6 @@
       </div>
     </section>
 
-    <section id="what-runs" aria-labelledby="what-runs-title">
-      <h2 id="what-runs-title">Wat erop draait</h2>
-      <div class="section-body stack">
-        <p>Van de hardware tot aan deze pagina:</p>
-        <ol class="steps">
-          <li><strong>De mini-pc.</strong> Een MSI Cubi NUC met een Intel Core 3 100U, 16&nbsp;GB RAM en een SSD van 1&nbsp;TB.</li>
-          <li><strong>Proxmox VE.</strong> De hypervisor: die draait rechtstreeks op de mini-pc en beheert virtuele machines.</li>
-          <li><strong>Een virtuele machine.</strong> Voorlopig één, met Ubuntu Server en Docker.</li>
-          <li><strong>Caddy.</strong> De webserver, die via Docker Compose draait. Die serveert deze website sinds 22 december 2026.</li>
-        </ol>
-      </div>
-    </section>
-
     <section id="live-data" aria-labelledby="live-data-title">
       <h2 id="live-data-title">Live data</h2>
       <div class="section-body stack">
@@ -91,7 +78,7 @@
         <ol class="steps">
           <li><strong>Voorspellen.</strong> F1-Predictor en WRC-Predictor draaien op GitHub Actions.</li>
           <li><strong>Ophalen.</strong> Een systemd-timer op de server haalt elke 10 minuten hun nieuwste uitvoer op.</li>
-          <li><strong>Serveren.</strong> Caddy serveert die uitvoer als JSON-bestanden, vanaf hetzelfde adres als de site.</li>
+          <li><strong>Serveren.</strong> De webserver, Caddy, serveert die uitvoer als JSON-bestanden, vanaf hetzelfde adres als de site.</li>
           <li><strong>Tonen.</strong> De pagina's van <a href="../f1-predictor/">F1-Predictor</a> en <a href="../wrc-predictor/">WRC-Predictor</a> lezen die bestanden in de browser.</li>
         </ol>
       </div>
