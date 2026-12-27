@@ -974,7 +974,8 @@ code {
   .more-link,
   .live-toggle,
   .back-link,
-  .button {
+  .button,
+  .site-footer {
     display: none;
   }
 
@@ -983,8 +984,7 @@ code {
   }
 
   .site-header,
-  main,
-  .site-footer {
+  main {
     width: auto;
   }
 
@@ -997,10 +997,6 @@ code {
   main > section,
   .project-row {
     padding-block: 1.25rem;
-  }
-
-  .site-footer {
-    padding-block: 1rem 0;
   }
 
   a {
@@ -1025,12 +1021,19 @@ code {
     break-after: avoid;
   }
 
+  /* These titles are next to their text, not above it. "avoid" would then count
+     for the whole section and leave most of the page before it empty. */
+  main > section:not(#about) > h2 {
+    break-after: auto;
+  }
+
   .entry,
   .teaser,
   .skill-group,
   .project-row,
   .race-list > li,
-  .timeline > li {
+  .timeline > li,
+  #status {
     break-inside: avoid;
   }
 }
