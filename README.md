@@ -43,7 +43,7 @@ The site is fully static, so any static host can serve it: point the web root at
 ## Conventions
 
 - Plain HTML, CSS and JavaScript; ask before adding any dependency.
-- Relative URLs for the site's own files, so the site also works under a sub-path.
+- Relative URLs for the site's own files, so the site also works under a sub-path. Only the URLs for search engines and link previews are absolute.
 - Code, comments, commit messages and docs are in English.
 - The repository is public: never commit secrets or private details. See `CLAUDE.md` for the full rules.
 
