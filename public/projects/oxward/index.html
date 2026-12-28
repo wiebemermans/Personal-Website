@@ -75,10 +75,11 @@
           <li>It finds the client and reconnects when the client restarts.</li>
           <li>It shows the game phase: lobby, queue, champ select or in game.</li>
           <li>It shows champ select live: positions, picks, hovers and bans, with champion icons.</li>
-          <li>For every teammate the game shows by name, it adds rank, mastery on the picked champion, wins and losses in recent games, and kills, deaths and assists on that champion.</li>
+          <li>For every teammate the game shows by name, it adds rank, mastery on the picked champion, wins and losses in recent games, and the win rate and kills, deaths and assists on that champion over their last 15 games.</li>
+          <li>During the game, a live panel, meant for a second screen, shows both teams: level, kills, deaths and assists, CS, items and what those cost in the shop. It also shows the rank and mastery of everyone the game shows by name.</li>
           <li>It waits in the system tray and pops up when champ select starts, without taking focus.</li>
         </ul>
-        <p>The lines about teammates need your own Riot API key. There is no download or installer yet: you build it from the source code.</p>
+        <p>Rank, mastery and recent games need your own Riot API key. There is no download or installer yet: you build it from the source code.</p>
       </div>
     </section>
 
@@ -90,23 +91,24 @@
           <table class="live-table">
             <thead>
               <tr>
-                <th scope="col">Situation, 17 December 2026</th>
+                <th scope="col">Situation</th>
+                <th scope="col">Tested in 2026</th>
                 <th scope="col" class="num">Memory</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Waiting for the client</td><td class="num">24.6 MB</td></tr>
-              <tr><td>Hidden in the tray</td><td class="num">24.7 MB</td></tr>
-              <tr><td>Demo champ select</td><td class="num">28.5 MB</td></tr>
-              <tr><td>Demo with 5 champion icons</td><td class="num">30.8 MB</td></tr>
-              <tr><td>During two real games</td><td class="num">~36 MB</td></tr>
+              <tr><td>Waiting for the client</td><td>23 December</td><td class="num">22.8 MB</td></tr>
+              <tr><td>Demo champ select with champion icons</td><td>26 December</td><td class="num">29.4 MB</td></tr>
+              <tr><td>Recorded game with the live panel</td><td>26 December</td><td class="num">41 MB (peak 42.2 MB)</td></tr>
+              <tr><td>Real ranked game of 26 minutes</td><td>26 December</td><td class="num">37.6 MB (peak 39.9 MB)</td></tr>
+              <tr><td>Real ranked game of 28 minutes</td><td>27 December</td><td class="num">36.2 MB (peak 39.0 MB)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="live-meta">Release build on one test laptop with Windows 11 and 24 GB of DDR4 memory. "Memory" is the Memory column in Task Manager (the private working set). The full working set, which also counts Windows files shared with other programs, was about 77 MB in the first three situations. The budget is under 40 MB while idle.</p>
+        <p class="live-meta">Release build on one test laptop with Windows 11 and 24 GB of DDR4 memory. "Memory" is the Memory column in Task Manager (the private working set). For the real games it is the average during the game. The full working set, which also counts Windows files shared with other programs, was 87 to 114 MB in the first four rows. The aim is about 40 MB; most of that belongs to the graphics driver.</p>
         <p>For comparison: on a test PC, Porofessor used about 1.1 GB with League not even open. Oxward's docs record no date or method for that measurement, so read it as an order of magnitude and not as an exact comparison.</p>
         <p>The choice of renderer mattered most. An idle window (17 December 2026, a laptop with Intel Iris Xe and RTX 2050 graphics) used 25.6 MB with OpenGL and 260 to 290 MB with wgpu, the other renderer of the same framework. By default, wgpu picked the RTX 2050; forced onto the Intel chip, it still used 105 MB.</p>
-        <p><strong>Known limitation:</strong> dragging the edge of the window to resize it makes memory jump. In a single test on a screen at 200% scaling (18 December 2026), one drag of about 20 seconds peaked at about 400 MB of private memory. The graphics driver frees it about 20 seconds after you let go. Moving the window costs nothing.</p>
+        <p><strong>Known limitation:</strong> dragging the edge of the window to resize it makes memory jump. In a single test on a screen at 200% scaling (18 December 2026), one drag of about 20 seconds peaked at about 400 MB of private memory. The graphics driver frees it about 20 seconds after you let go. In two real games (26 and 27 December 2026), dragging the edge peaked at 99 MB. Moving the window costs nothing.</p>
       </div>
     </section>
 
@@ -148,17 +150,9 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Status</h2>
       <div class="section-body stack">
-        <p>Early prototype. The window and champ select described above work, except that the bans of a draft don't show yet. A full day of normal play without a crash or a stale view still has to be confirmed.</p>
-        <h3>On a development branch</h3>
-        <p>Not merged into the main version yet:</p>
-        <ul class="project-highlights">
-          <li>Reading the player list of a running game. It only shows in a text view for development; the window has no panel for it.</li>
-          <li>A win rate per teammate on the picked champion.</li>
-          <li>A fix for bans that didn't show in a draft.</li>
-        </ul>
+        <p>Early prototype. The window, champ select and the live panel described above work. A full day of normal play without a crash or a stale view still has to be confirmed.</p>
         <h3>Not built yet</h3>
         <ul class="project-highlights">
-          <li>The live panel during a game.</li>
           <li>Builds: importing runes and item sets, and build statistics.</li>
           <li>An overlay (optional, as a separate window).</li>
           <li>A public release, which needs a production key from Riot and a small server that holds it.</li>
