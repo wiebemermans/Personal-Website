@@ -4,7 +4,7 @@ My personal website and CV, built with plain HTML, CSS and JavaScript: no framew
 
 The site is bilingual: English at the root and Dutch under `nl/`.
 
-**Status:** work in progress. Some sections still have placeholder content (marked `TODO`).
+**Status:** live at <https://wiebemermans.be> since 28 December 2026.
 
 ## Preview locally
 
