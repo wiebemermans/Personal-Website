@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  Source of public/assets/share.png, the link preview image of every page (1200 x 630).
+  This file is not served. After a change, make the PNG again from the repository root:
+
+    uv run --no-project --with playwright==1.66.1 playwright install chromium  # first time only
+    uv run --no-project --with playwright==1.66.1 playwright screenshot -b chromium \
+      --viewport-size=1200,630 "file://$PWD/scripts/share-image.html" public/assets/share.png
+
+  The first installed font of the list is used, so the letters can differ per computer.
+  The colours are those of public/css/style.css.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Share image</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      width: 1200px;
+      height: 630px;
+      padding: 0 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #f5efe3;
+      color: #2b2620;
+      font-family: "P052", "TeX Gyre Pagella", "Liberation Serif", serif;
+    }
+    h1 { font-size: 140px; font-weight: 700; line-height: 1; letter-spacing: -2px; }
+    .address { margin-top: 34px; color: #a3431f; font-size: 76px; line-height: 1.1; }
+    .projects { margin-top: 56px; color: #6b6156; font-size: 40px; line-height: 1.2; }
+  </style>
+</head>
+<body>
+  <h1>Wiebe Mermans</h1>
+  <p class="address">wiebemermans.be</p>
+  <p class="projects">F1-Predictor · WRC-Predictor · Oxward · Homelab</p>
+</body>
+</html>
