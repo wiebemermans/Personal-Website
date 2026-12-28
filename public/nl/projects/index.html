@@ -143,6 +143,7 @@
           <li>Docker</li>
           <li>Caddy</li>
           <li>Tailscale</li>
+          <li>Cloudflare Tunnel</li>
         </ul>
       </div>
       <div class="project-body">
@@ -150,9 +151,10 @@
         <ul class="project-highlights">
           <li>Proxmox VE draait een virtuele machine met Ubuntu Server en Docker; Caddy is de webserver.</li>
           <li>Een systemd-timer haalt elke 10 minuten de nieuwste uitvoer van F1-Predictor en WRC-Predictor op, die hun pagina's als JSON inlezen.</li>
-          <li>Van buitenaf is hij alleen bereikbaar via Tailscale; op de router staan geen poorten open.</li>
+          <li>De site is publiek via een Cloudflare Tunnel, vanuit een eigen virtuele machine die van de rest is afgescheiden; op de router staan geen poorten open.</li>
+          <li>De server beheer ik via Tailscale of vanaf mijn thuisnetwerk.</li>
         </ul>
-        <p class="project-result">Serveert deze website sinds 22 december 2026. Geteste back-ups en een publieke versie van de site zijn er nog niet.</p>
+        <p class="project-result">Serveert deze website sinds 22 december 2026, publiek sinds 28 december 2026. Geteste back-ups zijn er nog niet.</p>
         <p class="project-links">
           <a class="button" href="homelab/">Waarom ik begon en wat ik leerde <span aria-hidden="true">&rarr;</span></a>
         </p>

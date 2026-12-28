@@ -32,8 +32,7 @@
     keep them the same. Files outside this folder are reached with ../ (relative URLs only).
 
     This page may describe the setup in general terms only. Read the exception to rule 1 in
-    CLAUDE.md before adding anything. Update the status when the backups or the public version
-    of the site are there.
+    CLAUDE.md before adding anything. Update the status when there are tested backups.
   -->
   <a class="skip-link" href="#main">Naar de inhoud</a>
 
@@ -65,6 +64,7 @@
           <li>Docker</li>
           <li>Caddy</li>
           <li>Tailscale</li>
+          <li>Cloudflare Tunnel</li>
         </ul>
       </div>
     </div>
@@ -93,7 +93,8 @@
     <section id="access" aria-labelledby="access-title">
       <h2 id="access-title">Toegang</h2>
       <div class="section-body stack">
-        <p>Van buitenaf is de server alleen bereikbaar via Tailscale, een privénetwerk tussen mijn eigen toestellen. Op de router staan geen poorten open. Er staat op deze server dus nog geen publieke versie van de site.</p>
+        <p>Deze website is publiek via een Cloudflare Tunnel: de server legt zelf een uitgaande verbinding met Cloudflare, en bezoekers komen daarlangs binnen. Op de router staan dus geen poorten open. De publieke site draait in een eigen virtuele machine, die van de rest is afgescheiden.</p>
+        <p>Het beheer van de server is niet publiek. Dat doe ik via Tailscale, een privénetwerk tussen mijn eigen toestellen, of vanaf mijn thuisnetwerk.</p>
       </div>
     </section>
 
@@ -117,11 +118,10 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Stand van zaken</h2>
       <div class="section-body stack">
-        <p>De website, de live data en de toegang via Tailscale werken.</p>
+        <p>De website is publiek sinds 28 december 2026. Ook de live data en de toegang via Tailscale werken.</p>
         <h3>Nog niet gebouwd</h3>
         <ul class="project-highlights">
           <li>Back-ups die getest zijn door er één terug te zetten.</li>
-          <li>Een publieke versie van deze site, in een eigen virtuele machine die van de rest is afgescheiden.</li>
         </ul>
       </div>
     </section>

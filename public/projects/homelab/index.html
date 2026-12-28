@@ -32,8 +32,7 @@
     keep them the same. Files outside this folder are reached with ../ (relative URLs only).
 
     This page may describe the setup in general terms only. Read the exception to rule 1 in
-    CLAUDE.md before adding anything. Update the status when the backups or the public version
-    of the site are there.
+    CLAUDE.md before adding anything. Update the status when there are tested backups.
   -->
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -65,6 +64,7 @@
           <li>Docker</li>
           <li>Caddy</li>
           <li>Tailscale</li>
+          <li>Cloudflare Tunnel</li>
         </ul>
       </div>
     </div>
@@ -93,7 +93,8 @@
     <section id="access" aria-labelledby="access-title">
       <h2 id="access-title">Access</h2>
       <div class="section-body stack">
-        <p>From outside my home, the server can only be reached through Tailscale, a private network between my own devices. No ports are open on the router. So there is no public version of the site on this server yet.</p>
+        <p>This website is public through a Cloudflare Tunnel: the server makes an outgoing connection to Cloudflare, and visitors come in through that. So no ports are open on the router. The public site runs in a virtual machine of its own, which is kept apart from the rest.</p>
+        <p>Managing the server is not public. I do that through Tailscale, a private network between my own devices, or from my home network.</p>
       </div>
     </section>
 
@@ -117,11 +118,10 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Status</h2>
       <div class="section-body stack">
-        <p>The website, the live data and the access through Tailscale work.</p>
+        <p>The website has been public since 28 December 2026. The live data and the access through Tailscale work too.</p>
         <h3>Not built yet</h3>
         <ul class="project-highlights">
           <li>Backups that have been tested by restoring one.</li>
-          <li>A public version of this site, in a virtual machine of its own that is kept apart from the rest.</li>
         </ul>
       </div>
     </section>
