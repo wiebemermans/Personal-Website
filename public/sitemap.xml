@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- All pages, in both languages. Add a new page here too. The 404 page is left out on purpose. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://wiebemermans.be/</loc></url>
+  <url><loc>https://wiebemermans.be/projects/</loc></url>
+  <url><loc>https://wiebemermans.be/projects/f1-predictor/</loc></url>
+  <url><loc>https://wiebemermans.be/projects/wrc-predictor/</loc></url>
+  <url><loc>https://wiebemermans.be/projects/oxward/</loc></url>
+  <url><loc>https://wiebemermans.be/projects/homelab/</loc></url>
+  <url><loc>https://wiebemermans.be/nl/</loc></url>
+  <url><loc>https://wiebemermans.be/nl/projects/</loc></url>
+  <url><loc>https://wiebemermans.be/nl/projects/f1-predictor/</loc></url>
+  <url><loc>https://wiebemermans.be/nl/projects/wrc-predictor/</loc></url>
+  <url><loc>https://wiebemermans.be/nl/projects/oxward/</loc></url>
+  <url><loc>https://wiebemermans.be/nl/projects/homelab/</loc></url>
+</urlset>

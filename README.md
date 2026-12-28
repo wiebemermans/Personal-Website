@@ -4,7 +4,7 @@ My personal website and CV, built with plain HTML, CSS and JavaScript: no framew
 
 The site is bilingual: English at the root and Dutch under `nl/`.
 
-**Status:** work in progress. Some sections still have placeholder content (marked `TODO`).
+**Status:** live at <https://wiebemermans.be> since 28 December 2026.
 
 ## Preview locally
 
@@ -43,7 +43,7 @@ The site is fully static, so any static host can serve it: point the web root at
 ## Conventions
 
 - Plain HTML, CSS and JavaScript; ask before adding any dependency.
-- Relative URLs for the site's own files, so the site also works under a sub-path.
+- Relative URLs for the site's own files, so the site also works under a sub-path. Only the URLs for search engines and link previews are absolute.
 - Code, comments, commit messages and docs are in English.
 - The repository is public: never commit secrets or private details. See `CLAUDE.md` for the full rules.
 

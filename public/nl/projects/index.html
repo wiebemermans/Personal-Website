@@ -5,14 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projecten · Wiebe Mermans</title>
   <meta name="description" content="Projecten van Wiebe Mermans: F1-Predictor, WRC-Predictor, Oxward en een homelab.">
+  <!-- For search engines, which need absolute URLs. x-default is the English page. -->
+  <link rel="canonical" href="https://wiebemermans.be/nl/projects/">
+  <link rel="alternate" hreflang="en" href="https://wiebemermans.be/projects/">
+  <link rel="alternate" hreflang="nl" href="https://wiebemermans.be/nl/projects/">
+  <link rel="alternate" hreflang="x-default" href="https://wiebemermans.be/projects/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
-  <!-- Link preview. og:url and og:image need absolute URLs: add them once there is a domain. -->
+  <!-- Link preview. og:image needs an absolute URL: add it once there is an image. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wiebe Mermans">
   <meta property="og:title" content="Projecten · Wiebe Mermans">
   <meta property="og:description" content="Projecten van Wiebe Mermans: F1-Predictor, WRC-Predictor, Oxward en een homelab.">
+  <meta property="og:url" content="https://wiebemermans.be/nl/projects/">
   <meta property="og:locale" content="nl_BE">
   <meta property="og:locale:alternate" content="en_GB">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -137,6 +143,7 @@
           <li>Docker</li>
           <li>Caddy</li>
           <li>Tailscale</li>
+          <li>Cloudflare Tunnel</li>
         </ul>
       </div>
       <div class="project-body">
@@ -144,9 +151,10 @@
         <ul class="project-highlights">
           <li>Proxmox VE draait een virtuele machine met Ubuntu Server en Docker; Caddy is de webserver.</li>
           <li>Een systemd-timer haalt elke 10 minuten de nieuwste uitvoer van F1-Predictor en WRC-Predictor op, die hun pagina's als JSON inlezen.</li>
-          <li>Van buitenaf is hij alleen bereikbaar via Tailscale; op de router staan geen poorten open.</li>
+          <li>De site is publiek via een Cloudflare Tunnel, vanuit een eigen virtuele machine die van de rest is afgescheiden; op de router staan geen poorten open.</li>
+          <li>De server beheer ik via Tailscale of vanaf mijn thuisnetwerk.</li>
         </ul>
-        <p class="project-result">Serveert deze website sinds 22 december 2026. Geteste back-ups en een publieke versie van de site zijn er nog niet.</p>
+        <p class="project-result">Serveert deze website sinds 22 december 2026, publiek sinds 28 december 2026. Geteste back-ups zijn er nog niet.</p>
         <p class="project-links">
           <a class="button" href="homelab/">Waarom ik begon en wat ik leerde <span aria-hidden="true">&rarr;</span></a>
         </p>
