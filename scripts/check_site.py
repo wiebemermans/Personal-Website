@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Check the site, which has no build step: links, both languages, copied blocks, HTML and Git.
+"""Check the site, which has no build step.
+
+It checks links, absolute addresses, both languages, copied blocks, HTML and Git.
 
 Usage: check_site.py [repository root]. Prints one line per error, exit code 1 if there are any.
 """
@@ -18,6 +20,9 @@ from xml.etree import ElementTree
 # The server shows 404.html at any path, in both languages: it has no counterpart, no shared
 # header and footer and no versioned files (see CLAUDE.md, "URLs").
 SPECIAL = "404.html"
+BASE_URL = "https://wiebemermans.be/"  # for the URLs that must be absolute
+SHARE_IMAGE = f"{BASE_URL}assets/share.png"  # og:image, the same one on every page
+SITEMAP = "sitemap.xml"
 LIVE_DATA = "/data/"  # served by the server, absent from the repository
 VERSIONED = ("css/style.css", "js/main.js")
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
@@ -40,6 +45,11 @@ SVG_PATH_DATA = re.compile(r'\sd="[^"]*"')  # compact path numbers can look like
 def primary(language):
   """'en' for 'en-GB'."""
   return language.split("-")[0].lower()
+
+
+def address(name):
+  """The public URL of a page, without index.html."""
+  return BASE_URL + re.sub(r"(^|/)index\.html$", r"\1", name)
 
 
 class Page(HTMLParser):
@@ -234,6 +244,55 @@ class Site:
       self.error(page.name, line, f"id '{missing}' is missing in {other}")
     self.check_data_names(page, self.pages[other])
 
+  def check_addresses(self, page):
+    """The absolute URLs in the <head>, for search engines and link previews."""
+    english = page.name[3:] if page.lang == "nl" else page.name
+    for tag, attrs, value, url in (
+      ("link", {"rel": "canonical"}, "href", address(page.name)),
+      ("meta", {"property": "og:url"}, "content", address(page.name)),
+      ("link", {"rel": "alternate", "hreflang": "en"}, "href", address(english)),
+      ("link", {"rel": "alternate", "hreflang": "nl"}, "href", address(f"nl/{english}")),
+      ("link", {"rel": "alternate", "hreflang": "x-default"}, "href", address(english)),
+      ("meta", {"property": "og:image"}, "content", SHARE_IMAGE),
+    ):
+      label = f"<{tag} {' '.join(f'{key}={text!r}' for key, text in attrs.items())}>"
+      found = [e for e in page.elements if e["tag"] == tag and attrs.items() <= e["attrs"].items()]
+      if len(found) != 1:
+        line = found[1]["line"] if found else 1
+        self.error(page.name, line, f"{len(found)} times {label}, expected once")
+        continue
+      line, actual = found[0]["line"], found[0]["attrs"].get(value, "")
+      if actual != url:
+        self.error(page.name, line, f"{label} has '{actual}', expected '{url}'")
+      elif url == SHARE_IMAGE and not (self.public / url.removeprefix(BASE_URL)).is_file():
+        self.error(page.name, line, f"{label} has '{actual}', which does not exist")
+
+  def check_sitemap(self):
+    """The sitemap lists every page exactly once, and nothing else."""
+    if not (self.public / SITEMAP).is_file():
+      self.error(SITEMAP, 1, "does not exist")
+      return
+    text = self.read(SITEMAP)
+    try:
+      ElementTree.fromstring(text)
+    except ElementTree.ParseError as problem:
+      self.error(SITEMAP, problem.position[0], f"not well-formed XML: {problem}")
+      return
+    # ElementTree has no line numbers, so find the entries in the text, without the comments.
+    text = re.sub(r"<!--.*?-->", lambda match: "\n" * match[0].count("\n"), text, flags=re.DOTALL)
+    missing = {address(name) for name in self.pages if name != SPECIAL}
+    seen = set()
+    for match in re.finditer(r"<loc>\s*(.*?)\s*</loc>", text, re.DOTALL):
+      line, url = text.count("\n", 0, match.start()) + 1, match[1]
+      if url in seen:
+        self.error(SITEMAP, line, f"'{url}' is listed twice")
+      elif url not in missing:
+        self.error(SITEMAP, line, f"'{url}' is not the address of a page")
+      seen.add(url)
+      missing.discard(url)
+    for url in missing:
+      self.error(SITEMAP, 1, f"no entry for '{url}'")
+
   def check_data_names(self, page, other):
     """Both languages use the same data-* attributes, equally often."""
     mine, theirs = (
@@ -375,6 +434,8 @@ class Site:
       self.check_links(page)
       if page.name != SPECIAL:
         self.check_counterpart(page)
+        self.check_addresses(page)
+    self.check_sitemap()
     self.check_versions()
     self.check_blocks()
     self.check_git()

@@ -18,6 +18,7 @@ HOME_NL = "public/nl/index.html"
 PROJECTS = "public/projects/index.html"
 WRC = "public/projects/wrc-predictor/index.html"
 NOT_FOUND = "public/404.html"
+SITEMAP = "public/sitemap.xml"
 
 
 class CheckSiteTest(unittest.TestCase):
@@ -49,6 +50,10 @@ class CheckSiteTest(unittest.TestCase):
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(text, encoding="utf-8")
     self.git("add", path)
+
+  def list_in_sitemap(self, *addresses):
+    entries = "".join(f"  <url><loc>{address}</loc></url>\n" for address in addresses)
+    self.edit(SITEMAP, "</urlset>", f"{entries}</urlset>")
 
   def check(self):
     result = subprocess.run(
@@ -118,7 +123,9 @@ class CheckSiteTest(unittest.TestCase):
 
   def test_missing_counterpart(self):
     page = "public/projects/extra.html"
-    self.write(page, (self.root / PROJECTS).read_text(encoding="utf-8"))
+    text = (self.root / PROJECTS).read_text(encoding="utf-8")
+    self.write(page, text.replace('projects/">\n', 'projects/extra.html">\n'))
+    self.list_in_sitemap("https://wiebemermans.be/projects/extra.html")
     self.assertError(page, 1, "no counterpart public/nl/projects/extra.html")
 
   def test_wrong_language_link(self):
@@ -193,7 +200,10 @@ class CheckSiteTest(unittest.TestCase):
     for folder, link, new_link in (("public", "nl/", "nl/about.html"), ("public/nl", "../", "../about.html")):
       home = (self.root / folder / "index.html").read_text(encoding="utf-8")
       page = home.replace('href="#', 'href="./#').replace(f'href="{link}" hreflang', f'href="{new_link}" hreflang')
+      for address in ("https://wiebemermans.be/nl/", "https://wiebemermans.be/"):
+        page = page.replace(f'"{address}"', f'"{address}about.html"')
       self.write(f"{folder}/about.html", page)
+    self.list_in_sitemap("https://wiebemermans.be/about.html", "https://wiebemermans.be/nl/about.html")
     self.assertEqual(self.check(), (0, []))
     line = self.edit("public/about.html", ">Skills</a>", ">Skill</a>")
     self.assertError("public/about.html", line, "header differs from index.html")
@@ -203,6 +213,85 @@ class CheckSiteTest(unittest.TestCase):
     code, errors = self.check()
     self.assertEqual(code, 1)
     self.assertTrue(any(e.startswith(f"{HOME}:1: home page is missing") for e in errors), errors)
+
+  def test_wrong_absolute_address(self):
+    for path, start, url, wrong in (
+      (PROJECTS, '<link rel="canonical" href="', "projects/", ""),
+      (PROJECTS, '<meta property="og:url" content="', "projects/", "projects/index.html"),
+      (PROJECTS, '<link rel="alternate" hreflang="en" href="', "projects/", "nl/projects/"),
+      (PROJECTS, '<link rel="alternate" hreflang="nl" href="', "nl/projects/", "projects/"),
+      (PROJECTS, '<link rel="alternate" hreflang="x-default" href="', "projects/", "nl/projects/"),
+      (HOME_NL, '<link rel="canonical" href="', "nl/", ""),
+      (HOME_NL, '<link rel="alternate" hreflang="x-default" href="', "", "nl/"),
+    ):
+      with self.subTest(path=path, start=start):
+        right, fault = (f'{start}https://wiebemermans.be/{end}"' for end in (url, wrong))
+        line = self.edit(path, right, fault)
+        self.assertError(path, line, f"expected 'https://wiebemermans.be/{url}'")
+        self.edit(path, fault, right)
+
+  def test_missing_or_repeated_absolute_address(self):
+    lines = (self.root / PROJECTS).read_text(encoding="utf-8").splitlines(keepends=True)
+    for fragment in (
+      'rel="canonical"', 'property="og:url"', 'property="og:image"',
+      'rel="alternate" hreflang="en"', 'rel="alternate" hreflang="nl"', 'hreflang="x-default"',
+    ):
+      with self.subTest(fragment):
+        line = self.line(PROJECTS, fragment)
+        element = lines[line - 1]
+        self.edit(PROJECTS, element, "")
+        self.assertError(PROJECTS, 1, "0 times <")
+        self.edit(PROJECTS, "".join(lines[:line - 1]), "".join(lines[:line - 1]) + element * 2)
+        self.assertError(PROJECTS, line + 1, "2 times <")
+        self.edit(PROJECTS, element * 2, element)
+
+  def test_share_image(self):
+    right = 'property="og:image" content="https://wiebemermans.be/assets/share.png"'
+    for url in ("../assets/share.png", "https://wiebemermans.be/css/style.css"):
+      with self.subTest(url):
+        fault = f'property="og:image" content="{url}"'
+        line = self.edit(PROJECTS, right, fault)
+        self.assertError(PROJECTS, line, f"has '{url}', expected 'https://wiebemermans.be/assets/share.png'")
+        self.edit(PROJECTS, fault, right)
+
+  def test_missing_share_image(self):
+    (self.root / "public/assets/share.png").unlink()
+    code, errors = self.check()
+    self.assertEqual(code, 1)
+    self.assertEqual(len(errors), 12, errors)  # one on every page except 404.html
+    for error in errors:
+      self.assertIn("share.png', which does not exist", error)
+
+  def test_page_missing_from_the_sitemap(self):
+    self.edit(SITEMAP, "  <url><loc>https://wiebemermans.be/nl/projects/</loc></url>\n", "")
+    self.assertError(SITEMAP, 1, "no entry for 'https://wiebemermans.be/nl/projects/'")
+
+  def test_page_only_in_a_sitemap_comment(self):
+    entry = "<url><loc>https://wiebemermans.be/nl/projects/</loc></url>"
+    self.edit(SITEMAP, entry, f"<!-- {entry} -->")
+    self.assertError(SITEMAP, 1, "no entry for 'https://wiebemermans.be/nl/projects/'")
+
+  def test_unknown_page_in_the_sitemap(self):
+    for name in ("about/", "404.html", "projects/index.html"):
+      with self.subTest(name):
+        url = f"https://wiebemermans.be/{name}"
+        line = self.line(SITEMAP, "</urlset>")
+        self.list_in_sitemap(url)
+        self.assertError(SITEMAP, line, f"'{url}' is not the address of a page")
+        self.edit(SITEMAP, f"  <url><loc>{url}</loc></url>\n", "")
+
+  def test_page_twice_in_the_sitemap(self):
+    line = self.line(SITEMAP, "</urlset>")
+    self.list_in_sitemap("https://wiebemermans.be/projects/")
+    self.assertError(SITEMAP, line, "'https://wiebemermans.be/projects/' is listed twice")
+
+  def test_broken_sitemap(self):
+    line = self.edit(SITEMAP, "</loc></url>", "</url>")
+    self.assertError(SITEMAP, line, "not well-formed XML")
+
+  def test_missing_sitemap(self):
+    (self.root / SITEMAP).unlink()
+    self.assertError(SITEMAP, 1, "does not exist")
 
   def test_no_h1(self):
     self.edit(NOT_FOUND, "<h1>Page not found</h1>", "<p>Page not found</p>")
