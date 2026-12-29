@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oxward: privacy and terms · Wiebe Mermans</title>
+  <meta name="description" content="Privacy policy and terms of Oxward, a companion app for League of Legends: which data it uses, where that stays, what goes to Riot and how to erase it.">
+  <!-- For search engines, which need absolute URLs. x-default is the English page. -->
+  <link rel="canonical" href="https://wiebemermans.be/projects/oxward/legal/">
+  <link rel="alternate" hreflang="en" href="https://wiebemermans.be/projects/oxward/legal/">
+  <link rel="alternate" hreflang="nl" href="https://wiebemermans.be/nl/projects/oxward/legal/">
+  <link rel="alternate" hreflang="x-default" href="https://wiebemermans.be/projects/oxward/legal/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
+  <!-- Link preview. og:image needs an absolute URL. Its source is scripts/share-image.html. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wiebe Mermans">
+  <meta property="og:title" content="Oxward: privacy and terms · Wiebe Mermans">
+  <meta property="og:description" content="Privacy policy and terms of Oxward, a companion app for League of Legends: which data it uses, where that stays, what goes to Riot and how to erase it.">
+  <meta property="og:url" content="https://wiebemermans.be/projects/oxward/legal/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="nl_BE">
+  <meta property="og:image" content="https://wiebemermans.be/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wiebe Mermans, wiebemermans.be: F1-Predictor, WRC-Predictor, Oxward and Homelab">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../css/style.css?v=7">
+  <script src="../../../js/main.js?v=7" defer></script>
+</head>
+<body>
+  <!--
+    English privacy policy and terms of Oxward. The Dutch version is
+    ../../../nl/projects/oxward/legal/index.html: keep both in step. The header and footer are copied
+    on every page (there is no build step): keep them the same. Files outside this folder are reached
+    with ../ (relative URLs only).
+
+    Every statement about data is taken from Oxward's code. Update the text and the date at the top
+    (in both languages) when Oxward stores, sends or logs something new, or gets a server.
+  -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <p class="site-name"><a href="../../../">Wiebe Mermans</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../../" aria-current="true">Projects</a></li>
+        <li><a href="../../../#skills">Skills</a></li>
+        <li><a href="../../../#education">Education</a></li>
+        <li><a href="../../../#experience">Experience</a></li>
+        <li><a href="../../../#contact">Contact</a></li>
+        <li><a href="../../../nl/projects/oxward/legal/" hreflang="nl" lang="nl">Nederlands</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-intro">
+      <p class="back-link"><a href="../"><span aria-hidden="true">&larr;</span> Oxward</a></p>
+      <h1>Oxward: privacy and terms</h1>
+      <p class="lead">What Oxward does with data, and what you can expect from it. Oxward is an early prototype: there is no download yet.</p>
+      <p class="live-meta">Last updated: <time datetime="2026-12-29">29 December 2026</time></p>
+    </div>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy</h2>
+      <div class="section-body stack">
+        <p>Oxward runs on your own computer. It has no account, no ads, no tracking and no server of its own. It sends nothing to me.</p>
+
+        <h3>Who is responsible</h3>
+        <p>Wiebe Mermans, who makes Oxward. Questions: <a href="mailto:contact@wiebemermans.be">contact@wiebemermans.be</a>. This text is about the app, not about this website.</p>
+
+        <h3>Which data, and why</h3>
+        <p>Oxward shows who you are playing with. For that it uses:</p>
+        <ul class="project-highlights">
+          <li>your own Riot ID and those of the players whose name the game shows;</li>
+          <li>their champion, score and items, as the game shows them;</li>
+          <li>their rank and champion mastery;</li>
+          <li>in champion select, also the recent matches of your team. The data of a match has the account codes of everyone who played in it.</li>
+        </ul>
+        <p>For players who hide their name, the game can still pass that name to Oxward. Oxward doesn't show it and doesn't look it up.</p>
+
+        <h3>Where it comes from, and what goes to Riot</h3>
+        <p>Part of it comes from the League client and the game on your computer. To connect to the client, Oxward reads the temporary password that the client puts in a file for this. It only uses that password on your computer and doesn't store it.</p>
+        <p>The rest comes from Riot Games' servers. To ask for it, Oxward sends them the Riot ID, account code or match number it needs, with a Riot API key and the version of Oxward. As with any internet connection, Riot also sees your IP address. What Riot does with these requests is up to Riot. Without a key, Oxward asks Riot's servers for nothing.</p>
+
+        <h3>What is kept, and for how long</h3>
+        <p>Data about players is only kept in memory, and is gone when you close Oxward. These files stay on your computer:</p>
+        <ul class="project-highlights">
+          <li>your settings, and the size and position of the window;</li>
+          <li>a list of champion names;</li>
+          <li>an empty file that keeps Oxward from starting twice;</li>
+          <li>a log with technical messages, of this run and the previous one. With the normal settings it has no player names, but it can have folder names, and so your Windows user name.</li>
+        </ul>
+
+        <h3>How to erase everything</h3>
+        <p>Close Oxward and delete the folders <code>%LOCALAPPDATA%\Oxward</code> and <code>%APPDATA%\Oxward</code>. If you set a Riot API key yourself, remove that too: the <code>.env</code> file or the environment variable. I have no data about you, so there is nothing I can look up or delete. For data at Riot, contact Riot.</p>
+      </div>
+    </section>
+
+    <section id="terms" aria-labelledby="terms-title">
+      <h2 id="terms-title">Terms</h2>
+      <div class="section-body stack">
+        <h3>Free, without warranty</h3>
+        <p>Oxward is free. You use it as it is, without any warranty: it can have bugs, and what it shows can be wrong or out of date. As far as the law allows, I am not liable for damage that comes from using it.</p>
+
+        <h3>The code</h3>
+        <p>The source code is public on <a href="https://github.com/wiebemermans/Oxward">GitHub</a>. It doesn't have an open-source licence yet, so being able to read it doesn't mean you may reuse or distribute it.</p>
+
+        <h3>What Oxward doesn't do</h3>
+        <p>Oxward doesn't read the memory of the game and doesn't change the game's files. It doesn't show the names of players who hide them.</p>
+
+        <h3>Riot's rules</h3>
+        <p>Riot Games' own terms keep applying to your account and to how you play. You are responsible for following them.</p>
+
+        <h3>Changes</h3>
+        <p>Oxward can change or stop at any time, for example when Riot changes or ends access to its data. When this text changes, the date at the top changes too.</p>
+
+        <h3>Riot Games</h3>
+        <p class="live-meta">Oxward isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Wiebe Mermans</p>
+  </footer>
+</body>
+</html>

@@ -258,7 +258,8 @@ class CheckSiteTest(unittest.TestCase):
     (self.root / "public/assets/share.png").unlink()
     code, errors = self.check()
     self.assertEqual(code, 1)
-    self.assertEqual(len(errors), 12, errors)  # one on every page except 404.html
+    pages = list((self.root / "public").rglob("index.html"))
+    self.assertEqual(len(errors), len(pages), errors)  # one on every page except 404.html
     for error in errors:
       self.assertIn("share.png', which does not exist", error)
 
