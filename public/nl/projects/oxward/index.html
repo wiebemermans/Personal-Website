@@ -75,10 +75,11 @@
           <li>Het vindt de client en maakt opnieuw verbinding als die herstart.</li>
           <li>Het toont de fase van het spel: lobby, wachtrij, champion select of in de game.</li>
           <li>Het toont champion select live: posities, picks, hovers en bans, met de iconen van de champions.</li>
-          <li>Bij elke teamgenoot die het spel met naam toont, komen de rang, de mastery op de gekozen champion, winst en verlies in recente games en de kills, deaths en assists op die champion.</li>
+          <li>Bij elke teamgenoot die het spel met naam toont, komen de rang, de mastery op de gekozen champion, winst en verlies in recente games en het winstpercentage en de kills, deaths en assists op die champion in de laatste 15 games.</li>
+          <li>Tijdens de game toont een live panel, bedoeld voor een tweede scherm, beide teams: level, kills, deaths en assists, CS, items en wat die in de winkel kosten. Ook de rang en mastery van iedereen die het spel met naam toont, staan erbij.</li>
           <li>Het wacht in het systeemvak en verschijnt als champion select begint, zonder de focus over te nemen.</li>
         </ul>
-        <p>Voor de gegevens over teamgenoten heb je een eigen API-sleutel van Riot nodig. Er is nog geen download of installatieprogramma: je bouwt de app zelf uit de broncode.</p>
+        <p>Voor rang, mastery en recente games heb je een eigen API-sleutel van Riot nodig. Er is nog geen download of installatieprogramma: je bouwt de app zelf uit de broncode.</p>
       </div>
     </section>
 
@@ -90,23 +91,24 @@
           <table class="live-table">
             <thead>
               <tr>
-                <th scope="col">Situatie, 17 december 2026</th>
+                <th scope="col">Situatie</th>
+                <th scope="col">Getest in 2026</th>
                 <th scope="col" class="num">Geheugen</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Wachten op de client</td><td class="num">24,6 MB</td></tr>
-              <tr><td>Verborgen in het systeemvak</td><td class="num">24,7 MB</td></tr>
-              <tr><td>Demo van champion select</td><td class="num">28,5 MB</td></tr>
-              <tr><td>Demo met 5 championiconen</td><td class="num">30,8 MB</td></tr>
-              <tr><td>Tijdens twee echte games</td><td class="num">± 36 MB</td></tr>
+              <tr><td>Wachten op de client</td><td>23 december</td><td class="num">22,8 MB</td></tr>
+              <tr><td>Demo van champion select met championiconen</td><td>26 december</td><td class="num">29,4 MB</td></tr>
+              <tr><td>Opgenomen game met het live panel</td><td>26 december</td><td class="num">41 MB (piek 42,2 MB)</td></tr>
+              <tr><td>Echte ranked game van 26 minuten</td><td>26 december</td><td class="num">37,6 MB (piek 39,9 MB)</td></tr>
+              <tr><td>Echte ranked game van 28 minuten</td><td>27 december</td><td class="num">36,2 MB (piek 39,0 MB)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="live-meta">Releasebuild op één testlaptop met Windows 11 en 24 GB DDR4-geheugen. "Geheugen" is de kolom Geheugen in Taakbeheer (de private working set). De volledige working set, die ook Windows-bestanden meetelt die met andere programma's gedeeld worden, was in de eerste drie situaties ongeveer 77 MB. Het budget is minder dan 40 MB als de app niets doet.</p>
+        <p class="live-meta">Releasebuild op één testlaptop met Windows 11 en 24 GB DDR4-geheugen. "Geheugen" is de kolom Geheugen in Taakbeheer (de private working set). Bij de echte games is het het gemiddelde tijdens de game. De volledige working set, die ook Windows-bestanden meetelt die met andere programma's gedeeld worden, was in de eerste vier rijen 87 tot 114 MB. Het streefdoel is ongeveer 40 MB; het grootste deel daarvan is van de grafische driver.</p>
         <p>Ter vergelijking: op een test-pc gebruikte Porofessor ongeveer 1,1 GB terwijl League niet eens open stond. De docs van Oxward noteren geen datum of methode bij die meting. Lees het dus als een grootteorde en niet als een exacte vergelijking.</p>
         <p>De keuze van de renderer woog het zwaarst. Een venster in rust gebruikte (17 december 2026, een laptop met Intel Iris Xe- en RTX 2050-grafische chips) 25,6 MB met OpenGL en 260 tot 290 MB met wgpu, de andere renderer van hetzelfde framework. Standaard koos wgpu de RTX 2050; gedwongen op de Intel-chip gebruikte het nog altijd 105 MB.</p>
-        <p><strong>Bekende beperking:</strong> als je het venster groter of kleiner sleept, schiet het geheugen omhoog. In één test op een scherm met 200% schaling (18 december 2026) piekte een sleepbeweging van ongeveer 20 seconden op ongeveer 400 MB privégeheugen. De grafische driver geeft dat zo'n 20 seconden na het loslaten weer vrij. Het venster verplaatsen kost niets.</p>
+        <p><strong>Bekende beperking:</strong> als je het venster groter of kleiner sleept, schiet het geheugen omhoog. In één test op een scherm met 200% schaling (18 december 2026) piekte een sleepbeweging van ongeveer 20 seconden op ongeveer 400 MB privégeheugen. De grafische driver geeft dat zo'n 20 seconden na het loslaten weer vrij. In twee echte games (26 en 27 december 2026) piekte het slepen op 99 MB. Het venster verplaatsen kost niets.</p>
       </div>
     </section>
 
@@ -148,17 +150,9 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Stand van zaken</h2>
       <div class="section-body stack">
-        <p>Een eerste prototype. Het venster en champion select zoals hierboven werken, alleen zijn de bans van een draft nog niet zichtbaar. Dat het een volle dag gewoon spelen doorstaat, zonder crash of verouderd beeld, moet nog bevestigd worden.</p>
-        <h3>Op een ontwikkelbranch</h3>
-        <p>Nog niet samengevoegd met de hoofdversie:</p>
-        <ul class="project-highlights">
-          <li>De spelerslijst van een lopende game uitlezen. Die is alleen te zien in een tekstweergave voor ontwikkelaars; het venster heeft er nog geen panel voor.</li>
-          <li>Een winstpercentage per teamgenoot op de gekozen champion.</li>
-          <li>Een oplossing voor bans die in een draft niet zichtbaar waren.</li>
-        </ul>
+        <p>Een eerste prototype. Het venster, champion select en het live panel zoals hierboven beschreven werken. Dat het een volle dag gewoon spelen doorstaat, zonder crash of verouderd beeld, moet nog bevestigd worden.</p>
         <h3>Nog niet gebouwd</h3>
         <ul class="project-highlights">
-          <li>Het live panel tijdens een game.</li>
           <li>Builds: runes en item sets importeren, en statistieken over builds.</li>
           <li>Een overlay (optioneel, als apart venster).</li>
           <li>Een publieke release. Daarvoor is een productiesleutel van Riot nodig en een kleine server die die bewaart.</li>
