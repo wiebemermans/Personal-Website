@@ -46,6 +46,7 @@ There is no build. The check covers links, anchors and icons, both languages, th
 - **HTML:** semantic elements and landmarks, exactly one `h1`, headings in order, `alt` text on images, `lang` on `<html>`.
 - **CSS:** mobile-first; colours and spacing as custom properties in `:root`; support `prefers-color-scheme` and `prefers-reduced-motion`; keep text contrast readable.
 - **JavaScript:** plain JS without globals (an IIFE or a module). The page must stay readable without JavaScript, except for widgets that only exist to show live data.
+- **Content-Security-Policy:** the public server sends one that only allows the site's own files, so the browser blocks everything else: no scripts, styles or event handlers in the HTML itself (`<script>` with code, `<style>`, `style=""`, `onclick=""`) and no external files. The one exception is the styles in `public/404.html`. The local preview doesn't send this policy.
 - **URLs:** relative URLs for the site's own files (`css/style.css`, not `/css/style.css`), so the site also works under a sub-path such as a GitHub Pages project page. There are three exceptions: the live data under `/data/` (below); `public/404.html`, which the server shows at any missing path, so it links home with `/` and `/nl/` and keeps its styles inline; and the URLs for search engines and link previews (in the `<head>`, `sitemap.xml` and `robots.txt`), which must be absolute and start with `https://wiebemermans.be/`.
 - **Files:** lowercase names with hyphens, UTF-8, LF line endings (`.editorconfig` and `.gitattributes` enforce this).
 
