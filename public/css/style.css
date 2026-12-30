@@ -598,6 +598,17 @@ main > section + section {
   text-align: right;
 }
 
+/* A table with descriptions instead of short values: the text wraps between
+   words, so that every column fits on a phone. */
+.live-table-wrap {
+  overflow-wrap: normal;
+  white-space: normal;
+}
+
+.live-table-wrap :is(th, td):first-child {
+  width: auto;
+}
+
 /* The predicted podium. */
 .live-table .is-top td {
   font-weight: 600;
