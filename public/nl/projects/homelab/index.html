@@ -87,7 +87,7 @@
       <div class="section-body stack">
         <p>De server maakt zelf geen voorspellingen. Hij geeft door wat de twee predictors gemaakt hebben:</p>
         <ol class="steps">
-          <li><strong>Voorspellen.</strong> F1-Predictor en WRC-Predictor draaien op GitHub Actions.</li>
+          <li><strong>Voorspellen.</strong> F1-Predictor en WRC-Predictor draaien op GitHub Actions. De runs van WRC-Predictor start de server: elk uur, en elk kwartier zodra een rally zijn eerste voorspelling heeft. GitHub zelf slaat veel geplande runs over.</li>
           <li><strong>Ophalen.</strong> Een systemd-timer op de server haalt elke 10 minuten hun nieuwste uitvoer op.</li>
           <li><strong>Serveren.</strong> De webserver, Caddy, serveert die uitvoer als JSON-bestanden, vanaf hetzelfde adres als de site.</li>
           <li><strong>Tonen.</strong> De pagina's van <a href="../f1-predictor/">F1-Predictor</a> en <a href="../wrc-predictor/">WRC-Predictor</a> lezen die bestanden in de browser.</li>

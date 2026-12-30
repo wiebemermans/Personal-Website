@@ -101,7 +101,7 @@
         <ul class="project-highlights">
           <li>Two moments: a prediction before the start and updates during the rally, for now from two simple rules.</li>
           <li>The rules for picking the final model were fixed before the test on the holdout rallies, so the score isn't tuned to them.</li>
-          <li>A GitHub Actions job, planned for every hour, fetches new data, predicts the next rally and scores finished ones.</li>
+          <li>A GitHub Actions job fetches new data, predicts the next rally and scores finished ones. My homelab starts it every hour, and more often during a rally.</li>
         </ul>
         <p class="project-result">A trained model, not live yet, scores 33.1 on 40 rallies that weren't used to choose it (2024 onwards), versus 26.8 for the championship order (0 = random, 100 = perfect).</p>
         <p class="project-links">
@@ -156,6 +156,7 @@
         <ul class="project-highlights">
           <li>Proxmox VE runs a virtual machine with Ubuntu Server and Docker; Caddy is the web server.</li>
           <li>Every 10 minutes, a systemd timer fetches the latest output of F1-Predictor and WRC-Predictor, which their pages read as JSON.</li>
+          <li>A second timer starts the runs of WRC-Predictor on GitHub Actions, every hour and more often during a rally.</li>
           <li>The site is public through a Cloudflare Tunnel, from a virtual machine of its own that is kept apart from the rest; no ports are open on the router.</li>
           <li>I manage the server through Tailscale or from my home network.</li>
         </ul>

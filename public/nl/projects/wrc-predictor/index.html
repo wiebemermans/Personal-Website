@@ -130,9 +130,9 @@
       <h2 id="how-it-works-title">Hoe het werkt</h2>
       <div class="section-body stack">
         <ol class="steps">
-          <li><strong>Verzamelen.</strong> Een GitHub Actions-job, die elk uur gepland staat, haalt de inschrijvingslijst, de startlijst, de shakedowntijden (een testproef vóór de rally) en de tijden van de klassementsproeven op bij de dataservice achter wrc.com. De geschiedenis gaat terug tot 2018.</li>
+          <li><strong>Verzamelen.</strong> Een GitHub Actions-job haalt de inschrijvingslijst, de startlijst, de shakedowntijden (een testproef vóór de rally) en de tijden van de klassementsproeven op bij de dataservice achter wrc.com. Mijn <a href="../homelab/">homelab</a> start die job elk uur, en elk kwartier zodra een rally zijn eerste voorspelling heeft. De geschiedenis gaat terug tot 2018.</li>
           <li><strong>Voorspellen vóór de start.</strong> Vanaf de dag voor de rally worden de auto's van de topklasse in volgorde gezet. De voorspelling wordt bijgewerkt tot de eerste klassementsproef begint.</li>
-          <li><strong>Opnieuw voorspellen tijdens de rally.</strong> Na een afgewerkte klassementsproef komt er een nieuwe voorspelling, op basis van de proeven die al gereden zijn. GitHub start de job veel minder vaak dan gepland, dus veel proeven krijgen geen eigen voorspelling.</li>
+          <li><strong>Opnieuw voorspellen tijdens de rally.</strong> Na een afgewerkte klassementsproef komt er een nieuwe voorspelling, op basis van de proeven die al gereden zijn. Een proef kan wel nog gemist worden, bijvoorbeeld als er twee kort na elkaar eindigen.</li>
           <li><strong>Controleren.</strong> Na de rally krijgt elke voorspelling een score op basis van de uitslag.</li>
         </ol>
 

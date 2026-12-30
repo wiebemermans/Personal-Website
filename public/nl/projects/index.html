@@ -101,7 +101,7 @@
         <ul class="project-highlights">
           <li>Twee momenten: een voorspelling vóór de start en updates tijdens de rally, voorlopig met twee eenvoudige regels.</li>
           <li>De regels om het eindmodel te kiezen lagen vast vóór de test op de holdout-rally's, zodat de score daar niet op afgestemd is.</li>
-          <li>Een GitHub Actions-job, die elk uur gepland staat, haalt nieuwe data op, voorspelt de volgende rally en scoort afgelopen rally's.</li>
+          <li>Een GitHub Actions-job haalt nieuwe data op, voorspelt de volgende rally en scoort afgelopen rally's. Mijn homelab start die elk uur, en tijdens een rally vaker.</li>
         </ul>
         <p class="project-result">Een getraind model, dat nog niet live is, scoort 33,1 op 40 rally's die niet gebruikt zijn om het te kiezen (vanaf 2024), tegenover 26,8 voor de stand in het kampioenschap (0 = willekeurig, 100 = perfect).</p>
         <p class="project-links">
@@ -156,6 +156,7 @@
         <ul class="project-highlights">
           <li>Proxmox VE draait een virtuele machine met Ubuntu Server en Docker; Caddy is de webserver.</li>
           <li>Een systemd-timer haalt elke 10 minuten de nieuwste uitvoer van F1-Predictor en WRC-Predictor op, die hun pagina's als JSON inlezen.</li>
+          <li>Een tweede timer start de runs van WRC-Predictor op GitHub Actions, elk uur en tijdens een rally vaker.</li>
           <li>De site is publiek via een Cloudflare Tunnel, vanuit een eigen virtuele machine die van de rest is afgescheiden; op de router staan geen poorten open.</li>
           <li>De server beheer ik via Tailscale of vanaf mijn thuisnetwerk.</li>
         </ul>
