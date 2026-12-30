@@ -292,6 +292,18 @@
         <p>The main changes to the model and the ideas that were tested, newest first. The error is the average number of places between a driver's predicted and real position, on the 140 races used to choose the model. Lower is better; the qualifying order scores 3.62.</p>
         <ol class="timeline" reversed>
           <li>
+            <time datetime="2026-12-30">30 Dec 2026</time>
+            <h3>Taking rain into account</h3>
+            <p class="project-status">Not adopted</p>
+            <p class="timeline-text">In this test the simulated races left more to chance when a race was wet. Even with perfect knowledge of which races were wet, that made no measurable difference, so a rain forecast isn't worth adding. There were only 17 wet races, so a small gain can't be ruled out.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-25">25 Dec 2026</time>
+            <h3>A separate model for the winner</h3>
+            <p class="project-status">Not adopted</p>
+            <p class="timeline-text">Nine variants of a simple model (logistic regression) that only predicts who wins. The chances of the best one were no better than those from the simulated races: log loss 1.40 versus 1.36 on the 140 races, lower is better.</p>
+          </li>
+          <li>
             <time datetime="2026-12-19">19 Dec 2026</time>
             <h3>Retirement chance by qualifying position</h3>
             <p class="project-status is-active">In use</p>
