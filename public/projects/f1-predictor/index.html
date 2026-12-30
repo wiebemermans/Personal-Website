@@ -27,8 +27,8 @@
   <meta property="og:image:alt" content="Wiebe Mermans, wiebemermans.be: F1-Predictor, WRC-Predictor, Oxward and Homelab">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../css/style.css?v=7">
-  <script src="../../js/main.js?v=7" defer></script>
+  <link rel="stylesheet" href="../../css/style.css?v=8">
+  <script src="../../js/main.js?v=8" defer></script>
 </head>
 <body>
   <!--
@@ -67,7 +67,7 @@
       <p class="lead">Predicts the finishing order of every Formula 1 race after qualifying, and checks itself against the result. The code is on <a href="https://github.com/wiebemermans/F1-Predictor">GitHub</a>.</p>
       <div class="project-meta">
         <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#python"></use></svg>Python</p>
-        <p class="project-status">In progress</p>
+        <p class="project-status">Version 1.0</p>
         <ul class="tag-list tag-list-compact" aria-label="Built with">
           <li>pandas</li>
           <li>scikit-learn</li>
@@ -129,7 +129,7 @@
         </ol>
 
         <h3>How it is tested</h3>
-        <p>Every test race is predicted with only earlier races as training data. The model was chosen on 140 races from 2015 to 2021, and then tested on 115 races from 2022 onwards that weren't used for that choice. The 2027 season is the next test on completely new races.</p>
+        <p>Every test race is predicted with only earlier races as training data. The model was chosen on 140 races from 2015 to 2021, and then tested on 115 races from 2022 onwards that weren't used for that choice. Those 115 aren't entirely untouched, though: some ideas for the model came up after earlier test results on them had been seen. The 2027 season is the next test on completely new races.</p>
         <p>On those 115 races it beats the qualifying order by a small margin: position score 61.7 versus 58.6 (0 = random, 100 = perfect), with 232 of the 345 podium places right versus 221. It isn't better at picking the winner: the driver on pole won 67 of those races, the model's favourite 60.</p>
 
         <h3>What it doesn't know</h3>
@@ -223,6 +223,7 @@
         data-msg-season="{season} season"
         data-msg-winner-right="Winner predicted correctly: {winner}."
         data-msg-winner-wrong="Predicted winner {predicted}, but {winner} won."
+        data-msg-winner-absent="The predicted winner didn't start, and {winner} won."
         data-msg-hits="{podium} of the 3 podium places and {top10} of the top 10 were right."
         data-msg-made="Predicted on {date} with the model {model}."
         data-msg-show-all="Show all {count} races"
@@ -291,6 +292,18 @@
       <div class="section-body section-wide stack">
         <p>The main changes to the model and the ideas that were tested, newest first. The error is the average number of places between a driver's predicted and real position, on the 140 races used to choose the model. Lower is better; the qualifying order scores 3.62.</p>
         <ol class="timeline" reversed>
+          <li>
+            <time datetime="2026-12-30">30 Dec 2026</time>
+            <h3>Taking rain into account</h3>
+            <p class="project-status">Not adopted</p>
+            <p class="timeline-text">In this test the simulated races left more to chance when a race was wet. Even with perfect knowledge of which races were wet, that made no measurable difference, so a rain forecast isn't worth adding. There were only 17 wet races, so a small gain can't be ruled out.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-25">25 Dec 2026</time>
+            <h3>A separate model for the winner</h3>
+            <p class="project-status">Not adopted</p>
+            <p class="timeline-text">Nine variants of a simple model (logistic regression) that only predicts who wins. The chances of the best one were no better than those from the simulated races: log loss 1.40 versus 1.36 on the 140 races, lower is better.</p>
+          </li>
           <li>
             <time datetime="2026-12-19">19 Dec 2026</time>
             <h3>Retirement chance by qualifying position</h3>

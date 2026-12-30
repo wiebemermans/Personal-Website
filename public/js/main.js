@@ -319,11 +319,15 @@
 
     const predicted = drivers.find((driver) => driver.predicted_position === 1);
     const winner = drivers.find((driver) => driver.finish_position === 1);
-    const winnerRight = scores.prediction.winner_hit === 1;
+    // A driver who was predicted but didn't start is not in this list. That is why
+    // this doesn't use winner_hit: it then counts the next driver in the prediction.
+    const winnerRight = predicted !== undefined && predicted === winner;
     slot(item, winnerRight ? "wrong" : "right").remove();
-    fillMessage(slot(item, "winner"), winnerRight ? messages.msgWinnerRight : messages.msgWinnerWrong, {
-      predicted: driverName(predicted), winner: driverName(winner),
-    });
+    let winnerText = messages.msgWinnerAbsent;
+    if (predicted) {
+      winnerText = winnerRight ? messages.msgWinnerRight : messages.msgWinnerWrong;
+    }
+    fillMessage(slot(item, "winner"), winnerText, { predicted: driverName(predicted), winner: driverName(winner) });
     fillMessage(slot(item, "hits"), messages.msgHits, {
       podium: scores.prediction.podium_overlap, top10: scores.prediction.top10_overlap,
     });

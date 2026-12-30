@@ -27,8 +27,8 @@
   <meta property="og:image:alt" content="Wiebe Mermans, wiebemermans.be: F1-Predictor, WRC-Predictor, Oxward and Homelab">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../css/style.css?v=7">
-  <script src="../../js/main.js?v=7" defer></script>
+  <link rel="stylesheet" href="../../css/style.css?v=8">
+  <script src="../../js/main.js?v=8" defer></script>
 </head>
 <body>
   <!--
@@ -87,7 +87,7 @@
       <div class="section-body stack">
         <p>The server doesn't make any predictions itself. It passes on what the two predictors have made:</p>
         <ol class="steps">
-          <li><strong>Predict.</strong> F1-Predictor and WRC-Predictor run on GitHub Actions.</li>
+          <li><strong>Predict.</strong> F1-Predictor and WRC-Predictor run on GitHub Actions. The server starts the runs of WRC-Predictor: every hour, and every 15 minutes once a rally has its first prediction. GitHub itself skips many scheduled runs.</li>
           <li><strong>Fetch.</strong> Every 10 minutes, a systemd timer on the server fetches their latest output.</li>
           <li><strong>Serve.</strong> The web server, Caddy, serves that output as JSON files, from the same address as the site.</li>
           <li><strong>Show.</strong> The pages of <a href="../f1-predictor/">F1-Predictor</a> and <a href="../wrc-predictor/">WRC-Predictor</a> read those files in the browser.</li>

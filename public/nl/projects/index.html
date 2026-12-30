@@ -27,8 +27,8 @@
   <meta property="og:image:alt" content="Wiebe Mermans, wiebemermans.be: F1-Predictor, WRC-Predictor, Oxward en Homelab">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../css/style.css?v=7">
-  <script src="../../js/main.js?v=7" defer></script>
+  <link rel="stylesheet" href="../../css/style.css?v=8">
+  <script src="../../js/main.js?v=8" defer></script>
 </head>
 <body>
   <!--
@@ -62,7 +62,7 @@
       <h2 id="f1-predictor-title"><a href="f1-predictor/">F1-Predictor</a></h2>
       <div class="project-meta">
         <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#python"></use></svg>Python</p>
-        <p class="project-status">In ontwikkeling</p>
+        <p class="project-status">Versie 1.0</p>
         <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
           <li>pandas</li>
           <li>scikit-learn</li>
@@ -75,7 +75,7 @@
         <ul class="project-highlights">
           <li>Een Monte Carlo-simulatie geeft elke rijder een kans op winst, een podium en een top 10-plaats.</li>
           <li>Draait vanzelf met GitHub Actions: voorspelt na de kwalificatie en scoort zichzelf zodra de uitslag bekend is.</li>
-          <li>Features zonder datalekken, gecontroleerd door meer dan 500 tests; de CI faalt onder 90% testdekking.</li>
+          <li>Features zonder datalekken. Het project heeft meer dan 1000 tests, en de CI faalt onder 90% testdekking.</li>
         </ul>
         <p class="project-result">Op 115 races die niet gebruikt zijn om het model te kiezen (vanaf 2022), scoort het iets beter dan de kwalificatievolgorde: positiescore 61,7 tegenover 58,6 (0 = willekeurig, 100 = perfect).</p>
         <p class="project-links">
@@ -101,7 +101,7 @@
         <ul class="project-highlights">
           <li>Twee momenten: een voorspelling vóór de start en updates tijdens de rally, voorlopig met twee eenvoudige regels.</li>
           <li>De regels om het eindmodel te kiezen lagen vast vóór de test op de holdout-rally's, zodat de score daar niet op afgestemd is.</li>
-          <li>Een GitHub Actions-job, die elk uur gepland staat, haalt nieuwe data op, voorspelt de volgende rally en scoort afgelopen rally's.</li>
+          <li>Een GitHub Actions-job haalt nieuwe data op, voorspelt de volgende rally en scoort afgelopen rally's. Mijn homelab start die elk uur, en tijdens een rally vaker.</li>
         </ul>
         <p class="project-result">Een getraind model, dat nog niet live is, scoort 33,1 op 40 rally's die niet gebruikt zijn om het te kiezen (vanaf 2024), tegenover 26,8 voor de stand in het kampioenschap (0 = willekeurig, 100 = perfect).</p>
         <p class="project-links">
@@ -123,13 +123,13 @@
         </ul>
       </div>
       <div class="project-body">
-        <p>Een lichte companion-app voor League of Legends op Windows. Tijdens champion select toont de app in een klein native venster de rang, champion mastery en recente games van elke teamgenoot van wie de naam zichtbaar is. Tijdens de game toont een live panel beide teams met hun items en scores. De app gebruikt alleen de officiële API's van Riot en leest nooit het geheugen van het spel.</p>
+        <p>Een lichte companion-app voor League of Legends op Windows. Tijdens champion select toont de app in een klein native venster de rang, champion mastery en recente games van elke teamgenoot van wie de naam zichtbaar is. Tijdens de game toont een live panel beide teams met hun items en scores. De app gebruikt alleen de lokale API's van de client en het spel, en de officiële API van Riot, en leest nooit het geheugen van het spel.</p>
         <ul class="project-highlights">
           <li>Combineert de lokale API van de League-client met de officiële web-API van Riot, met rate limiting en caching.</li>
           <li>Een replaymodus speelt opgenomen sessies af, zodat ontwikkelen en testen ook zonder League kan.</li>
-          <li>De CI op Windows draait rustfmt, Clippy met waarschuwingen als fouten en 429 tests; unsafe code is verboden.</li>
+          <li>De CI op Windows draait rustfmt, Clippy met waarschuwingen als fouten en meer dan 400 tests; unsafe code is verboden.</li>
         </ul>
-        <p class="project-result">Gebruikt ongeveer 23&nbsp;MB werkgeheugen als de app op het spel wacht, terwijl companion-apps op basis van Chromium (zoals Porofessor, Blitz en Mobalytics) er meer dan 1&nbsp;GB kunnen gebruiken. Van die drie is alleen Porofessor getest: ongeveer 1,1&nbsp;GB.</p>
+        <p class="project-result">Gebruikt ongeveer 23&nbsp;MB werkgeheugen als de app op het spel wacht. Ter vergelijking: Porofessor, een companion-app die op Chromium draait, gebruikte op een test-pc ongeveer 1,1&nbsp;GB.</p>
         <p class="project-links">
           <a class="button" href="oxward/">Wat het doet en hoe het in elkaar zit <span aria-hidden="true">&rarr;</span></a>
           <a href="https://github.com/wiebemermans/Oxward">Oxward op GitHub</a>
@@ -156,6 +156,7 @@
         <ul class="project-highlights">
           <li>Proxmox VE draait een virtuele machine met Ubuntu Server en Docker; Caddy is de webserver.</li>
           <li>Een systemd-timer haalt elke 10 minuten de nieuwste uitvoer van F1-Predictor en WRC-Predictor op, die hun pagina's als JSON inlezen.</li>
+          <li>Een tweede timer start de runs van WRC-Predictor op GitHub Actions, elk uur en tijdens een rally vaker.</li>
           <li>De site is publiek via een Cloudflare Tunnel, vanuit een eigen virtuele machine die van de rest is afgescheiden; op de router staan geen poorten open.</li>
           <li>De server beheer ik via Tailscale of vanaf mijn thuisnetwerk.</li>
         </ul>

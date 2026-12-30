@@ -27,8 +27,8 @@
   <meta property="og:image:alt" content="Wiebe Mermans, wiebemermans.be: F1-Predictor, WRC-Predictor, Oxward and Homelab">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../css/style.css?v=7">
-  <script src="../../js/main.js?v=7" defer></script>
+  <link rel="stylesheet" href="../../css/style.css?v=8">
+  <script src="../../js/main.js?v=8" defer></script>
 </head>
 <body>
   <!--
@@ -130,9 +130,9 @@
       <h2 id="how-it-works-title">How it works</h2>
       <div class="section-body stack">
         <ol class="steps">
-          <li><strong>Collect.</strong> A GitHub Actions job, planned for every hour, fetches the entry list, the start list, the shakedown times (a test stage before the rally) and the stage times from the data service behind wrc.com. The history goes back to 2018.</li>
+          <li><strong>Collect.</strong> A GitHub Actions job fetches the entry list, the start list, the shakedown times (a test stage before the rally) and the stage times from the data service behind wrc.com. My <a href="../homelab/">homelab</a> starts that job every hour, and every 15 minutes once a rally has its first prediction. The history goes back to 2018.</li>
           <li><strong>Predict before the start.</strong> From the day before the rally, the cars of the top class are put in order. The prediction is updated until the first stage starts.</li>
-          <li><strong>Predict again during the rally.</strong> After a completed stage there is a new prediction, using the stages already driven. GitHub runs the job far less often than planned, so many stages get no prediction of their own.</li>
+          <li><strong>Predict again during the rally.</strong> After a completed stage there is a new prediction, using the stages already driven. A stage can still be missed, for example when two finish close together.</li>
           <li><strong>Check.</strong> After the rally, every prediction gets a score based on the result.</li>
         </ol>
 
@@ -209,9 +209,9 @@
                     <thead>
                       <tr>
                         <th scope="col" data-col="moment">Moment</th>
+                        <th scope="col" class="num" data-col="score">Score</th>
                         <th scope="col" class="num" data-col="distance">Distance</th>
                         <th scope="col" data-col="model">Rule or model</th>
-                        <th scope="col" class="num" data-col="score">Score</th>
                         <th scope="col" data-col="winner">Winner</th>
                         <th scope="col" class="num" data-col="podium">Podium</th>
                       </tr>

@@ -27,8 +27,8 @@
   <meta property="og:image:alt" content="Wiebe Mermans, wiebemermans.be: F1-Predictor, WRC-Predictor, Oxward en Homelab">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../css/style.css?v=7">
-  <script src="../../../js/main.js?v=7" defer></script>
+  <link rel="stylesheet" href="../../../css/style.css?v=8">
+  <script src="../../../js/main.js?v=8" defer></script>
 </head>
 <body>
   <!--
@@ -67,7 +67,7 @@
       <p class="lead">Voorspelt de uitslag van elke Formule 1-race na de kwalificatie, en controleert zichzelf daarna aan de hand van de echte uitslag. De code staat op <a href="https://github.com/wiebemermans/F1-Predictor">GitHub</a>.</p>
       <div class="project-meta">
         <p class="overline"><svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="../../../assets/icons.svg#python"></use></svg>Python</p>
-        <p class="project-status">In ontwikkeling</p>
+        <p class="project-status">Versie 1.0</p>
         <ul class="tag-list tag-list-compact" aria-label="Gemaakt met">
           <li>pandas</li>
           <li>scikit-learn</li>
@@ -129,7 +129,7 @@
         </ol>
 
         <h3>Hoe het getest wordt</h3>
-        <p>Elke testrace wordt voorspeld met alleen eerdere races als trainingsdata. Het model is gekozen op 140 races van 2015 tot en met 2021. Daarna is het getest op 115 races vanaf 2022 die niet voor die keuze gebruikt zijn. Het seizoen 2027 is de volgende test op helemaal nieuwe races.</p>
+        <p>Elke testrace wordt voorspeld met alleen eerdere races als trainingsdata. Het model is gekozen op 140 races van 2015 tot en met 2021. Daarna is het getest op 115 races vanaf 2022 die niet voor die keuze gebruikt zijn. Helemaal onaangeroerd zijn die 115 niet: sommige ideeën voor het model ontstonden toen er al testresultaten op die races bekend waren. Het seizoen 2027 is de volgende test op helemaal nieuwe races.</p>
         <p>Op die 115 races doet het model het iets beter dan de kwalificatievolgorde: positiescore 61,7 tegenover 58,6 (0 = willekeurig, 100 = perfect), met 232 van de 345 podiumplaatsen juist tegenover 221. De winnaar kiezen kan het niet beter: de rijder op pole won 67 van die races, de favoriet van het model 60.</p>
 
         <h3>Wat het niet weet</h3>
@@ -223,6 +223,7 @@
         data-msg-season="Seizoen {season}"
         data-msg-winner-right="Winnaar juist voorspeld: {winner}."
         data-msg-winner-wrong="Voorspelde winnaar was {predicted}, maar {winner} won."
+        data-msg-winner-absent="De voorspelde winnaar startte niet, en {winner} won."
         data-msg-hits="Juist: {podium} van de 3 podiumplaatsen en {top10} van de top 10."
         data-msg-made="Voorspeld op {date} met het model {model}."
         data-msg-show-all="Toon alle {count} races"
@@ -291,6 +292,18 @@
       <div class="section-body section-wide stack">
         <p>De belangrijkste wijzigingen aan het model en de ideeën die getest zijn, het nieuwste eerst. De fout is het gemiddelde aantal plaatsen tussen de voorspelde en de echte positie van een rijder, op de 140 races waarop het model gekozen is. Lager is beter; de kwalificatievolgorde haalt 3,62.</p>
         <ol class="timeline" reversed>
+          <li>
+            <time datetime="2026-12-30">30 dec 2026</time>
+            <h3>Rekening houden met regen</h3>
+            <p class="project-status">Niet overgenomen</p>
+            <p class="timeline-text">In deze test lieten de gesimuleerde races meer aan het toeval over als een race nat was. Zelfs met perfecte kennis van welke races nat waren, maakte dat geen meetbaar verschil. Een regenvoorspelling toevoegen loont dus niet. Er waren maar 17 natte races, dus een kleine winst is niet uit te sluiten.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-25">25 dec 2026</time>
+            <h3>Een apart model voor de winnaar</h3>
+            <p class="project-status">Niet overgenomen</p>
+            <p class="timeline-text">Negen varianten van een eenvoudig model (logistische regressie) dat alleen voorspelt wie wint. De kansen van het beste waren niet beter dan die uit de gesimuleerde races: log loss 1,40 tegenover 1,36 op de 140 races, lager is beter.</p>
+          </li>
           <li>
             <time datetime="2026-12-19">19 dec 2026</time>
             <h3>Uitvalkans volgens kwalificatiepositie</h3>
