@@ -75,7 +75,8 @@
     <section id="what-it-does" aria-labelledby="what-it-does-title">
       <h2 id="what-it-does-title">What it does</h2>
       <div class="section-body stack">
-        <p>Oxward is a small window that sits next to the League client:</p>
+        <p>Oxward helps you plan your own game. In champ select you see what your teammates pick and how much experience they have with it, so you can choose a champion that fits the team. During the game you see the items of both teams side by side, so you can take them into account in your own build. Oxward only shows the information: what you pick or buy is up to you.</p>
+        <p>It is a small window that sits next to the League client:</p>
         <ul class="project-highlights">
           <li>It finds the client and reconnects when the client restarts.</li>
           <li>It shows the game phase: lobby, queue, champ select or in game.</li>
@@ -138,6 +139,7 @@
           <li>Only the local APIs of the client and the game, and Riot's official API. Oxward never reads game memory or injects into the game.</li>
           <li>Hidden players stay hidden. Oxward only looks up players the game shows by name, and never tries to find out who the others are.</li>
           <li>No hidden information, such as the cooldowns of enemies, nothing that decides for you and no MMR calculators.</li>
+          <li>Oxward gives players no rating or label of its own.</li>
           <li>The connection to the client only trusts Riot's own certificate.</li>
           <li>Error messages about Riot's API name the kind of request, never the address, which would contain player IDs.</li>
         </ul>
@@ -156,6 +158,7 @@
       <h2 id="status-title">Status</h2>
       <div class="section-body stack">
         <p>Early prototype. The window, champ select and the live panel described above work. A full day of normal play without a crash or a stale view still has to be confirmed.</p>
+        <p>Oxward has not been released. For now it is for my own use, with my own Riot API key. That key is not in the source code, and the app will never contain one.</p>
         <h3>Not built yet</h3>
         <ul class="project-highlights">
           <li>Builds: importing runes and item sets, and build statistics.</li>

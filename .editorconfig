@@ -10,3 +10,7 @@ indent_size = 2
 
 [*.md]
 trim_trailing_whitespace = false
+
+# Riot's site verification: the file may hold the code and nothing else.
+[public/riot.txt]
+insert_final_newline = false
