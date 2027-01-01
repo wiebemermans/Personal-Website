@@ -61,7 +61,7 @@
       <p class="back-link"><a href="../"><span aria-hidden="true">&larr;</span> Oxward</a></p>
       <h1>Oxward: privacy and terms</h1>
       <p class="lead">What Oxward does with data, and what you can expect from it. Oxward is an early prototype: there is no download yet.</p>
-      <p class="live-meta">Last updated: <time datetime="2026-12-30">30 December 2026</time></p>
+      <p class="live-meta">Last updated: <time datetime="2027-01-01">1 January 2027</time></p>
     </div>
 
     <section id="privacy" aria-labelledby="privacy-title">
@@ -73,30 +73,36 @@
         <p>Wiebe Mermans, who makes Oxward. Questions: <a href="mailto:contact@wiebemermans.be">contact@wiebemermans.be</a>. This text is about the app, not about this website.</p>
 
         <h3>Which data, and why</h3>
-        <p>Oxward shows who you are playing with. For that it uses:</p>
+        <p>Oxward shows who you are playing with, and lets you look back at the games you played. For that it uses:</p>
         <ul class="project-highlights">
           <li>your own Riot ID and those of the players whose name the game shows;</li>
           <li>their champion, score and items, as the game shows them;</li>
           <li>their rank and champion mastery;</li>
+          <li>of a game you finished, what the League client has about it, such as the gold, XP and CS per minute, the kills and objectives, your runes and your LP;</li>
+          <li>your own account code, to keep the games of two accounts apart;</li>
           <li>in champion select, also the recent matches of your team. The data of a match has the account codes of everyone who played in it.</li>
         </ul>
-        <p>For players who hide their name, the game can still pass that name to Oxward. Oxward doesn't show it and doesn't look it up.</p>
+        <p>For players who hide their name, the game can still pass that name to Oxward. Oxward doesn't show it and doesn't look it up. After a game, the client's data also has the names and account codes of all ten players, also of those who hide their name. Oxward doesn't use or save those.</p>
 
         <h3>Where it comes from, and what goes to Riot</h3>
-        <p>Part of it comes from the League client and the game on your computer. To connect to the client, Oxward reads the temporary password that the client puts in a file for this. It only uses that password on your computer and doesn't store it.</p>
-        <p>The rest comes from Riot Games' servers. To ask for it, Oxward sends them the Riot ID, account code or match number it needs, with a Riot API key and the version of Oxward. As with any internet connection, Riot also sees your IP address. What Riot does with these requests is up to Riot. Without a key, Oxward asks Riot's servers for nothing.</p>
+        <p>Part of it comes from the League client and the game on your computer. To connect to the client, Oxward reads the temporary password that the client puts in a file for this. It only uses that password on your computer and doesn't store it. When Oxward asks the client for a finished game, the client can get it from Riot's servers first.</p>
+        <p>The rest comes from Riot Games' servers. To ask for it, Oxward sends them the Riot ID, account code or match number it needs, with a Riot API key and the version of Oxward. As with any internet connection, Riot also sees your IP address. What Riot does with these requests is up to Riot. Without a key, Oxward itself asks Riot's servers for nothing.</p>
 
         <h3>What is kept, and for how long</h3>
-        <p>Data about players is only kept in memory, and is gone when you quit Oxward. To do that, choose Quit in the menu of its icon in the system tray: closing the window only hides it. These files stay on your computer:</p>
+        <p>Names of players, and everything that Oxward itself asks Riot's servers for, are only kept in memory, and are gone when you quit Oxward. To do that, choose Quit in the menu of its icon in the system tray: closing the window only hides it. These files stay on your computer:</p>
         <ul class="project-highlights">
           <li>your settings, and the size and position of the window;</li>
+          <li>the rune pages you saved;</li>
+          <li>the games you finished: when each one started, the champions of all ten players, your own score, numbers and runes, your rank and LP, the gold difference between the teams per minute, the gold, XP and CS per minute of you and of the player in your lane, and the kills and objectives of each team;</li>
           <li>a list of champion names;</li>
           <li>an empty file that keeps Oxward from starting twice;</li>
           <li>a log with technical messages, of this run and the previous one. With the normal settings it has no player names, but it can have folder names, and so your Windows user name.</li>
         </ul>
+        <p>The file with your games is called <code>games.jsonl</code>. It has no names and no game numbers, and of your account only a code that Oxward made from your account code. It does show when and how you played, so look at it before you share it. Oxward keeps every game until you delete the file.</p>
 
         <h3>How to erase everything</h3>
         <p>Quit Oxward from its icon in the system tray, and delete the folders <code>%LOCALAPPDATA%\Oxward</code> and <code>%APPDATA%\Oxward</code>. If you set a Riot API key yourself, remove that too: the <code>.env</code> file or the environment variable. I have no data about you, so there is nothing I can look up or delete. For data at Riot, contact Riot.</p>
+        <p>To erase only your games, quit Oxward and delete <code>games.jsonl</code> in <code>%APPDATA%\Oxward</code>. The next time you use Oxward, it adds the games again that the League client still has, up to 20.</p>
       </div>
     </section>
 
