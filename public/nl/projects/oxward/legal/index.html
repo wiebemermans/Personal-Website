@@ -93,12 +93,20 @@
         <ul class="project-highlights">
           <li>je instellingen, en de grootte en plaats van het venster;</li>
           <li>de runepagina's die je bewaarde;</li>
-          <li>de games die je uitspeelde: wanneer elke game begon, de champions van alle tien spelers, je eigen score, cijfers en runes, je rank en LP, het verschil in goud tussen de teams per minuut, het goud, de XP en de CS per minuut van jou en van de speler in je lane, en de kills en objectives van elk team;</li>
+          <li>de games die je uitspeelde (zie hieronder);</li>
           <li>een lijst met namen van champions;</li>
           <li>een leeg bestand dat voorkomt dat Oxward twee keer start;</li>
           <li>een logboek met technische meldingen, van deze keer en de vorige keer. Met de gewone instellingen staan er geen namen van spelers in, maar wel soms namen van mappen, en zo ook je Windows-gebruikersnaam.</li>
         </ul>
-        <p>Het bestand met je games heet <code>games.jsonl</code>. Er staan geen namen en geen gamenummers in, en van je account alleen een code die Oxward van je accountcode maakte. Het toont wel wanneer en hoe je speelde, dus bekijk het voor je het deelt. Oxward bewaart elke game tot je het bestand verwijdert.</p>
+        <p>Het bestand met je games heet <code>games.jsonl</code>. Van elke game staat erin:</p>
+        <ul class="project-highlights">
+          <li>wanneer die begon en hoelang die duurde, en de patch, wachtrij, map en spelmodus;</li>
+          <li>de champions van alle tien spelers, of je won, je positie, en de champion die daar tegenover je stond;</li>
+          <li>je eigen score, cijfers en runes, en na een ranked game je rank en LP;</li>
+          <li>per minuut het verschil in goud tussen de teams, en het goud, de XP, het level en de CS van jou en van je tegenstander op die positie;</li>
+          <li>wanneer elk team een kill had of een objective nam, en wat jij daarmee te maken had.</li>
+        </ul>
+        <p>Er staan geen namen en geen gamenummers in, en van je account alleen een code die Oxward van je accountcode maakte. Het toont wel wanneer en hoe je speelde, dus bekijk het voor je het deelt. Oxward bewaart elke game tot je het bestand verwijdert.</p>
 
         <h3>Hoe je alles wist</h3>
         <p>Sluit Oxward af via het icoon in het systeemvak, en verwijder de mappen <code>%LOCALAPPDATA%\Oxward</code> en <code>%APPDATA%\Oxward</code>. Heb je zelf een API-sleutel van Riot ingesteld, verwijder die dan ook: het bestand <code>.env</code> of de omgevingsvariabele. Ik heb geen gegevens over jou, dus ik kan niets opzoeken of verwijderen. Voor gegevens bij Riot neem je contact op met Riot.</p>

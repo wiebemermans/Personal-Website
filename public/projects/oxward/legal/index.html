@@ -93,12 +93,20 @@
         <ul class="project-highlights">
           <li>your settings, and the size and position of the window;</li>
           <li>the rune pages you saved;</li>
-          <li>the games you finished: when each one started, the champions of all ten players, your own score, numbers and runes, your rank and LP, the gold difference between the teams per minute, the gold, XP and CS per minute of you and of the player in your lane, and the kills and objectives of each team;</li>
+          <li>the games you finished (see below);</li>
           <li>a list of champion names;</li>
           <li>an empty file that keeps Oxward from starting twice;</li>
           <li>a log with technical messages, of this run and the previous one. With the normal settings it has no player names, but it can have folder names, and so your Windows user name.</li>
         </ul>
-        <p>The file with your games is called <code>games.jsonl</code>. It has no names and no game numbers, and of your account only a code that Oxward made from your account code. It does show when and how you played, so look at it before you share it. Oxward keeps every game until you delete the file.</p>
+        <p>The file with your games is called <code>games.jsonl</code>. Of every game it has:</p>
+        <ul class="project-highlights">
+          <li>when it started and how long it took, and the patch, queue, map and mode;</li>
+          <li>the champions of all ten players, whether you won, your position, and the champion you played against there;</li>
+          <li>your own score, numbers and runes, and after a ranked game your rank and LP;</li>
+          <li>per minute, the gold difference between the teams, and the gold, XP, level and CS of you and of your opponent in that position;</li>
+          <li>when each team had a kill or took an objective, and your part in it.</li>
+        </ul>
+        <p>It has no names and no game numbers, and of your account only a code that Oxward made from your account code. It does show when and how you played, so look at it before you share it. Oxward keeps every game until you delete the file.</p>
 
         <h3>How to erase everything</h3>
         <p>Quit Oxward from its icon in the system tray, and delete the folders <code>%LOCALAPPDATA%\Oxward</code> and <code>%APPDATA%\Oxward</code>. If you set a Riot API key yourself, remove that too: the <code>.env</code> file or the environment variable. I have no data about you, so there is nothing I can look up or delete. For data at Riot, contact Riot.</p>
