@@ -82,10 +82,12 @@
           <li>It shows the game phase: lobby, queue, champ select or in game.</li>
           <li>It shows champ select live: positions, picks, hovers and bans, with champion icons.</li>
           <li>For every teammate the game shows by name, it adds rank, mastery on the picked champion, wins and losses in recent games, and the win rate and kills, deaths and assists on that champion over their last 15 games.</li>
+          <li>In champ select, it also lists the rune pages League recommends for your champion and role, and the one you saved yourself. One click puts a page into the client.</li>
           <li>During the game, a live panel, meant for a second screen, shows both teams: level, kills, deaths and assists, CS, items and what those cost in the shop. It also shows the rank and mastery of everyone the game shows by name.</li>
+          <li>After a game, it looks back: when the game turned, the gold lead per minute with the fights and objectives on it, and you next to your lane opponent in gold, XP and CS. It keeps your games in a file on your own PC, without names.</li>
           <li>It waits in the system tray and pops up when champ select starts, without taking focus.</li>
         </ul>
-        <p>Rank, mastery and recent games need your own Riot API key. There is no download or installer yet: you build it from the source code.</p>
+        <p>Rank, mastery and recent games need your own Riot API key; the rune pages and the look back work without one. There is no download or installer yet: you build it from the source code.</p>
       </div>
     </section>
 
@@ -98,16 +100,18 @@
             <thead>
               <tr>
                 <th scope="col">Situation</th>
-                <th scope="col">Tested in 2026</th>
+                <th scope="col">Tested on</th>
                 <th scope="col" class="num">Memory</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Waiting for the client</td><td>23&nbsp;Dec</td><td class="num">22.8&nbsp;MB</td></tr>
-              <tr><td>Demo champ select with champion icons</td><td>26&nbsp;Dec</td><td class="num">29.4&nbsp;MB</td></tr>
-              <tr><td>Recorded game with the live panel</td><td>26&nbsp;Dec</td><td class="num">41&nbsp;MB (peak&nbsp;42.2&nbsp;MB)</td></tr>
-              <tr><td>Real ranked game of 26 minutes</td><td>26&nbsp;Dec</td><td class="num">37.6&nbsp;MB (peak&nbsp;39.9&nbsp;MB)</td></tr>
-              <tr><td>Real ranked game of 28 minutes</td><td>27&nbsp;Dec</td><td class="num">36.2&nbsp;MB (peak&nbsp;39.0&nbsp;MB)</td></tr>
+              <tr><td>Waiting for the client</td><td>23&nbsp;Dec&nbsp;2026</td><td class="num">22.8&nbsp;MB</td></tr>
+              <tr><td>Demo champ select with champion icons</td><td>26&nbsp;Dec&nbsp;2026</td><td class="num">29.4&nbsp;MB</td></tr>
+              <tr><td>Recorded game with the live panel</td><td>26&nbsp;Dec&nbsp;2026</td><td class="num">41&nbsp;MB (peak&nbsp;42.2&nbsp;MB)</td></tr>
+              <tr><td>Real ranked game of 26 minutes</td><td>26&nbsp;Dec&nbsp;2026</td><td class="num">37.6&nbsp;MB (peak&nbsp;39.9&nbsp;MB)</td></tr>
+              <tr><td>Real ranked game of 28 minutes</td><td>27&nbsp;Dec&nbsp;2026</td><td class="num">36.2&nbsp;MB (peak&nbsp;39.0&nbsp;MB)</td></tr>
+              <tr><td>Look back at a game, with made-up data</td><td>1&nbsp;Jan&nbsp;2027</td><td class="num">32.9&nbsp;MB</td></tr>
+              <tr><td>The same, after a recorded game with the live panel</td><td>1&nbsp;Jan&nbsp;2027</td><td class="num">38.7&nbsp;MB</td></tr>
             </tbody>
           </table>
         </div>
@@ -157,11 +161,12 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Status</h2>
       <div class="section-body stack">
-        <p>Early prototype. The window, champ select and the live panel described above work. A full day of normal play without a crash or a stale view still has to be confirmed.</p>
+        <p>Early prototype. The window, champ select with the rune pages, and the live panel described above work. The look back is new: it works on recordings and with a fake client, but still has to prove itself after real games. A full day of normal play without a crash or a stale view still has to be confirmed.</p>
         <p>Oxward has not been released. For now it is for my own use, with my own Riot API key. That key is not in the source code, and the app will never contain one.</p>
         <h3>Not built yet</h3>
         <ul class="project-highlights">
-          <li>Builds: importing runes and item sets, and build statistics.</li>
+          <li>An overview of your own games: what is changing in how you play.</li>
+          <li>Builds: importing item sets, and build statistics.</li>
           <li>An overlay (optional, as a separate window).</li>
           <li>A public release, which needs a production key from Riot and a small server that holds it.</li>
         </ul>

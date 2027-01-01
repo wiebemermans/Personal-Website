@@ -82,10 +82,12 @@
           <li>Het toont de fase van het spel: lobby, wachtrij, champion select of in de game.</li>
           <li>Het toont champion select live: posities, picks, hovers en bans, met de iconen van de champions.</li>
           <li>Bij elke teamgenoot die het spel met naam toont, komen de rang, de mastery op de gekozen champion, winst en verlies in recente games en het winstpercentage en de kills, deaths en assists op die champion in de laatste 15 games.</li>
+          <li>In champion select toont het ook de runepagina's die League aanraadt voor je champion en rol, en de pagina die je zelf bewaarde. Met één klik staat een pagina in de client.</li>
           <li>Tijdens de game toont een live panel, bedoeld voor een tweede scherm, beide teams: level, kills, deaths en assists, CS, items en wat die in de winkel kosten. Ook de rang en mastery van iedereen die het spel met naam toont, staan erbij.</li>
+          <li>Na een game kijkt het terug: wanneer de game kantelde, het verschil in goud per minuut met de gevechten en objectives erop, en jij naast je tegenstander in de lane in goud, XP en CS. Je games bewaart het in een bestand op je eigen pc, zonder namen.</li>
           <li>Het wacht in het systeemvak en verschijnt als champion select begint, zonder de focus over te nemen.</li>
         </ul>
-        <p>Voor rang, mastery en recente games heb je een eigen API-sleutel van Riot nodig. Er is nog geen download of installatieprogramma: je bouwt de app zelf uit de broncode.</p>
+        <p>Voor rang, mastery en recente games heb je een eigen API-sleutel van Riot nodig; de runepagina's en de terugblik werken zonder. Er is nog geen download of installatieprogramma: je bouwt de app zelf uit de broncode.</p>
       </div>
     </section>
 
@@ -98,16 +100,18 @@
             <thead>
               <tr>
                 <th scope="col">Situatie</th>
-                <th scope="col">Getest in 2026</th>
+                <th scope="col">Getest op</th>
                 <th scope="col" class="num">Geheugen</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Wachten op de client</td><td>23&nbsp;dec</td><td class="num">22,8&nbsp;MB</td></tr>
-              <tr><td>Demo van champion select met champion&shy;iconen</td><td>26&nbsp;dec</td><td class="num">29,4&nbsp;MB</td></tr>
-              <tr><td>Opgenomen game met het live panel</td><td>26&nbsp;dec</td><td class="num">41&nbsp;MB (piek&nbsp;42,2&nbsp;MB)</td></tr>
-              <tr><td>Echte ranked game van 26 minuten</td><td>26&nbsp;dec</td><td class="num">37,6&nbsp;MB (piek&nbsp;39,9&nbsp;MB)</td></tr>
-              <tr><td>Echte ranked game van 28 minuten</td><td>27&nbsp;dec</td><td class="num">36,2&nbsp;MB (piek&nbsp;39,0&nbsp;MB)</td></tr>
+              <tr><td>Wachten op de client</td><td>23&nbsp;dec&nbsp;2026</td><td class="num">22,8&nbsp;MB</td></tr>
+              <tr><td>Demo van champion select met champion&shy;iconen</td><td>26&nbsp;dec&nbsp;2026</td><td class="num">29,4&nbsp;MB</td></tr>
+              <tr><td>Opgenomen game met het live panel</td><td>26&nbsp;dec&nbsp;2026</td><td class="num">41&nbsp;MB (piek&nbsp;42,2&nbsp;MB)</td></tr>
+              <tr><td>Echte ranked game van 26 minuten</td><td>26&nbsp;dec&nbsp;2026</td><td class="num">37,6&nbsp;MB (piek&nbsp;39,9&nbsp;MB)</td></tr>
+              <tr><td>Echte ranked game van 28 minuten</td><td>27&nbsp;dec&nbsp;2026</td><td class="num">36,2&nbsp;MB (piek&nbsp;39,0&nbsp;MB)</td></tr>
+              <tr><td>Terugblik op een game, met verzonnen gegevens</td><td>1&nbsp;jan&nbsp;2027</td><td class="num">32,9&nbsp;MB</td></tr>
+              <tr><td>Hetzelfde, na een opgenomen game met het live panel</td><td>1&nbsp;jan&nbsp;2027</td><td class="num">38,7&nbsp;MB</td></tr>
             </tbody>
           </table>
         </div>
@@ -157,11 +161,12 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Stand van zaken</h2>
       <div class="section-body stack">
-        <p>Een eerste prototype. Het venster, champion select en het live panel zoals hierboven beschreven werken. Dat het een volle dag gewoon spelen doorstaat, zonder crash of verouderd beeld, moet nog bevestigd worden.</p>
+        <p>Een eerste prototype. Het venster, champion select met de runepagina's, en het live panel zoals hierboven beschreven werken. De terugblik is nieuw: die werkt met opnames en met een nagemaakte client, maar moet zich na echte games nog bewijzen. Dat Oxward een volle dag gewoon spelen doorstaat, zonder crash of verouderd beeld, moet nog bevestigd worden.</p>
         <p>Oxward is nog niet uitgebracht. Voorlopig is het voor eigen gebruik, met mijn eigen API-sleutel van Riot. Die sleutel staat niet in de broncode, en in de app zelf komt er nooit een.</p>
         <h3>Nog niet gebouwd</h3>
         <ul class="project-highlights">
-          <li>Builds: runes en item sets importeren, en statistieken over builds.</li>
+          <li>Een overzicht van je eigen games: wat er verandert in hoe je speelt.</li>
+          <li>Builds: item sets importeren, en statistieken over builds.</li>
           <li>Een overlay (optioneel, als apart venster).</li>
           <li>Een publieke release. Daarvoor is een productiesleutel van Riot nodig en een kleine server die die bewaart.</li>
         </ul>
