@@ -81,6 +81,7 @@
           <li>Het vindt de client en maakt opnieuw verbinding als die herstart.</li>
           <li>Het toont de fase van het spel: lobby, wachtrij, champion select of in de game.</li>
           <li>Het toont champion select live: posities, picks, hovers en bans, met de iconen van de champions.</li>
+          <li>In champion select toont het de runepagina's die League aanbeveelt voor je champion en rol, met een suggestie als de meeste het eens zijn, en de pagina die je zelf hebt opgeslagen. Met één klik staat een pagina in de client; zonder klik wordt er niets geïmporteerd.</li>
           <li>Bij elke teamgenoot die het spel met naam toont, komen de rang, de mastery op de gekozen champion, winst en verlies in recente games en het winstpercentage en de kills, deaths en assists op die champion in de laatste 15 games.</li>
           <li>Tijdens de game toont een live panel, bedoeld voor een tweede scherm, beide teams: level, kills, deaths en assists, CS, items en wat die in de winkel kosten. Ook de rang en mastery van iedereen die het spel met naam toont, staan erbij.</li>
           <li>Het wacht in het systeemvak en verschijnt als champion select begint, zonder de focus over te nemen.</li>
@@ -157,13 +158,15 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Stand van zaken</h2>
       <div class="section-body stack">
-        <p>Een eerste prototype. Het venster, champion select en het live panel zoals hierboven beschreven werken. Dat het een volle dag gewoon spelen doorstaat, zonder crash of verouderd beeld, moet nog bevestigd worden.</p>
+        <p>Een eerste prototype. Het venster, champion select met de runepagina's en het live panel zoals hierboven beschreven werken. Dat het een volle dag gewoon spelen doorstaat, zonder crash of verouderd beeld, moet nog bevestigd worden.</p>
         <p>Oxward is nog niet uitgebracht. Voorlopig is het voor eigen gebruik, met mijn eigen API-sleutel van Riot. Die sleutel staat niet in de broncode, en in de app zelf komt er nooit een.</p>
         <h3>Nog niet gebouwd</h3>
         <ul class="project-highlights">
-          <li>Builds: runes en item sets importeren, en statistieken over builds.</li>
+          <li>Een terugblik op de game die je net speelde, met het kantelpunt. Daar werk ik nu aan.</li>
+          <li>Een overzicht van je eigen games als Oxward opent.</li>
+          <li>Item sets importeren, en statistieken over builds.</li>
           <li>Een overlay (optioneel, als apart venster).</li>
-          <li>Een publieke release. Daarvoor is een productiesleutel van Riot nodig en een kleine server die die bewaart.</li>
+          <li>Een eerste release. Voor een publieke release met alles erin is een productiesleutel van Riot nodig en een kleine server die die bewaart; of de eerste release op die sleutel wacht, ligt nog niet vast.</li>
         </ul>
       </div>
     </section>

@@ -81,6 +81,7 @@
           <li>It finds the client and reconnects when the client restarts.</li>
           <li>It shows the game phase: lobby, queue, champ select or in game.</li>
           <li>It shows champ select live: positions, picks, hovers and bans, with champion icons.</li>
+          <li>In champ select it lists the rune pages League recommends for your champion and role, with a suggestion when most of them agree, and the page you saved yourself. One click puts a page into the client; nothing is imported without a click.</li>
           <li>For every teammate the game shows by name, it adds rank, mastery on the picked champion, wins and losses in recent games, and the win rate and kills, deaths and assists on that champion over their last 15 games.</li>
           <li>During the game, a live panel, meant for a second screen, shows both teams: level, kills, deaths and assists, CS, items and what those cost in the shop. It also shows the rank and mastery of everyone the game shows by name.</li>
           <li>It waits in the system tray and pops up when champ select starts, without taking focus.</li>
@@ -157,13 +158,15 @@
     <section id="status" aria-labelledby="status-title">
       <h2 id="status-title">Status</h2>
       <div class="section-body stack">
-        <p>Early prototype. The window, champ select and the live panel described above work. A full day of normal play without a crash or a stale view still has to be confirmed.</p>
+        <p>Early prototype. The window, champ select with its rune pages and the live panel described above work. A full day of normal play without a crash or a stale view still has to be confirmed.</p>
         <p>Oxward has not been released. For now it is for my own use, with my own Riot API key. That key is not in the source code, and the app will never contain one.</p>
         <h3>Not built yet</h3>
         <ul class="project-highlights">
-          <li>Builds: importing runes and item sets, and build statistics.</li>
+          <li>A look back at the game you just played, with its turning point. I am working on this now.</li>
+          <li>An overview of your own games when Oxward opens.</li>
+          <li>Importing item sets, and build statistics.</li>
           <li>An overlay (optional, as a separate window).</li>
-          <li>A public release, which needs a production key from Riot and a small server that holds it.</li>
+          <li>A first release. A public release with everything needs a production key from Riot and a small server that holds it; whether the first release waits for that key is still open.</li>
         </ul>
       </div>
     </section>
