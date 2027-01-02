@@ -61,7 +61,7 @@
       <p class="back-link"><a href="../"><span aria-hidden="true">&larr;</span> Oxward</a></p>
       <h1>Oxward: privacy en voorwaarden</h1>
       <p class="lead">Wat Oxward met gegevens doet, en wat je ervan mag verwachten. Oxward is een eerste prototype: er is nog geen download.</p>
-      <p class="live-meta">Laatst bijgewerkt: <time datetime="2026-12-30">30 december 2026</time></p>
+      <p class="live-meta">Laatst bijgewerkt: <time datetime="2027-01-02">2 januari 2027</time></p>
     </div>
 
     <section id="privacy" aria-labelledby="privacy-title">
@@ -73,30 +73,45 @@
         <p>Wiebe Mermans, de maker van Oxward. Vragen: <a href="mailto:contact@wiebemermans.be">contact@wiebemermans.be</a>. Deze tekst gaat over de app, niet over deze website.</p>
 
         <h3>Welke gegevens, en waarom</h3>
-        <p>Oxward toont met wie je speelt. Daarvoor gebruikt het:</p>
+        <p>Oxward toont met wie je speelt, en laat je terugkijken op de games die je speelde. Daarvoor gebruikt het:</p>
         <ul class="project-highlights">
           <li>je eigen Riot ID en die van de spelers van wie het spel de naam toont;</li>
           <li>hun champion, score en items, zoals het spel die toont;</li>
           <li>hun rank en champion mastery;</li>
+          <li>je runepagina's in de League-client, alleen als je er een bewaart of importeert. Een geïmporteerde pagina komt in de plaats van de pagina die Oxward eerder toevoegde;</li>
+          <li>van een game die je uitspeelde, wat de League-client erover heeft, zoals het goud, de XP en de CS per minuut, de kills en objectives, je runes en je LP;</li>
+          <li>je eigen accountcode, om de games van twee accounts uit elkaar te houden;</li>
           <li>in champion select ook de recente matches van je team. In de gegevens van een match staan de accountcodes van iedereen die meespeelde.</li>
         </ul>
-        <p>Van spelers die hun naam verbergen, kan het spel die naam toch aan Oxward doorgeven. Oxward toont die niet en zoekt die niet op.</p>
+        <p>Van spelers die hun naam verbergen, kan het spel die naam toch aan Oxward doorgeven. Oxward toont die niet en zoekt die niet op. Na een game staan in de gegevens van de client ook de namen en accountcodes van alle tien spelers, ook van spelers die hun naam verbergen. Oxward gebruikt en bewaart die niet.</p>
 
         <h3>Waar het vandaan komt, en wat er naar Riot gaat</h3>
-        <p>Een deel komt van de League-client en het spel op je computer. Om met de client te verbinden leest Oxward het tijdelijke wachtwoord dat de client daarvoor in een bestand zet. Het gebruikt dat wachtwoord alleen op je computer en bewaart het niet.</p>
-        <p>De rest komt van de servers van Riot Games. Om dat op te vragen stuurt Oxward hun de Riot ID, de accountcode of het matchnummer dat nodig is, met een API-sleutel van Riot en de versie van Oxward. Zoals bij elke internetverbinding ziet Riot ook je IP-adres. Wat Riot met die aanvragen doet, bepaalt Riot. Zonder sleutel vraagt Oxward niets op bij de servers van Riot.</p>
+        <p>Een deel komt van de League-client en het spel op je computer. Om met de client te verbinden leest Oxward het tijdelijke wachtwoord dat de client daarvoor in een bestand zet. Het gebruikt dat wachtwoord alleen op je computer en bewaart het niet. Als Oxward de client om een uitgespeelde game vraagt, kan de client die eerst bij de servers van Riot halen.</p>
+        <p>De rest komt van de servers van Riot Games. Om dat op te vragen stuurt Oxward hun de Riot ID, de accountcode of het matchnummer dat nodig is, met een API-sleutel van Riot en de versie van Oxward. Zoals bij elke internetverbinding ziet Riot ook je IP-adres. Wat Riot met die aanvragen doet, bepaalt Riot. Zonder sleutel vraagt Oxward zelf niets op bij de servers van Riot.</p>
 
         <h3>Wat bewaard blijft, en hoelang</h3>
-        <p>Gegevens over spelers staan alleen in het geheugen, en zijn weg zodra je Oxward afsluit. Kies daarvoor Quit in het menu van het icoon in het systeemvak: als je het venster sluit, wordt het alleen verborgen. Deze bestanden blijven op je computer staan:</p>
+        <p>Namen van spelers, en alles wat Oxward zelf bij de servers van Riot opvraagt, staan alleen in het geheugen, en zijn weg zodra je Oxward afsluit. Kies daarvoor Quit in het menu van het icoon in het systeemvak: als je het venster sluit, wordt het alleen verborgen. Deze bestanden blijven op je computer staan:</p>
         <ul class="project-highlights">
           <li>je instellingen, en de grootte en plaats van het venster;</li>
+          <li>de runepagina's die je bewaarde;</li>
+          <li>de games die je uitspeelde (zie hieronder);</li>
           <li>een lijst met namen van champions;</li>
           <li>een leeg bestand dat voorkomt dat Oxward twee keer start;</li>
           <li>een logboek met technische meldingen, van deze keer en de vorige keer. Met de gewone instellingen staan er geen namen van spelers in, maar wel soms namen van mappen, en zo ook je Windows-gebruikersnaam.</li>
         </ul>
+        <p>Het bestand met je games heet <code>games.jsonl</code>. Van elke game staat erin:</p>
+        <ul class="project-highlights">
+          <li>wanneer die begon en hoelang die duurde, en de patch, wachtrij, map en spelmodus;</li>
+          <li>de champions van alle tien spelers, of je won, je positie, en de champion die daar tegenover je stond;</li>
+          <li>je eigen score, CS, vision score, goud, level en runes, en na een ranked game je rank en LP;</li>
+          <li>per minuut het verschil in goud tussen de teams, en het goud, de XP, het level en de CS van jou en van je tegenstander op die positie;</li>
+          <li>wanneer elk team een kill had of een objective nam, en wat jij daarmee te maken had.</li>
+        </ul>
+        <p>Er staan geen namen en geen gamenummers in, en van je account alleen een code die Oxward van je accountcode maakte. Het toont wel wanneer en hoe je speelde, dus bekijk het voor je het deelt. Oxward bewaart elke game tot je het bestand verwijdert.</p>
 
         <h3>Hoe je alles wist</h3>
         <p>Sluit Oxward af via het icoon in het systeemvak, en verwijder de mappen <code>%LOCALAPPDATA%\Oxward</code> en <code>%APPDATA%\Oxward</code>. Heb je zelf een API-sleutel van Riot ingesteld, verwijder die dan ook: het bestand <code>.env</code> of de omgevingsvariabele. Ik heb geen gegevens over jou, dus ik kan niets opzoeken of verwijderen. Voor gegevens bij Riot neem je contact op met Riot.</p>
+        <p>Wil je alleen je games wissen, sluit Oxward dan af en verwijder <code>games.jsonl</code> in <code>%APPDATA%\Oxward</code>. De volgende keer dat je Oxward gebruikt, voegt het de games weer toe die de League-client nog heeft, tot 20.</p>
       </div>
     </section>
 
